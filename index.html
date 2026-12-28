@@ -12,10 +12,10 @@
 <style>
 :root{
   --indigo:#4338ca; --indigo-deep:#2b2570; --indigo-ink:#211d52;
-  --lav:#c9c3f7; --lav-soft:#e9e6fd; --lav-bg:#f4f3fc;
+  --lav:#c9c3f7; --lav-soft:#e9e6fd; --lav-bg:#f6f5fa;
   --violet:#7c6cf0; --rose:#e5638c;
-  --bg:#efedfa; --panel:#ffffff; --ink:#211d52; --muted:#6b6794; --line:#e2def6;
-  --shadow:0 24px 60px rgba(43,37,112,.18);
+  --bg:#f2f1ed; --panel:#ffffff; --ink:#26233f; --muted:#6f6c85; --line:#e6e3f0;
+  --shadow:0 10px 34px rgba(30,27,75,.10);
 }
 @media (prefers-color-scheme:dark){
   :root{--bg:#14122b;--panel:#1e1b40;--ink:#f1efff;--muted:#b3aede;--line:#322d63;--shadow:0 24px 60px rgba(0,0,0,.5)}
@@ -29,8 +29,8 @@ a{color:var(--indigo)}
 .wrap{max-width:1280px;margin:0 auto;padding:28px 20px 64px}
 /* ---------- header ---------- */
 .top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 28px;margin-bottom:22px}
-.top h1{font-size:clamp(28px,4.4vw,44px);line-height:1.08;margin:0;font-weight:800}
-.top h1 .grad{background:linear-gradient(92deg,var(--indigo),var(--violet) 60%,var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.top h1{font-size:clamp(27px,4vw,38px);line-height:1.12;margin:0;font-weight:700}
+.top h1 .grad{color:var(--indigo)}
 .top p{margin:6px 0 0;color:var(--muted);font-size:16.5px;max-width:640px;line-height:1.45}
 .badges{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
 .badge{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13.5px;display:inline-flex;gap:7px;align-items:center}
@@ -40,7 +40,7 @@ a{color:var(--indigo)}
 .stage>*,.handoff>*{min-width:0}
 @media(max-width:1080px){.stage{grid-template-columns:230px minmax(0,1fr)}.notes{grid-column:1/-1}}
 @media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}.screenlist{order:2}.phonezone{order:1}.notes{order:3}}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;min-width:0;overflow:hidden}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0;overflow:hidden;box-shadow:0 1px 3px rgba(30,27,75,.04)}
 .panel h2{font-size:15px;margin:0 0 4px;letter-spacing:.02em}
 .panel .sub{color:var(--muted);font-size:13.5px;margin:0 0 14px;line-height:1.45}
 /* screen list */
@@ -48,9 +48,9 @@ a{color:var(--indigo)}
   border-radius:14px;padding:10px 12px;color:var(--ink);font-size:15px;font-weight:600;transition:.18s}
 .sbtn small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;line-height:1.3}
 .sbtn .n{flex:0 0 30px;height:30px;border-radius:10px;background:var(--lav-soft);color:var(--indigo);
-  display:grid;place-items:center;font-weight:800;font-size:13.5px}
+  display:grid;place-items:center;font-weight:700;font-size:13.5px}
 .sbtn:hover{background:var(--lav-bg)}
-.sbtn.on{background:linear-gradient(120deg,var(--indigo),var(--violet));color:#fff;box-shadow:0 10px 24px rgba(67,56,202,.35)}
+.sbtn.on{background:var(--indigo);color:#fff}
 .sbtn.on small{color:#ddd8ff}.sbtn.on .n{background:rgba(255,255,255,.22);color:#fff}
 @media(prefers-color-scheme:dark){.sbtn:hover{background:#272254}.sbtn .n{background:#2c2766;color:#c9c3f7}}
 /* notes */
@@ -64,140 +64,150 @@ a{color:var(--indigo)}
 .note span{color:var(--muted)}
 /* ---------- phone ---------- */
 .phonezone{display:flex;flex-direction:column;align-items:center;gap:14px}
-.phone{width:min(392px,94vw);height:min(812px,calc(100dvh - 40px));min-height:640px;background:#f6f5fd;border-radius:52px;
-  border:10px solid #191638;box-shadow:var(--shadow),inset 0 0 0 2px #3a3577;position:relative;overflow:hidden;
+.phone{width:min(392px,94vw);height:min(812px,calc(100dvh - 40px));min-height:640px;background:#faf9f7;border-radius:44px;
+  border:1px solid #dedbe9;box-shadow:var(--shadow);position:relative;overflow:hidden;
   display:flex;flex-direction:column;color:var(--indigo-ink)}
-.notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:104px;height:26px;background:#191638;border-radius:999px;z-index:40}
-.statusbar{display:flex;justify-content:space-between;align-items:center;padding:14px 28px 2px;font-weight:700;font-size:14.5px;z-index:5}
+.notch{display:none}
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:16px 26px 4px;font-weight:600;font-size:15px;color:#33313f;z-index:5}
 .statusbar .sic{display:flex;gap:6px;align-items:center}
-.screen{flex:1;overflow-y:auto;overflow-x:hidden;padding:6px 18px 18px;scrollbar-width:none;display:none}
+.screen{flex:1;overflow-y:auto;overflow-x:hidden;padding:4px 18px 20px;scrollbar-width:none;display:none}
 .screen::-webkit-scrollbar{display:none}
 .screen.on{display:block;animation:fade .28s ease}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.screen.on{animation:none}html{scroll-behavior:auto}}
 /* app header */
 .apphead{display:flex;align-items:center;gap:8px;padding:10px 2px 12px}
-.logo{width:40px;height:40px;flex:0 0 40px;border-radius:15px;background:linear-gradient(140deg,var(--indigo),var(--violet));
-  display:grid;place-items:center;box-shadow:0 8px 18px rgba(67,56,202,.35)}
+.logo{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:var(--lav-soft);
+  display:grid;place-items:center}
 .apphead .brand{line-height:1.05}
-.apphead .brand b{font-size:17.5px;font-weight:800;letter-spacing:.01em;white-space:nowrap}
-.apphead .brand b em{font-style:normal;color:var(--violet)}
-.apphead .brand span{display:block;font-size:10px;color:#8a85b8;font-weight:600;letter-spacing:.05em;white-space:nowrap}
-.iconbtn{margin-left:auto;position:relative;width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:0;background:#fff;
-  display:grid;place-items:center;box-shadow:0 4px 14px rgba(43,37,112,.10);color:var(--indigo-deep)}
+.apphead .brand b{font-size:21px;font-weight:700;letter-spacing:0;white-space:nowrap;color:#2c2947}
+.apphead .brand b em{font-style:normal;color:var(--indigo)}
+.apphead .brand span{display:block;font-size:11.5px;color:#7c7894;font-weight:500;letter-spacing:0;white-space:nowrap}
+.iconbtn{margin-left:auto;position:relative;width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:0;background:transparent;
+  display:grid;place-items:center;color:#3c3954}
 .iconbtn+.iconbtn{margin-left:0}
-.nb{position:absolute;top:-3px;right:-3px;background:#e5484d;color:#fff;font-size:10.5px;font-weight:800;
-  min-width:18px;height:18px;border-radius:999px;display:grid;place-items:center;padding:0 4px;border:2px solid #f6f5fd}
-.avatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:linear-gradient(140deg,var(--lav),var(--violet));
-  display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px;border:2px solid #fff;box-shadow:0 4px 14px rgba(43,37,112,.18)}
+.nb{position:absolute;top:-3px;right:-3px;background:#e5484d;color:#fff;font-size:10.5px;font-weight:700;
+  min-width:18px;height:18px;border-radius:999px;display:grid;place-items:center;padding:0 4px;border:2px solid #faf9f7}
+.avatar{width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:var(--lav-soft);overflow:hidden;
+  display:grid;place-items:center;color:var(--indigo-deep);font-weight:700;font-size:15px;border:0;padding:0}
+.avatar svg{width:100%;height:100%;display:block}
 /* home bits */
 .filterrow{display:flex;align-items:center;gap:12px;margin:2px 0 16px}
 .filterrow .rule{flex:1;height:1px;background:#ddd9f4}
-.filters{background:var(--lav-soft);color:var(--indigo-deep);border:0;border-radius:14px;padding:9px 20px;
-  font-weight:800;font-size:15.5px;display:inline-flex;gap:8px;align-items:center}
+.filters{background:var(--lav-soft);color:var(--indigo-deep);border:0;border-radius:12px;padding:9px 18px;
+  font-weight:600;font-size:15px;display:inline-flex;gap:8px;align-items:center}
 .filters:active{transform:scale(.97)}
-h3.sec{font-size:19px;margin:0 0 10px;font-weight:800}
+h3.sec{font-size:17px;margin:0 0 10px;font-weight:700;color:#2c2947}
 .svcgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px 6px;margin-bottom:18px}
-.svcgrid span{font-size:13.5px;font-weight:600;color:#3d3870;display:flex;gap:6px;align-items:flex-start;line-height:1.25}
+.svcgrid span{font-size:13.5px;font-weight:500;color:#3f3c55;display:flex;gap:6px;align-items:flex-start;line-height:1.25}
 .svcgrid svg{flex:0 0 auto;margin-top:2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 12px}
-.chip{flex:0 0 auto;border:1px solid #e4e0f7;background:#fff;color:#4a4590;border-radius:999px;
-  padding:8px 18px;font-weight:700;font-size:14.5px;box-shadow:0 3px 10px rgba(43,37,112,.06)}
-.chip.on{background:linear-gradient(120deg,var(--indigo-deep),var(--indigo));color:#fff;border-color:transparent}
-.feedcard{background:#fff;border-radius:22px;padding:16px;margin-bottom:13px;display:flex;gap:14px;
-  box-shadow:0 8px 22px rgba(43,37,112,.07);border:1px solid #efeafd;text-align:left;width:100%;color:inherit}
+.chip{flex:0 0 auto;border:1px solid #e7e4f1;background:#fff;color:#3f3c55;border-radius:999px;
+  padding:8px 16px;font-weight:600;font-size:14.5px;box-shadow:0 1px 2px rgba(30,27,75,.05)}
+.chip.on{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.feedcard{background:#fff;border-radius:16px;padding:14px;margin-bottom:11px;display:flex;gap:13px;
+  box-shadow:0 1px 3px rgba(30,27,75,.06);border:1px solid #eceaf3;text-align:left;width:100%;color:inherit}
 .feedcard:active{transform:scale(.99)}
-.medallion{flex:0 0 58px;height:58px;border-radius:50%;display:grid;place-items:center}
-.m-bride{background:linear-gradient(150deg,#efeafd,#d9d2fb)}
-.m-groom{background:linear-gradient(150deg,#e3e0fd,#c2baf7)}
-.m-note{background:linear-gradient(150deg,#fdeef4,#fbd3e2)}
-.m-tip{background:linear-gradient(150deg,#fff4dd,#ffe3ae)}
-.feedcard h4{margin:1px 0 3px;font-size:16.5px;font-weight:800;line-height:1.25}
-.feedcard p{margin:0;color:#7a76a6;font-size:13.5px;line-height:1.45}
+.medallion{flex:0 0 56px;height:56px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--lav-soft)}
+.medallion svg{display:block}
+.m-bride{background:#e9e6fb}
+.m-groom{background:#e3e0f7}
+.m-note{background:#f7e8ee}
+.m-tip{background:#f7ecd4}
+.feedcard h4{margin:1px 0 3px;font-size:16px;font-weight:700;line-height:1.3;color:#2c2947}
+.feedcard p{margin:0;color:#6f6c85;font-size:13.5px;line-height:1.55}
 .feedcard .meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
-.tag{font-size:11px;font-weight:800;letter-spacing:.03em;background:var(--lav-soft);color:var(--indigo);
-  border-radius:999px;padding:3px 10px}
-.tag.rose{background:#fdeef4;color:#c93a6b}.tag.amber{background:#fff4dd;color:#a06a00}
-.time{font-size:12px;color:#a19cc4;font-weight:600}
+.tag{font-size:12px;font-weight:700;letter-spacing:0;background:none;color:var(--indigo);
+  border-radius:0;padding:0}
+.tag.rose{color:#c93a6b}.tag.amber{color:#a06a00}
+.testtag{font-size:11px;font-weight:700;background:#fdf3d7;color:#8a6100;border:1px solid #f0dfae;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.time{font-size:12px;color:#8b88a3;font-weight:500}
 .feedcard .body{flex:1;min-width:0}
 .empty{display:none;text-align:center;color:#8a85b8;padding:34px 10px;font-weight:600}
 /* bottom nav */
-.bottomnav{background:rgba(255,255,255,.96);border-top:1px solid #e9e6fb;display:flex;align-items:flex-end;
-  padding:8px 10px calc(10px + max(env(safe-area-inset-bottom,0px),0px));position:relative;z-index:20}
-.bnav{flex:1;background:none;border:0;color:#8a85b8;font-weight:700;font-size:12px;display:flex;flex-direction:column;
+.bottomnav{background:#fff;border-top:1px solid #ebe8f2;display:flex;align-items:flex-end;
+  padding:6px 8px calc(9px + max(env(safe-area-inset-bottom,0px),0px));position:relative;z-index:20}
+.bnav{flex:1;background:none;border:0;color:#7c7894;font-weight:600;font-size:12px;display:flex;flex-direction:column;
   align-items:center;gap:2px;padding:4px 0;position:relative}
 .bnav.on{color:var(--indigo)}
 .bnav .nb{top:-2px;right:calc(50% - 22px)}
-.fab{flex:0 0 62px;height:62px;border-radius:50%;border:5px solid #f6f5fd;margin-top:-34px;
-  background:linear-gradient(140deg,var(--indigo),var(--violet));color:#fff;display:grid;place-items:center;
-  box-shadow:0 14px 28px rgba(67,56,202,.42)}
+.fab{flex:0 0 56px;height:56px;border-radius:50%;border:4px solid #faf9f7;margin-top:-28px;
+  background:var(--indigo);color:#fff;display:grid;place-items:center;
+  box-shadow:0 3px 10px rgba(67,56,202,.25)}
 .fab:active{transform:scale(.94)}
-.homebar{width:130px;height:5px;border-radius:99px;background:#cfc9ef;margin:2px auto 0}
+.homebar{width:130px;height:5px;border-radius:99px;background:#d8d4e8;margin:2px auto 0}
 /* generic app components */
 .backrow{display:flex;align-items:center;gap:10px;padding:10px 0 14px}
-.backrow h3{margin:0;font-size:21px;font-weight:800;flex:1}
-.backbtn{width:40px;height:40px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;
-  color:var(--indigo-deep);box-shadow:0 4px 14px rgba(43,37,112,.10)}
-.card{background:#fff;border:1px solid #efeafd;border-radius:22px;padding:17px;margin-bottom:13px;box-shadow:0 8px 22px rgba(43,37,112,.06)}
-.card h4{margin:0 0 6px;font-size:16.5px;font-weight:800}
-.card p{margin:0;color:#7a76a6;font-size:14px;line-height:1.5}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:16px;
-  padding:14px;font-size:16px;font-weight:800;background:linear-gradient(120deg,var(--indigo),var(--violet));color:#fff;
-  box-shadow:0 12px 24px rgba(67,56,202,.32)}
+.backrow h3{margin:0;font-size:20px;font-weight:700;flex:1;color:#2c2947}
+.backbtn{width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:1px solid #eceaf3;background:#fff;display:grid;place-items:center;
+  color:var(--indigo-deep);box-shadow:0 1px 3px rgba(30,27,75,.06)}
+.card{background:#fff;border:1px solid #eceaf3;border-radius:16px;padding:16px;margin-bottom:11px;box-shadow:0 1px 3px rgba(30,27,75,.05)}
+.card h4{margin:0 0 6px;font-size:16px;font-weight:700;color:#2c2947}
+.card p{margin:0;color:#6f6c85;font-size:13.5px;line-height:1.55}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:12px;
+  padding:13px;font-size:15.5px;font-weight:700;background:var(--indigo);color:#fff;
+  box-shadow:0 2px 6px rgba(67,56,202,.18)}
 .btn.ghost{background:var(--lav-soft);color:var(--indigo-deep);box-shadow:none}
 .btn:active{transform:scale(.985)}
 .field{margin-bottom:14px}
-.field label{display:block;font-weight:700;font-size:14px;margin-bottom:7px;color:#3d3870}
-.select,.input{width:100%;background:#fff;border:1.5px solid #e4e0f7;border-radius:14px;padding:12px 14px;
-  font-family:inherit;font-size:15px;color:var(--indigo-ink);min-height:48px}
-.seg{display:flex;background:var(--lav-soft);border-radius:14px;padding:4px;gap:4px}
-.seg button{flex:1;border:0;background:transparent;border-radius:11px;padding:9px;font-weight:800;font-size:15px;color:#6b6794}
-.seg button.on{background:#fff;color:var(--indigo);box-shadow:0 3px 10px rgba(43,37,112,.12)}
+.field label{display:block;font-weight:600;font-size:14px;margin-bottom:7px;color:#3f3c55}
+.select,.input{width:100%;background:#fff;border:1px solid #e0dcf0;border-radius:12px;padding:11px 13px;
+  font-family:inherit;font-size:15px;color:var(--indigo-ink);min-height:46px}
+.seg{display:flex;background:#efedf7;border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;border-radius:9px;padding:9px;font-weight:600;font-size:14.5px;color:#6f6c85}
+.seg button.on{background:#fff;color:var(--indigo);box-shadow:0 1px 3px rgba(30,27,75,.10)}
 input[type=range]{width:100%;accent-color:var(--indigo);height:36px}
 .rangelab{display:flex;justify-content:space-between;font-size:13px;color:#8a85b8;font-weight:700}
 .pillrow{display:flex;flex-wrap:wrap;gap:8px}
-.pill{border:1.5px solid #e4e0f7;background:#fff;border-radius:999px;padding:7px 15px;font-weight:700;font-size:13.5px;color:#4a4590}
+.pill{border:1px solid #e0dcf0;background:#fff;border-radius:999px;padding:7px 14px;font-weight:600;font-size:13.5px;color:#4a4590}
 .pill.on{background:var(--indigo);color:#fff;border-color:var(--indigo)}
 /* biodata */
-.biohero{background:linear-gradient(150deg,var(--indigo-deep),var(--indigo) 55%,var(--violet));border-radius:26px;
-  color:#fff;padding:22px 18px 18px;text-align:center;margin-bottom:14px;position:relative;overflow:hidden}
-.biohero .ring{width:92px;height:92px;margin:0 auto 10px;border-radius:50%;background:rgba(255,255,255,.14);
-  border:2px dashed rgba(255,255,255,.55);display:grid;place-items:center}
-.biohero h4{margin:0;font-size:21px;font-weight:800}
-.biohero p{margin:2px 0 0;color:#d8d3ff;font-size:13.5px}
-.biohero .vbadge{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.16);border-radius:999px;
-  padding:4px 12px;font-size:12px;font-weight:800;margin-top:11px}
+.biohero{background:var(--lav-soft);border:1px solid #ddd8f5;border-radius:18px;
+  color:#2c2947;padding:20px 18px 16px;text-align:center;margin-bottom:12px;position:relative;overflow:hidden}
+.biohero .ring{width:88px;height:88px;margin:0 auto 10px;border-radius:50%;background:#fff;
+  border:0;display:grid;place-items:center;overflow:hidden}
+.biohero .ring svg{width:100%;height:100%;display:block}
+.biohero h4{margin:0;font-size:20px;font-weight:700}
+.biohero p{margin:2px 0 0;color:#6f6c85;font-size:13.5px}
+.biohero .vbadge{display:inline-flex;gap:6px;align-items:center;background:#fff;color:var(--indigo);border-radius:999px;
+  padding:4px 12px;font-size:12px;font-weight:700;margin-top:11px}
+.biohero .vbadge svg{width:13px;height:13px}
 .kv{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
-.kv div span{display:block;font-size:12px;color:#a19cc4;font-weight:700}
-.kv div b{font-size:15px}
-.lockrow{display:flex;gap:12px;align-items:center;background:var(--lav-bg);border:1.5px dashed #cfc9ef;
-  border-radius:16px;padding:13px 15px;margin-bottom:10px}
+.kv div span{display:block;font-size:12px;color:#8b88a3;font-weight:600}
+.kv div b{font-size:14.5px;font-weight:600;color:#2c2947}
+.lockrow{display:flex;gap:12px;align-items:center;background:#f7f6fb;border:1px dashed #d8d2f2;
+  border-radius:14px;padding:13px 15px;margin-bottom:10px}
 .lockrow b{font-size:14.5px;display:block}
 .lockrow span{font-size:12.5px;color:#8a85b8}
 .lockrow .lk{margin-left:auto;color:var(--indigo)}
 .stagebar{display:flex;gap:5px;margin:12px 0 4px}
 .stagebar i{flex:1;height:7px;border-radius:99px;background:#e4e0f7}
-.stagebar i.done{background:linear-gradient(90deg,var(--indigo),var(--violet))}
+.stagebar i.done{background:var(--indigo)}
 /* services */
 .svcitem{display:flex;gap:14px;width:100%;text-align:left;align-items:flex-start}
-.svcitem .medallion{flex-basis:52px;height:52px;border-radius:17px}
+.svcitem .medallion{flex-basis:52px;height:52px;border-radius:14px}
 .steps3{display:flex;gap:7px;margin-top:11px}
-.steps3 span{flex:1;text-align:center;background:var(--lav-bg);border-radius:11px;padding:7px 2px;font-size:12.5px;font-weight:800;color:var(--indigo)}
+.steps3 span{flex:1;text-align:center;background:var(--lav-bg);border-radius:9px;padding:7px 2px;font-size:12.5px;font-weight:600;color:var(--indigo)}
 /* messages */
-.msgrow{display:flex;gap:13px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid #efeafd;
-  border-radius:20px;padding:14px;margin-bottom:11px;box-shadow:0 6px 18px rgba(43,37,112,.05);color:inherit}
-.msgrow h4{margin:0;font-size:15.5px;font-weight:800}
+.msgrow{display:flex;gap:13px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid #eceaf3;
+  border-radius:16px;padding:13px;margin-bottom:10px;box-shadow:0 1px 3px rgba(30,27,75,.05);color:inherit}
+.msgrow h4{margin:0;font-size:15.5px;font-weight:700;color:#2c2947}
 .msgrow p{margin:1px 0 0;color:#8a85b8;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
 .msgrow .side{margin-left:auto;text-align:right;flex:0 0 auto}
-.unread{background:var(--indigo);color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;
+.unread{background:var(--indigo);color:#fff;font-size:11px;font-weight:700;min-width:20px;height:20px;
   border-radius:999px;display:inline-grid;place-items:center;padding:0 5px;margin-top:4px}
 .msgrow:active{transform:scale(.99)}
+.notifrow{align-items:flex-start}
+.notifrow p{white-space:normal;overflow:visible;text-overflow:clip;max-width:none;line-height:1.5}
+.notifrow .side{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.unreaddot{width:10px;height:10px;border-radius:50%;background:var(--indigo);display:block}
+.notifrow.read{opacity:.78}
 /* chat thread (inside the phone) */
 .chat-screen.on{display:flex;flex-direction:column;padding-bottom:12px}
 .chatwho{flex:1;min-width:0;line-height:1.25}
 .chatwho h3{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chatwho span{font-size:12px;color:#8a85b8;font-weight:700}
-.chatlock{display:flex;gap:9px;align-items:flex-start;background:var(--lav-bg);border:1.5px dashed #cfc9ef;
+.chatlock{display:flex;gap:9px;align-items:flex-start;background:#f7f6fb;border:1px dashed #d8d2f2;
   border-radius:15px;padding:10px 13px;font-size:12.5px;line-height:1.5;color:#6b6794;margin-bottom:6px}
 .chatlock svg{flex:0 0 auto;margin-top:2px;color:var(--indigo)}
 .chatlock b{color:var(--indigo-deep)}
@@ -205,69 +215,69 @@ input[type=range]{width:100%;accent-color:var(--indigo);height:36px}
   padding:8px 2px 12px;scrollbar-width:none;min-height:0}
 .chatlog::-webkit-scrollbar{display:none}
 .chatday{align-self:center;background:var(--lav-soft);color:var(--indigo-deep);font-size:11.5px;
-  font-weight:800;border-radius:999px;padding:3px 12px;margin:2px 0}
+  font-weight:700;border-radius:999px;padding:3px 12px;margin:2px 0}
 .bubble{max-width:82%;padding:10px 13px;border-radius:18px;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
-.bubble.them{align-self:flex-start;background:#fff;border:1px solid #efeafd;border-bottom-left-radius:6px;
-  box-shadow:0 5px 14px rgba(43,37,112,.05)}
-.bubble.me{align-self:flex-end;background:linear-gradient(130deg,var(--indigo),var(--violet));color:#fff;
-  border-bottom-right-radius:6px;box-shadow:0 8px 18px rgba(67,56,202,.28)}
+.bubble.them{align-self:flex-start;background:#fff;border:1px solid #eceaf3;border-bottom-left-radius:6px;
+  box-shadow:0 1px 3px rgba(30,27,75,.05)}
+.bubble.me{align-self:flex-end;background:var(--indigo);color:#fff;
+  border-bottom-right-radius:6px}
 .bubble time{display:block;font-size:11px;margin-top:3px;text-align:right;font-weight:600}
 .bubble.them time{color:#a19cc4}
 .bubble.me time{color:#d8d3ff}
-.chatbar{display:flex;gap:9px;align-items:center;background:#fff;border:1.5px solid #e4e0f7;
-  border-radius:999px;padding:6px 6px 6px 16px;box-shadow:0 10px 24px rgba(43,37,112,.10)}
+.chatbar{display:flex;gap:9px;align-items:center;background:#fff;border:1px solid #e0dcf0;
+  border-radius:999px;padding:6px 6px 6px 16px;box-shadow:0 2px 8px rgba(30,27,75,.07)}
 .chatbar input{flex:1;min-width:0;border:0;outline:0;font-family:inherit;font-size:15px;
   background:transparent;color:var(--indigo-ink);min-height:40px}
 .chatbar input::placeholder{color:#a19cc4}
-.sendbtn{flex:0 0 44px;height:44px;border-radius:50%;border:0;color:#fff;display:grid;place-items:center;
-  background:linear-gradient(140deg,var(--indigo),var(--violet));box-shadow:0 8px 18px rgba(67,56,202,.35)}
+.sendbtn{flex:0 0 42px;height:42px;border-radius:50%;border:0;color:#fff;display:grid;place-items:center;
+  background:var(--indigo)}
 .sendbtn:active{transform:scale(.93)}
 /* profile */
 .ringwrap{display:flex;align-items:center;gap:16px}
 .progress{width:76px;height:76px;flex:0 0 76px}
-.menurow{display:flex;align-items:center;gap:13px;width:100%;background:none;border:0;border-bottom:1px solid #f0edfd;
-  padding:14px 2px;font-size:15.5px;font-weight:700;color:var(--indigo-ink);text-align:left}
+.menurow{display:flex;align-items:center;gap:13px;width:100%;background:none;border:0;border-bottom:1px solid #f0eef6;
+  padding:13px 2px;font-size:15px;font-weight:600;color:#2c2947;text-align:left}
 .menurow:last-child{border-bottom:0}
 .menurow .chev{margin-left:auto;color:#b6b1da}
 .menurow small{display:block;font-size:12.5px;color:#a19cc4;font-weight:600}
 /* register roles */
 .roles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-.role{background:#fff;border:2px solid #e9e6fb;border-radius:20px;padding:18px 12px;text-align:center;color:inherit}
+.role{background:#fff;border:1px solid #e7e4f1;border-radius:16px;padding:16px 12px;text-align:center;color:inherit}
 .role .medallion{margin:0 auto 9px}
 .role b{display:block;font-size:16px}
 .role span{font-size:12.5px;color:#8a85b8;line-height:1.35;display:block}
-.role.on{border-color:var(--indigo);background:var(--lav-bg);box-shadow:0 10px 22px rgba(67,56,202,.16)}
+.role.on{border-color:var(--indigo);background:#f4f2fc}
 .stepdots{display:flex;gap:6px;justify-content:center;margin:16px 0 4px}
 .stepdots i{width:26px;height:6px;border-radius:99px;background:#e4e0f7}
 .stepdots i.on{background:var(--indigo)}
 /* policy */
 .timeline{position:relative;padding-left:34px}
 .timeline:before{content:"";position:absolute;left:13px;top:14px;bottom:14px;width:3px;border-radius:9px;
-  background:linear-gradient(var(--indigo),var(--lav))}
+  background:#d8d2f2}
 .tl{position:relative;margin-bottom:12px}
 .tl .dot{position:absolute;left:-34px;top:14px;width:29px;height:29px;border-radius:50%;background:#fff;
-  border:3px solid var(--indigo);display:grid;place-items:center;font-size:12.5px;font-weight:800;color:var(--indigo);z-index:1}
+  border:3px solid var(--indigo);display:grid;place-items:center;font-size:12.5px;font-weight:700;color:var(--indigo);z-index:1}
 .tl.open .dot{background:var(--indigo);color:#fff}
 /* sheet + toast inside phone */
 .scrim{position:absolute;inset:0;background:rgba(25,22,56,.45);opacity:0;pointer-events:none;transition:.25s;z-index:50}
 .scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:14px 20px 30px;
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:14px 20px 30px;
   transform:translateY(105%);transition:.32s cubic-bezier(.32,.72,.24,1);z-index:51;max-height:86%;overflow-y:auto;scrollbar-width:none}
 .sheet::-webkit-scrollbar{display:none}
 .sheet.on{transform:none}
 .sheet .grab{width:46px;height:5px;border-radius:99px;background:#ddd9f4;margin:0 auto 14px}
-.sheet h3{margin:0 0 4px;font-size:20px;font-weight:800}
+.sheet h3{margin:0 0 4px;font-size:19px;font-weight:700}
 .sheet .sub{color:#8a85b8;font-size:13.5px;margin:0 0 16px}
 .toast{position:absolute;left:50%;bottom:108px;transform:translate(-50%,16px);background:var(--indigo-ink);color:#fff;
   border-radius:999px;padding:11px 20px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:60;
-  box-shadow:0 14px 30px rgba(25,22,56,.4);text-align:center;line-height:1.35;width:max-content;max-width:92%}
+  box-shadow:0 4px 14px rgba(25,22,56,.25);text-align:center;line-height:1.35;width:max-content;max-width:92%}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .caption{text-align:center;color:var(--muted);font-size:14px;max-width:400px;line-height:1.5;margin:0}
 .caption b{color:var(--ink)}
 /* ---------- handoff ---------- */
 .handoff{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
 @media(max-width:900px){.handoff{grid-template-columns:1fr}}
-pre{background:#191638;color:#d8d3ff;border-radius:16px;padding:16px 18px;overflow-x:auto;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;
+pre{background:#262240;color:#d8d3ff;border-radius:14px;padding:16px 18px;overflow-x:auto;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;
   font-family:"JetBrains Mono",monospace;font-size:12.8px;line-height:1.65;margin:0}
 pre .c{color:#8a85c9}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -278,33 +288,33 @@ td code{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--indi
 footer{margin-top:30px;color:var(--muted);font-size:13.5px;text-align:center}
 /* ---------- login / user switcher ---------- */
 .switchbar{width:min(392px,94vw);background:var(--panel);border:1.5px solid var(--line);border-radius:18px;
-  padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 26px rgba(43,37,112,.10)}
+  padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 4px rgba(30,27,75,.06)}
 .switchbar .who{flex:1;min-width:0;line-height:1.3}
 .switchbar .who small{display:block;color:var(--muted);font-size:12px;font-weight:700}
 .switchbar .who b{font-size:15px}
-.switchbar button{flex:0 0 auto;border:0;border-radius:12px;padding:10px 14px;font-weight:800;font-size:13.5px;
-  background:linear-gradient(120deg,var(--indigo),var(--violet));color:#fff}
+.switchbar button{flex:0 0 auto;border:0;border-radius:11px;padding:10px 14px;font-weight:700;font-size:13.5px;
+  background:var(--indigo);color:#fff}
 .phone.nonav .bottomnav{display:none}
 .loginhero{text-align:center;padding:18px 6px 6px}
-.loginhero .logo{width:68px;height:68px;flex-basis:68px;border-radius:24px;margin:0 auto 12px}
-.loginhero h3{margin:0;font-size:26px;font-weight:800}
+.loginhero .logo{width:64px;height:64px;flex-basis:64px;border-radius:18px;margin:0 auto 12px}
+.loginhero h3{margin:0;font-size:24px;font-weight:700;color:#2c2947}
 .loginhero p{margin:4px 0 0;color:#7a76a6;font-size:14px;line-height:1.5}
 .pwwrap{position:relative}
 .pwwrap .input{padding-right:52px}
 .pweye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:var(--lav-soft);
-  color:var(--indigo-deep);border-radius:10px;padding:7px 10px;font-weight:800;font-size:12.5px;min-height:34px}
+  color:var(--indigo-deep);border-radius:10px;padding:7px 10px;font-weight:700;font-size:12.5px;min-height:34px}
 .divider{display:flex;align-items:center;gap:12px;color:#a19cc4;font-size:12.5px;font-weight:700;margin:16px 0}
 .divider:before,.divider:after{content:"";flex:1;height:1px;background:#e4e0f7}
-.btn.google{background:#fff;color:var(--indigo-ink);border:1.5px solid #e4e0f7;box-shadow:0 6px 16px rgba(43,37,112,.07)}
-.switchcard{background:var(--lav-bg);border:1.5px dashed #b9b1ec;border-radius:20px;padding:15px;margin:18px 0 14px}
-.switchcard h4{margin:0 0 3px;font-size:15.5px;font-weight:800;color:var(--indigo-deep)}
+.btn.google{background:#fff;color:var(--indigo-ink);border:1px solid #e0dcf0;box-shadow:0 1px 3px rgba(30,27,75,.05)}
+.switchcard{background:#fff;border:1px dashed #cfc9ef;border-radius:16px;padding:15px;margin:18px 0 14px}
+.switchcard h4{margin:0 0 3px;font-size:15.5px;font-weight:700;color:var(--indigo-deep)}
 .switchcard p{margin:0 0 12px;color:#7a76a6;font-size:12.8px;line-height:1.45}
 .switchrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:stretch}
 .switchrow .select{min-height:50px;font-weight:700}
-.testbtn{border:0;border-radius:14px;padding:0 15px;font-weight:800;font-size:14px;color:#fff;min-height:50px;
-  background:linear-gradient(130deg,var(--violet),var(--rose));box-shadow:0 10px 20px rgba(124,108,240,.32);white-space:nowrap}
+.testbtn{border:0;border-radius:12px;padding:0 15px;font-weight:700;font-size:14px;color:var(--indigo-deep);min-height:48px;
+  background:var(--lav-soft);white-space:nowrap}
 .testbtn:active{transform:scale(.97)}
-.loginpreview{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #efeafd;border-radius:15px;
+.loginpreview{display:flex;align-items:center;gap:11px;background:#faf9f7;border:1px solid #eceaf3;border-radius:14px;
   padding:10px 12px;margin-top:11px;line-height:1.3}
 .loginpreview b{font-size:14.5px;display:block}
 .loginpreview span{font-size:12.5px;color:#8a85b8}
@@ -314,59 +324,59 @@ footer{margin-top:30px;color:var(--muted);font-size:13.5px;text-align:center}
 .usercard p{margin:1px 0 0}
 .btn.danger{background:#fff;color:#c93a6b;border:1.5px solid #f6c3d4;box-shadow:none}
 .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:13px}
-.statcard{background:#fff;border:1px solid #efeafd;border-radius:20px;padding:15px;box-shadow:0 8px 22px rgba(43,37,112,.06)}
-.statcard b{font-size:25px;font-weight:800;color:var(--indigo);display:block;line-height:1.1}
+.statcard{background:#fff;border:1px solid #eceaf3;border-radius:16px;padding:15px;box-shadow:0 1px 3px rgba(30,27,75,.05)}
+.statcard b{font-size:24px;font-weight:700;color:var(--indigo);display:block;line-height:1.15}
 .statcard span{font-size:13px;color:#7a76a6;font-weight:700}
 .greeting{margin:0 2px 13px;color:#6b6794;font-size:14px;font-weight:600}
 .greeting b{color:var(--indigo-deep)}
 /* ---------- HTML-version features, mobile-adapted ---------- */
-.prog{height:9px;border-radius:99px;background:#e4e0f7;overflow:hidden;margin:8px 0 12px}
-.prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--indigo),var(--violet),var(--rose));transition:width .35s}
+.prog{height:7px;border-radius:99px;background:#e9e6fb;overflow:hidden;margin:8px 0 12px}
+.prog i{display:block;height:100%;border-radius:99px;background:var(--indigo);transition:width .35s}
 .stepchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.stepchip{border:1.5px solid #e4e0f7;background:#fff;border-radius:999px;padding:6px 11px;font-weight:700;font-size:12.5px;color:#6b6794}
+.stepchip{border:1px solid #e0dcf0;background:#fff;border-radius:999px;padding:6px 11px;font-weight:600;font-size:12.5px;color:#6f6c85}
 .stepchip.on{background:var(--indigo);color:#fff;border-color:var(--indigo)}
 .stepchip.done{background:var(--lav-soft);color:var(--indigo-deep)}
 .navrow{display:flex;gap:10px;margin-top:14px}
 .navrow .btn{flex:1}
 textarea.input{resize:vertical;min-height:74px}
-.checkrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid #e9e6fb;border-radius:16px;padding:13px 14px;margin-bottom:10px;color:inherit}
-.checkrow .box{flex:0 0 26px;height:26px;border-radius:8px;border:2px solid #cfc9ef;display:grid;place-items:center;color:#fff;font-weight:800}
-.checkrow.on{border-color:var(--indigo);background:var(--lav-bg)}
+.checkrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid #e7e4f1;border-radius:14px;padding:13px 14px;margin-bottom:10px;color:inherit}
+.checkrow .box{flex:0 0 26px;height:26px;border-radius:8px;border:2px solid #cfc9ef;display:grid;place-items:center;color:#fff;font-weight:700}
+.checkrow.on{border-color:var(--indigo);background:#f4f2fc}
 .checkrow.on .box{background:var(--indigo);border-color:var(--indigo)}
 .checkrow b{font-size:15px;display:block}
 .checkrow span{font-size:12.5px;color:#8a85b8}
-.checkrow .price{margin-left:auto;font-weight:800;color:var(--indigo);white-space:nowrap}
+.checkrow .price{margin-left:auto;font-weight:700;color:var(--indigo);white-space:nowrap}
 .pkg{position:relative}
-.pkg.hot{border:2px solid var(--indigo);background:linear-gradient(160deg,#fff,var(--lav-bg))}
-.pkg .amount{font-size:27px;font-weight:800;color:var(--indigo)}
+.pkg.hot{border:1.5px solid var(--indigo);background:#fff}
+.pkg .amount{font-size:25px;font-weight:700;color:var(--indigo)}
 .pkg ul{margin:10px 0 14px;padding:0;list-style:none}
 .pkg li{display:flex;gap:8px;padding:5px 0;font-size:14px;color:#4a4590}
-.totalbar{position:sticky;bottom:0;background:var(--indigo-ink);color:#fff;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 14px 30px rgba(25,22,56,.35);z-index:5}
+.totalbar{position:sticky;bottom:0;background:var(--indigo-deep);color:#fff;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 14px rgba(25,22,56,.20);z-index:5}
 .totalbar b{font-size:20px}
 .totalbar span{font-size:12.5px;color:#c9c3f7;display:block}
-.totalbar button{margin-left:auto;border:0;border-radius:12px;background:#fff;color:var(--indigo-deep);font-weight:800;padding:11px 14px}
+.totalbar button{margin-left:auto;border:0;border-radius:12px;background:#fff;color:var(--indigo-deep);font-weight:700;padding:11px 14px}
 .bar{margin:10px 0}
 .bar .blab{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:#4a4590;margin-bottom:5px}
 .bar .track{height:10px;border-radius:99px;background:#e9e6fb;overflow:hidden}
-.bar .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--indigo),var(--violet))}
+.bar .fill{height:100%;border-radius:99px;background:var(--indigo)}
 .stars{display:flex;gap:6px;margin:6px 0 12px}
 .star{border:0;background:var(--lav-soft);width:46px;height:46px;border-radius:14px;font-size:23px;color:#b6b1da;line-height:1}
 .star.on{background:#fff4dd;color:#e8a100}
 .quote{font-size:15.5px;line-height:1.6;color:#3d3870}
-.sheetdoc{background:#fff;border:2px solid var(--lav);border-radius:8px;padding:18px 16px;box-shadow:0 10px 26px rgba(43,37,112,.10)}
+.sheetdoc{background:#fff;border:1px solid #d8d2f2;border-radius:10px;padding:18px 16px;box-shadow:0 1px 4px rgba(30,27,75,.06)}
 .sheetdoc h4{text-align:center;font-size:19px;margin:0;color:var(--indigo-deep)}
 .sheetdoc .sub2{text-align:center;color:#8a85b8;font-size:12.5px;margin:2px 0 12px}
 .sheetdoc table{font-size:13.5px}
 .sheetdoc td{border-bottom:1px solid #efeafd;padding:7px 6px}
 .sheetdoc td:first-child{color:#8a85b8;font-weight:700;width:42%}
-.warn{background:#fff8e6;border:1.5px dashed #e8b34b;color:#7a5200;border-radius:16px;padding:13px 15px;font-size:13.5px;line-height:1.5;margin-bottom:13px}
+.warn{background:#fff8e6;border:1px dashed #e8b34b;color:#7a5200;border-radius:14px;padding:13px 15px;font-size:13.5px;line-height:1.5;margin-bottom:13px}
 .printsteps{margin:14px 0 0;padding:0;list-style:none;counter-reset:ps}
 .printsteps li{counter-increment:ps;position:relative;padding:0 0 11px 38px;font-size:13.8px;line-height:1.55;color:#4a4590}
 .printsteps li:last-child{padding-bottom:0}
 .printsteps li:before{content:counter(ps);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;
-  background:var(--lav-soft);color:var(--indigo);font-weight:800;font-size:13px;display:grid;place-items:center}
+  background:var(--lav-soft);color:var(--indigo);font-weight:700;font-size:13px;display:grid;place-items:center}
 .printsteps b{color:var(--indigo-deep)}
-.printsteps kbd{font-family:inherit;font-weight:800;background:var(--lav-bg);border:1px solid #ddd9f4;border-bottom-width:2px;
+.printsteps kbd{font-family:inherit;font-weight:700;background:var(--lav-bg);border:1px solid #ddd9f4;border-bottom-width:2px;
   border-radius:6px;padding:0 6px;font-size:12.5px;color:var(--indigo-deep)}
 @media print{
   body{background:#fff;padding:0}
@@ -375,10 +385,32 @@ textarea.input{resize:vertical;min-height:74px}
   .sheetdoc{position:absolute;top:0;left:0;right:0;border:0;box-shadow:none;border-radius:0}
   @page{size:A4;margin:16mm}
 }
-.quickgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
-.quick{background:#fff;border:1px solid #efeafd;border-radius:18px;padding:14px;text-align:left;color:inherit;box-shadow:0 6px 16px rgba(43,37,112,.05)}
-.quick b{display:block;font-size:14.5px;margin-top:7px}
-.quick span{font-size:12px;color:#8a85b8;line-height:1.35;display:block}
+.featurecard{padding:4px 16px;margin-bottom:14px}
+.featurecard .menurow small{font-size:12.5px;color:#8b88a3;font-weight:500}
+.resulthead{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.resulthead p{flex:1;margin:0;color:#6f6c85;font-size:13.5px;line-height:1.45}
+.resulthead p b{color:var(--indigo-deep)}
+.sortrow{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.sortrow label{font-size:13.5px;font-weight:600;color:#3f3c55;white-space:nowrap}
+.sortrow .select{min-height:42px;padding:8px 11px;font-size:14px}
+.activechips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.activechips:empty{display:none}
+.achip{background:var(--lav-soft);color:var(--indigo-deep);border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600}
+.resultcard{background:#fff;border:1px solid #eceaf3;border-radius:16px;padding:14px;margin-bottom:11px;
+  display:flex;gap:13px;box-shadow:0 1px 3px rgba(30,27,75,.05);cursor:pointer}
+.resultcard:active{background:#faf9fe}
+.resultcard .medallion{flex-basis:60px;height:60px}
+.resultcard .body{flex:1;min-width:0}
+.resultcard h4{margin:0;font-size:15px;font-weight:700;color:#2c2947;line-height:1.3}
+.resultcard .line{margin:2px 0 0;color:#6f6c85;font-size:13.5px;line-height:1.5}
+.resultcard .tags{display:flex;flex-wrap:wrap;gap:5px 10px;margin-top:7px;font-size:12px;font-weight:600;color:var(--indigo)}
+.resultcard .tags .muted{color:#8b88a3;font-weight:500}
+.resultcard .toprow{display:flex;align-items:flex-start;gap:8px}
+.resultcard .toprow h4{flex:1;min-width:0}
+.heartbtn{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:1px solid #f0d7e0;background:#fff;
+  display:grid;place-items:center;color:#c9c3d8;padding:0}
+.heartbtn.on{color:#e5638c;background:#fdf0f4;border-color:#f3c3d4}
+.resetlink{border:0;background:none;color:var(--indigo);font-weight:700;font-size:13.5px;padding:6px 2px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -390,7 +422,7 @@ textarea.input{resize:vertical;min-height:74px}
       <p>তোমার দেওয়া reference-এর layout sense ধরে, কিন্তু Dream Marriage-এর নিজের indigo / lavender রঙে।
          ফোনটা শুরু হবে <b>Login screen</b> দিয়ে — সেখানে role বেছে (Bride / Groom / Guardian / ঘটক / Admin)
          <b>টেস্ট ডেটা</b> বোতামে ১, ২, ৩ বদলে Login করলেই সেই user হিসেবে app দেখা যাবে।
-         User বদলাতে Profile থেকে <b>Logout</b> করলেই আবার Login screen আসবে। HTML ভার্সনের সব ফিচারই এখন মোবাইলে আছে — <b>১১ ধাপের biodata form, ২০ ধাপের filter, packages ও custom package, কুফু quiz, shortlist, print/PDF, সফল গল্প ও পরিসংখ্যান, review, কাজী তালিকা, Guardian ও ঘটক dashboard</b> — বাঁয়ের Screens তালিকা থেকে যেকোনোটা খুলুন।</p>
+         User বদলাতে Profile থেকে <b>Logout</b> করলেই আবার Login screen আসবে। Search results-এ পাত্রী ও পাত্র মিলিয়ে <b>৫০টি টেস্ট ডেটা biodata</b> কার্ড স্ক্রল করে দেখা যাবে; filter বদলালেই সংখ্যা ও তালিকা সরাসরি বদলাবে, যেকোনো কার্ডে ট্যাপ করলেই সেই biodata খুলবে। HTML ভার্সনের সব ফিচারই এখন মোবাইলে আছে — <b>১১ ধাপের biodata form, ২০ ধাপের filter, packages ও custom package, কুফু quiz, shortlist, print/PDF, সফল গল্প ও পরিসংখ্যান, review, কাজী তালিকা, Guardian ও ঘটক dashboard</b> — বাঁয়ের Screens তালিকা থেকে যেকোনোটা খুলুন।</p>
     </div>
     <div class="badges">
       <span class="badge"><i></i>Flutter · Android + iOS</span>
@@ -432,7 +464,7 @@ textarea.input{resize:vertical;min-height:74px}
         <section class="screen on" data-screen="login">
           <div class="loginhero">
             <div class="logo" aria-hidden="true">
-              <svg width="42" height="42" viewBox="0 0 24 24" fill="none"><path d="M6 3h8l4 4v14H6z" fill="#fff" opacity=".92"/><path d="M14 3v4h4" fill="#c9c3f7"/><path d="M12 17.6s-3.1-1.9-3.1-3.9c0-1.1.8-1.9 1.8-1.9.5 0 1 .3 1.3.7.3-.4.8-.7 1.3-.7 1 0 1.8.8 1.8 1.9 0 2-3.1 3.9-3.1 3.9Z" fill="#e5638c"/></svg>
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none"><path d="M6 3h8l4 4v14H6z" fill="#4338ca"/><path d="M14 3v4h4" fill="#c9c3f7"/><path d="M12 17.6s-3.1-1.9-3.1-3.9c0-1.1.8-1.9 1.8-1.9.5 0 1 .3 1.3.7.3-.4.8-.7 1.3-.7 1 0 1.8.8 1.8 1.9 0 2-3.1 3.9-3.1 3.9Z" fill="#e5638c"/></svg>
             </div>
             <h3>আসসালামু আলাইকুম</h3>
             <p>Dream Marriage-এ Login করুন<br>Halal · Trusted · Harmonious</p>
@@ -484,14 +516,14 @@ textarea.input{resize:vertical;min-height:74px}
         <section class="screen" data-screen="home">
           <div class="apphead">
             <div class="logo" aria-hidden="true">
-              <svg width="27" height="27" viewBox="0 0 24 24" fill="none"><path d="M6 3h8l4 4v14H6z" fill="#fff" opacity=".92"/><path d="M14 3v4h4" fill="#c9c3f7"/><path d="M12 17.6s-3.1-1.9-3.1-3.9c0-1.1.8-1.9 1.8-1.9.5 0 1 .3 1.3.7.3-.4.8-.7 1.3-.7 1 0 1.8.8 1.8 1.9 0 2-3.1 3.9-3.1 3.9Z" fill="#e5638c"/></svg>
+              <svg width="27" height="27" viewBox="0 0 24 24" fill="none"><path d="M6 3h8l4 4v14H6z" fill="#4338ca"/><path d="M14 3v4h4" fill="#c9c3f7"/><path d="M12 17.6s-3.1-1.9-3.1-3.9c0-1.1.8-1.9 1.8-1.9.5 0 1 .3 1.3.7.3-.4.8-.7 1.3-.7 1 0 1.8.8 1.8 1.9 0 2-3.1 3.9-3.1 3.9Z" fill="#e5638c"/></svg>
             </div>
-            <div class="brand"><b>Dream <em>Marriage</em></b><span>HALAL · TRUSTED · HARMONIOUS</span></div>
-            <button class="iconbtn" data-toast="৩টি নতুন notification" aria-label="Notifications">
+            <div class="brand"><b>Dream <em>Marriage</em></b><span>Halal · Trusted · Harmonious</span></div>
+            <button class="iconbtn" id="bellBtn" data-go="notifications" aria-label="Notifications খুলুন">
               <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.2 0 2.2-1 2.2-2.2H9.8C9.8 21 10.8 22 12 22Zm6.3-5.5v-.9c0-3.9-1.6-6.3-4.4-7.4V6.6a1.9 1.9 0 1 0-3.8 0v1.6C7.3 9.3 5.7 11.7 5.7 15.6v.9L4 18.4v1.1h16v-1.1l-1.7-1.9Z"/></svg>
-              <span class="nb">3</span>
+              <span class="nb" id="bellBadge">4</span>
             </button>
-            <button class="avatar" id="homeAvatar" data-go="profile" aria-label="My profile" style="border:2px solid #fff">পা</button>
+            <button class="avatar" id="homeAvatar" data-go="profile" aria-label="My profile"></button>
           </div>
           <p class="greeting" id="homeGreeting">আসসালামু আলাইকুম, <b>পাত্র · টেস্ট ডেটা ১</b></p>
 
@@ -508,13 +540,14 @@ textarea.input{resize:vertical;min-height:74px}
 
           <div class="chips" id="feedChips" role="tablist" aria-label="Feed filter"></div>
 
-          <div class="quickgrid">
-            <button class="quick" data-go="form"><span class="tag">১১ ধাপ</span><b>Biodata Form</b><span>৪৫টি প্রশ্ন, ধাপে ধাপে</span></button>
-            <button class="quick" data-go="filter20"><span class="tag">২০ ধাপ</span><b>Filter</b><span>সব field দিয়ে খুঁজুন</span></button>
-            <button class="quick" data-go="quiz"><span class="tag rose">কুফু</span><b>আর্থিক সংগতি Quiz</b><span>সামঞ্জস্যের সূচক</span></button>
-            <button class="quick" data-go="packages"><span class="tag amber">Packages</span><b>Custom Package</b><span>ন্যূনতম খরচ দেখুন</span></button>
-            <button class="quick" data-go="stories"><span class="tag">সফল গল্প</span><b>পরিসংখ্যান ও Review</b><span>Testimonial ও সংখ্যা</span></button>
-            <button class="quick" data-go="shortlist"><span class="tag rose">Saved</span><b>Shortlist</b><span>পছন্দের biodata</span></button>
+          <div class="card featurecard">
+            <button class="menurow" data-go="form"><span style="flex:1">Biodata Form — ১১ ধাপ<small>৪৫টি প্রশ্ন, ধাপে ধাপে</small></span><span class="chev">›</span></button>
+            <button class="menurow" data-go="filter20"><span style="flex:1">Filter — ২০ ধাপ<small>সব field দিয়ে খুঁজুন, ফলাফল সরাসরি বদলায়</small></span><span class="chev">›</span></button>
+            <button class="menurow" data-go="results"><span style="flex:1">সার্চ রেজাল্ট — সব biodata<small>পাত্রী ও পাত্র মিলিয়ে ৫০টি টেস্ট ডেটা</small></span><span class="chev">›</span></button>
+            <button class="menurow" data-go="quiz"><span style="flex:1">কুফু ও আর্থিক সংগতি Quiz<small>সামঞ্জস্যের সূচক</small></span><span class="chev">›</span></button>
+            <button class="menurow" data-go="packages"><span style="flex:1">Packages ও Custom Package<small>ন্যূনতম খরচ দেখুন</small></span><span class="chev">›</span></button>
+            <button class="menurow" data-go="stories"><span style="flex:1">সফল গল্প, পরিসংখ্যান ও Review</span><span class="chev">›</span></button>
+            <button class="menurow" data-go="shortlist"><span style="flex:1">Shortlist<small>পছন্দের biodata</small></span><span class="chev">›</span></button>
           </div>
           <div id="feed"></div>
           <p class="empty" id="feedEmpty">এই বিভাগে এখন কিছু নেই।</p>
@@ -529,81 +562,100 @@ textarea.input{resize:vertical;min-height:74px}
           <div class="field">
             <label data-en="Looking for" data-bn="খুঁজছি">Looking for</label>
             <div class="seg" id="lookingSeg">
-              <button class="on" data-en="Bride · পাত্রী" data-bn="পাত্রী">Bride · পাত্রী</button>
-              <button data-en="Groom · পাত্র" data-bn="পাত্র">Groom · পাত্র</button>
+              <button class="on" data-gender="all">সবাই</button>
+              <button data-gender="bride" data-en="Bride · পাত্রী" data-bn="পাত্রী">Bride · পাত্রী</button>
+              <button data-gender="groom" data-en="Groom · পাত্র" data-bn="পাত্র">Groom · পাত্র</button>
             </div>
           </div>
           <div class="field">
-            <label><span data-en="Age" data-bn="বয়স">Age</span> · <b id="ageOut">22 – 30</b></label>
-            <input type="range" id="ageRange" min="18" max="60" value="30" aria-label="Maximum age">
+            <label><span data-en="Age" data-bn="বয়স">Age</span> · <b id="ageOut">১৮ – ৬০ বছর</b></label>
+            <input type="range" id="ageRange" min="18" max="60" value="60" aria-label="Maximum age">
             <div class="rangelab"><span>18</span><span>60</span></div>
           </div>
           <div class="field">
             <label data-en="District / current location" data-bn="জেলা / বর্তমান অবস্থান">District / current location</label>
-            <select class="select"><option>ঢাকা</option><option>চট্টগ্রাম</option><option>খুলনা</option><option>রাজশাহী</option><option>সিলেট</option><option>বরিশাল</option><option>রংপুর</option><option>ময়মনসিংহ</option><option>প্রবাসী</option></select>
+            <select class="select" id="districtSelect"><option value="all" selected>সব জেলা</option><option>ঢাকা</option><option>চট্টগ্রাম</option><option>খুলনা</option><option>রাজশাহী</option><option>সিলেট</option><option>বরিশাল</option><option>রংপুর</option><option>ময়মনসিংহ</option><option>প্রবাসী</option></select>
           </div>
           <div class="field">
             <label data-en="Education" data-bn="শিক্ষা">Education</label>
-            <div class="pillrow" data-pills>
-              <button class="pill on">স্নাতক</button><button class="pill">স্নাতকোত্তর</button>
-              <button class="pill">আলিম / ফাজিল</button><button class="pill">HSC</button><button class="pill">ডাক্তার / ইঞ্জিনিয়ার</button>
+            <div class="pillrow" data-pills data-filter-group="edu">
+              <button class="pill" data-value="স্নাতক">স্নাতক</button><button class="pill" data-value="স্নাতকোত্তর">স্নাতকোত্তর</button>
+              <button class="pill" data-value="আলিম / ফাজিল">আলিম / ফাজিল</button><button class="pill" data-value="HSC">HSC</button><button class="pill" data-value="ডাক্তার / ইঞ্জিনিয়ার">ডাক্তার / ইঞ্জিনিয়ার</button>
             </div>
           </div>
           <div class="field">
             <label data-en="Marital status" data-bn="বৈবাহিক অবস্থা">Marital status</label>
-            <div class="pillrow" data-pills>
-              <button class="pill on">অবিবাহিত</button><button class="pill">বিধবা</button>
-              <button class="pill">তালাকপ্রাপ্ত</button><button class="pill">বিপত্নীক</button>
+            <div class="pillrow" data-pills data-filter-group="marital">
+              <button class="pill" data-value="অবিবাহিত">অবিবাহিত</button><button class="pill" data-value="বিধবা">বিধবা</button>
+              <button class="pill" data-value="তালাকপ্রাপ্ত">তালাকপ্রাপ্ত</button><button class="pill" data-value="বিপত্নীক">বিপত্নীক</button>
             </div>
           </div>
           <div class="field">
             <label data-en="Deen & practice" data-bn="দ্বীনদারী">Deen &amp; practice</label>
-            <div class="pillrow" data-pills>
-              <button class="pill on">নামাজি</button><button class="pill">পর্দানশীল</button>
-              <button class="pill">হাফেজ / আলেম</button><button class="pill">হালাল উপার্জন</button>
+            <div class="pillrow" data-pills data-filter-group="deen">
+              <button class="pill" data-value="নামাজি">নামাজি</button><button class="pill" data-value="পর্দানশীল">পর্দানশীল</button>
+              <button class="pill" data-value="হাফেজ / আলেম">হাফেজ / আলেম</button><button class="pill" data-value="হালাল উপার্জন">হালাল উপার্জন</button>
             </div>
           </div>
           <div class="card" style="display:flex;align-items:center;gap:12px">
-            <div style="flex:1"><h4 style="margin:0">১২৮টি biodata মিলেছে</h4><p>Saved filter হিসেবে রেখে দিলে নতুন profile এলেই notification পাবে।</p></div>
+            <div style="flex:1"><h4 style="margin:0" id="searchCount">৫০টি biodata মিলেছে</h4><p>পাত্রী ও পাত্র মিলিয়ে — সবগুলোই <b>টেস্ট ডেটা</b>। শর্ত বদলালেই সংখ্যা সরাসরি বদলাবে।</p></div>
             <button class="pill" data-toast="Filter save হয়ে গেছে">Save</button>
           </div>
-          <button class="btn" data-go="filter20">২০ ধাপের পূর্ণ Filter খুলুন</button>
-          <button class="btn ghost" data-go="biodata" style="margin-top:10px">Results দেখুন</button>
+          <button class="btn" data-go="results" id="searchResultsBtn">Results দেখুন (৫০টি)</button>
+          <button class="btn ghost" data-go="filter20" style="margin-top:10px">২০ ধাপের পূর্ণ Filter খুলুন</button>
+          <button class="resetlink" data-reset-filter style="display:block;margin:6px auto 0">সব শর্ত মুছে আবার সবাইকে দেখুন</button>
+        </section>
+
+        <!-- ============ SEARCH RESULTS ============ -->
+        <section class="screen" data-screen="results">
+          <div class="backrow">
+            <button class="backbtn" data-go="search" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <h3>সার্চ রেজাল্ট</h3>
+            <span class="testtag">টেস্ট ডেটা</span>
+          </div>
+          <div class="resulthead">
+            <p id="resultsCount"><b>৫০টি biodata</b> পাওয়া গেছে — পাত্রী ও পাত্র দুটোই আছে। নিচে স্ক্রল করে সবগুলো দেখুন, কার্ডে ট্যাপ করলেই biodata খুলবে।</p>
+            <button class="resetlink" data-reset-filter>শর্ত মুছুন</button>
+          </div>
+          <div class="activechips" id="activeChips"></div>
+          <div class="sortrow">
+            <label for="sortSelect">সাজান</label>
+            <select class="select" id="sortSelect">
+              <option value="new">নতুন আগে</option>
+              <option value="verified">Verified আগে</option>
+              <option value="ageAsc">বয়স কম থেকে বেশি</option>
+              <option value="ageDesc">বয়স বেশি থেকে কম</option>
+            </select>
+            <button class="pill" data-go="filter20" style="white-space:nowrap">Filter বদলান</button>
+          </div>
+          <div id="resultsList"></div>
+          <div class="card" id="resultsEmpty" style="display:none;text-align:center;padding:26px 18px">
+            <h4>এই শর্তে কোনো biodata মেলেনি</h4>
+            <p>কিছু শর্ত কমিয়ে আবার দেখুন — টেস্ট ডেটায় মোট ৫০টি biodata আছে।</p>
+            <button class="btn" data-reset-filter style="margin-top:14px">সব শর্ত মুছে ৫০টিই দেখুন</button>
+          </div>
         </section>
 
         <!-- ============ BIODATA ============ -->
         <section class="screen" data-screen="biodata">
           <div class="backrow">
-            <button class="backbtn" data-go="search" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="backbtn" id="bioBack" data-go="results" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
             <h3>Biodata</h3>
-            <button class="iconbtn" style="margin-left:0" data-toast="Shortlist-এ যোগ হয়েছে" aria-label="Shortlist">
+            <button class="heartbtn" id="bioHeart" aria-label="Shortlist-এ যোগ করুন">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e5638c" stroke-width="2.2"><path d="M12 20.5S3.5 15.4 3.5 9.6C3.5 6.6 5.8 4.5 8.4 4.5c1.5 0 2.9.8 3.6 2 .7-1.2 2.1-2 3.6-2 2.6 0 4.9 2.1 4.9 5.1 0 5.8-8.5 10.9-8.5 10.9Z"/></svg>
             </button>
           </div>
           <div class="biohero">
-            <div class="ring">
-              <svg width="52" height="52" viewBox="0 0 48 48" fill="none"><path d="M24 6c6 0 10 4.4 10 10.5 0 3-1 5.4-2.4 7.4L38 42H10l6.4-18.1C15 22 14 19.6 14 16.5 14 10.4 18 6 24 6Z" fill="#c9c3f7"/><ellipse cx="24" cy="17" rx="5.4" ry="6.4" fill="#efeafd"/></svg>
-            </div>
-            <h4>পাত্রী · ID DM-1042</h4>
-            <p>ছবি নীতিমালা অনুযায়ী ধাপে ধাপে প্রকাশ পায়</p>
-            <span class="vbadge">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
-              Verified biodata
-            </span>
+            <div class="ring" id="bioAvatar"></div>
+            <h4 id="bioTitle">পাত্রী · ID DM-1042</h4>
+            <p id="bioSub">টেস্ট ডেটা ১ · ছবি নীতিমালা অনুযায়ী ধাপে ধাপে প্রকাশ পায়</p>
+            <span class="vbadge" id="bioBadge"></span>
+            <span class="testtag" id="bioTestTag" style="margin-left:6px">টেস্ট ডেটা ১</span>
           </div>
           <div class="card">
-            <div class="kv">
-              <div><span>বয়স</span><b>২৫ বছর</b></div>
-              <div><span>উচ্চতা</span><b>৫′ ৪″</b></div>
-              <div><span>শিক্ষা</span><b>স্নাতকোত্তর, ঢাবি</b></div>
-              <div><span>পেশা</span><b>শিক্ষিকা</b></div>
-              <div><span>বর্তমান ঠিকানা</span><b>মিরপুর, ঢাকা</b></div>
-              <div><span>স্থায়ী ঠিকানা</span><b>কুমিল্লা</b></div>
-              <div><span>বৈবাহিক অবস্থা</span><b>অবিবাহিত</b></div>
-              <div><span>দ্বীনদারী</span><b>নামাজি, পর্দানশীল</b></div>
-            </div>
-            <div class="stagebar"><i class="done"></i><i class="done"></i><i></i><i></i><i></i></div>
-            <p style="font-size:12.5px">নীতিমালা: ধাপ ২ পর্যন্ত খোলা — আগ্রহ প্রকাশের পর দুই পক্ষের সম্মতিতে পরের ধাপ খুলবে।</p>
+            <div class="kv" id="bioKv"></div>
+            <div class="stagebar" id="bioStageBar"><i class="done"></i><i class="done"></i><i></i><i></i><i></i></div>
+            <p style="font-size:12.5px" id="bioStageNote">নীতিমালা: ধাপ ২ পর্যন্ত খোলা — আগ্রহ প্রকাশের পর দুই পক্ষের সম্মতিতে পরের ধাপ খুলবে।</p>
           </div>
           <div class="lockrow">
             <div><b>ছবি ও পূর্ণ নাম</b><span>ধাপ ৩ · সম্মতির পর</span></div>
@@ -615,7 +667,7 @@ textarea.input{resize:vertical;min-height:74px}
           </div>
           <button class="btn" id="interestBtn" style="margin-top:6px">আগ্রহ প্রকাশ করুন</button>
           <button class="btn ghost" data-go="policy" style="margin-top:10px">নীতিমালার ৫টি ধাপ দেখুন</button>
-          <div class="navrow"><button class="btn ghost" data-go="shortlist">Shortlist</button><button class="btn ghost" data-go="print">Biodata Sheet</button></div>
+          <div class="navrow"><button class="btn ghost" data-go="results">সব রেজাল্টে ফিরুন</button><button class="btn ghost" data-go="print">Biodata Sheet</button></div>
         </section>
 
         <!-- ============ SERVICES ============ -->
@@ -669,6 +721,18 @@ textarea.input{resize:vertical;min-height:74px}
           </form>
         </section>
 
+        <!-- ============ NOTIFICATIONS ============ -->
+        <section class="screen" data-screen="notifications">
+          <div class="backrow">
+            <button class="backbtn" data-go="home" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <h3>Notifications</h3>
+            <button class="pill" id="markAllRead" style="white-space:nowrap">সব পড়া হয়েছে</button>
+          </div>
+          <p style="color:#6f6c85;margin:0 0 14px;font-size:13.5px;line-height:1.55" id="notifSummary">৪টি নতুন notification আছে। যেকোনোটিতে ট্যাপ করলেই সংশ্লিষ্ট জায়গায় যাওয়া যাবে।</p>
+          <div id="notifList"></div>
+          <p style="text-align:center;color:#8b88a3;font-size:12.5px;font-weight:600;margin:4px 0 0">Notification-এ উল্লেখ করা biodata-গুলো টেস্ট ডেটা।</p>
+        </section>
+
         <!-- ============ PROFILE ============ -->
         <section class="screen" data-screen="profile">
           <div class="backrow">
@@ -699,7 +763,7 @@ textarea.input{resize:vertical;min-height:74px}
           </div>
           <div class="card" style="padding:6px 17px">
             <button class="menurow" id="adminEntry" data-go="admin" style="display:none">Admin Dashboard<small>Approval, user, notice ও service পরিচালনা</small><span class="tag" style="margin-left:auto">Admin</span></button>
-            <button class="menurow" data-go="biodata">আমার biodata দেখুন<small>অন্যরা যেভাবে দেখে</small><span class="chev">›</span></button>
+            <button class="menurow" id="myBioRow">আমার biodata দেখুন<small>অন্যরা যেভাবে দেখে</small><span class="chev">›</span></button>
             <button class="menurow" data-toast="Admin approval: অপেক্ষমাণ">Approval status<small>সম্পূর্ণ profile + admin অনুমোদনের পরই দৃশ্যমান</small><span class="tag" style="margin-left:auto">Pending</span></button>
             <button class="menurow" data-go="form">Biodata Form — ১১ ধাপ<small>৪৫টি প্রশ্ন, খসড়া সংরক্ষিত হয়</small><span class="chev">›</span></button>
             <button class="menurow" data-go="shortlist">Shortlist / Saved<small>পছন্দের biodata</small><span class="chev">›</span></button>
@@ -727,7 +791,7 @@ textarea.input{resize:vertical;min-height:74px}
             <h3>Admin Dashboard</h3>
             <span class="tag">Admin</span>
           </div>
-          <div class="card usercard" style="background:linear-gradient(140deg,var(--indigo-deep),var(--indigo));border:0;color:#fff">
+          <div class="card usercard" style="background:var(--indigo-deep);border:0;color:#fff">
             <span class="avatar" id="adminAvatar">অ্যা</span>
             <div style="flex:1;min-width:0">
               <h4 id="adminName" style="color:#fff">অ্যাডমিন · টেস্ট ডেটা ১</h4>
@@ -795,16 +859,16 @@ textarea.input{resize:vertical;min-height:74px}
           <div class="backrow"><button class="backbtn" data-go="search" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>২০ ধাপের Filter</h3><span class="tag" id="filterStepTag">ধাপ ১/২০</span></div>
           <p style="color:#7a76a6;margin:0;font-size:13.5px">HTML ভার্সনের সব filter field — মোবাইলে এক ধাপে একটা করে, নিচে মিলের সংখ্যা সরাসরি বদলায়।</p>
           <div class="prog"><i id="filterProg" style="width:5%"></i></div>
-          <div class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><h4 style="margin:0" id="filterCount">১২৮টি biodata মিলেছে</h4><p>শর্ত বদলালেই সংখ্যা আপডেট হবে।</p></div><button class="pill" data-toast="Filter save হয়ে গেছে">Save filter</button></div>
+          <div class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><h4 style="margin:0" id="filterCount">৫০টি biodata মিলেছে</h4><p>মোট ৫০টি টেস্ট ডেটা থেকে — শর্ত বদলালেই সংখ্যা সরাসরি বদলাবে।</p></div><button class="pill" data-toast="Filter save হয়ে গেছে">Save filter</button></div>
           <div id="filterBody"></div>
           <div class="navrow"><button class="btn ghost" id="filterPrev">পেছনে</button><button class="btn" id="filterNext">পরের ধাপ</button></div>
-          <button class="btn ghost" data-go="biodata" style="margin-top:10px">এখনই Results দেখুন</button>
+          <button class="btn ghost" data-go="results" id="filterResultsBtn" style="margin-top:10px">এখনই Results দেখুন (৫০টি)</button>
         </section>
 
         <!-- ============ PACKAGES ============ -->
         <section class="screen" data-screen="packages">
           <div class="backrow"><button class="backbtn" data-go="services" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Packages ও Custom</h3></div>
-          <div class="card" style="background:linear-gradient(130deg,var(--indigo),var(--violet));border:0"><p style="color:#fff;font-weight:700">উদ্বোধনী অফার: Premium প্যাকেজে ৫০% ছাড়, Wedding Planning নিলে কুফু পরামর্শ সম্পূর্ণ ফ্রি!</p></div>
+          <div class="card" style="background:var(--lav-soft);border-color:#ddd8f5"><p style="color:var(--indigo-deep);font-weight:600">উদ্বোধনী অফার: Premium প্যাকেজে ৫০% ছাড়, Wedding Planning নিলে কুফু পরামর্শ সম্পূর্ণ ফ্রি!</p></div>
           <div id="pkgList"></div>
           <h3 class="sec" style="margin-top:18px">Custom Package বানান</h3>
           <p style="color:#7a76a6;margin:0 0 12px;font-size:13.5px">পছন্দের সেবা বাছুন — ন্যূনতম খরচ নিচে সরাসরি হিসাব হবে।</p>
@@ -841,8 +905,8 @@ textarea.input{resize:vertical;min-height:74px}
           <div class="backrow"><button class="backbtn" data-go="form" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Biodata Print / PDF</h3></div>
           <div class="warn"><b>ছবি বাকি আছে:</b> ছবি বাধ্যতামূলক — ছবি ছাড়া biodata জমা দেওয়া যাবে না। Form-এর ধাপ ২ থেকে ছবি যোগ করুন।</div>
           <div class="sheetdoc">
-            <h4>Dream Marriage</h4><p class="sub2">Halal · Trusted · Harmonious — Biodata · ID DM-1042</p>
-            <table>
+            <h4>Dream Marriage</h4><p class="sub2" id="sheetSub">Halal · Trusted · Harmonious — Biodata · ID DM-1042 · টেস্ট ডেটা ১</p>
+            <table id="sheetTable">
               <tr><td>ধরন</td><td>পাত্রী · অবিবাহিত</td></tr>
               <tr><td>বয়স / উচ্চতা / ওজন</td><td>২৫ বছর · ৫′ ৪″ · ৫০–৫৫ কেজি</td></tr>
               <tr><td>গায়ের রং / রক্তের গ্রুপ</td><td>শ্যামলা · B+</td></tr>
@@ -965,13 +1029,13 @@ textarea.input{resize:vertical;min-height:74px}
           <div class="grab"></div>
           <h3>Quick filters</h3>
           <p class="sub">Home feed-এর জন্য — পূর্ণাঙ্গ খোঁজ Search screen-এ।</p>
-          <div class="field"><label>বয়স সর্বোচ্চ · <b id="sheetAgeOut">30</b></label>
-            <input type="range" id="sheetAge" min="18" max="60" value="30" aria-label="Maximum age"></div>
+          <div class="field"><label>বয়স সর্বোচ্চ · <b id="sheetAgeOut">৬০</b></label>
+            <input type="range" id="sheetAge" min="18" max="60" value="60" aria-label="Maximum age"></div>
           <div class="field"><label>জেলা</label>
-            <div class="pillrow" data-pills><button class="pill on">ঢাকা</button><button class="pill">চট্টগ্রাম</button><button class="pill">খুলনা</button><button class="pill">সব জেলা</button></div></div>
+            <div class="pillrow" data-pills id="sheetDistrict"><button class="pill" data-value="ঢাকা">ঢাকা</button><button class="pill" data-value="চট্টগ্রাম">চট্টগ্রাম</button><button class="pill" data-value="খুলনা">খুলনা</button><button class="pill on" data-value="all">সব জেলা</button></div></div>
           <div class="field"><label>শুধু verified biodata</label>
-            <div class="seg" data-seg><button class="on">হ্যাঁ</button><button>সবাই</button></div></div>
-          <button class="btn" id="applyFilters">Apply filters</button>
+            <div class="seg" id="sheetVerifiedSeg"><button data-verified="1">হ্যাঁ</button><button class="on" data-verified="0">সবাই</button></div></div>
+          <button class="btn" id="applyFilters">Apply করে Results দেখুন</button>
         </div>
         <div class="sheet" id="createSheet" role="dialog" aria-label="Create">
           <div class="grab"></div>
@@ -1001,12 +1065,13 @@ textarea.input{resize:vertical;min-height:74px}
         <div class="sw"><i style="background:#7c6cf0"></i><span>Violet<br><code>#7C6CF0</code></span></div>
         <div class="sw"><i style="background:#c9c3f7"></i><span>Lavender<br><code>#C9C3F7</code></span></div>
         <div class="sw"><i style="background:#e9e6fd"></i><span>Lavender Soft<br><code>#E9E6FD</code></span></div>
-        <div class="sw"><i style="background:#f4f3fc"></i><span>App Background<br><code>#F4F3FC</code></span></div>
+        <div class="sw"><i style="background:#faf9f7"></i><span>App Background<br><code>#FAF9F7</code></span></div>
       </div>
       <div class="note"><b>Typography — Baloo Da 2</b><span>Website-এর মতোই পুরো app-এ একটাই font; বাংলা ও English দুটোই সুন্দর বসে।</span></div>
-      <div class="note"><b>Shape language</b><span>বড় rounded card (22–26px), pill chip, নরম lavender shadow — reference-এর মতোই শান্ত, বিশ্বাসযোগ্য ভাব।</span></div>
+      <div class="note"><b>Shape language</b><span>সাদা card (16px radius), pill chip, হালকা shadow, plain off-white background — reference-এর মতোই শান্ত, বিশ্বাসযোগ্য ভাব।</span></div>
       <div class="note"><b>ছবির নীতি</b><span>মুখের ছবি নয় — faceless illustration ও icon medallion। ছবি শুধু নীতিমালার সম্মতির ধাপে।</span></div>
       <div class="note"><b>Login ও user বদলানো</b><span>Login screen-এ role dropdown (Bride/Groom/Guardian/ঘটক/Admin) + টেস্ট ডেটা ১,২,৩ বোতাম। Profile থেকে Logout করলেই Login screen ফিরে আসে; Admin হিসেবে ঢুকলে Admin Dashboard খোলে, বাকিদের Home/Profile তাদের role অনুযায়ী বদলায়।</span></div>
+      <div class="note"><b>Search results</b><span>পাত্রী ও পাত্র মিলিয়ে ৫০টি টেস্ট ডেটা biodata কার্ড — প্রতিটিতে টেস্ট ডেটা লেবেল, মুখের ছবি ছাড়া faceless avatar। Quick filter ও ২০ ধাপের filter দুটোই একই তালিকা সরাসরি কমায়, কার্ডে ট্যাপ করলেই সেই biodata-র detail খোলে।</span></div>
       <div class="note"><b>Navigation</b><span>নিচে ৫টি: Home · Services · মাঝখানে বড় + · Messages · Profile (badge সহ) — reference অনুযায়ী।</span></div>
       <div class="note"><b>Android + iOS</b><span>একই Flutter codebase; iOS-এ safe-area ও home indicator, Android-এ Material ripple ও back gesture — design এক, আচরণ platform অনুযায়ী।</span></div>
     </aside>
@@ -1023,7 +1088,7 @@ textarea.input{resize:vertical;min-height:74px}
   app/router.dart       <span class="c">// go_router — 5-tab shell + sheets</span>
   features/
     home/               <span class="c">// feed, chips, services strip</span>
-    search/             <span class="c">// 20-step filter, saved filters</span>
+    search/             <span class="c">// results list (50 test biodata), 20-step filter</span>
     form/               <span class="c">// 11-step biodata form, print/PDF</span>
     packages/           <span class="c">// packages, custom minimum-cost query</span>
     quiz/               <span class="c">// kufu & financial compatibility</span>
@@ -1045,8 +1110,8 @@ textarea.input{resize:vertical;min-height:74px}
         <tr><th>Token</th><th>Value</th><th>ব্যবহার</th></tr>
         <tr><td><code>colorPrimary</code></td><td>#4338CA</td><td>Button, active chip, FAB</td></tr>
         <tr><td><code>colorSurface</code></td><td>#FFFFFF</td><td>Card, sheet</td></tr>
-        <tr><td><code>colorBackground</code></td><td>#F4F3FC</td><td>Screen background</td></tr>
-        <tr><td><code>radiusCard</code></td><td>22</td><td>Feed / biodata card</td></tr>
+        <tr><td><code>colorBackground</code></td><td>#FAF9F7</td><td>Screen background</td></tr>
+        <tr><td><code>radiusCard</code></td><td>16</td><td>Feed / biodata card</td></tr>
         <tr><td><code>radiusPill</code></td><td>999</td><td>Chip, tag, badge</td></tr>
         <tr><td><code>fontFamily</code></td><td>BalooDa2</td><td>সব text</td></tr>
         <tr><td><code>touchTarget</code></td><td>48dp min</td><td>সব button / row</td></tr>
@@ -1065,41 +1130,43 @@ var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelect
 var SCREENS=[
  {id:'login',n:'1',t:'Login / User বদলান',d:'Role dropdown + টেস্ট ডেটা ১,২,৩',cap:'<b>Login</b> — role বেছে টেস্ট ডেটা ১, ২, ৩ বদলে সেই user হিসেবে ঢুকুন; Admin বাছলে Admin Dashboard খুলবে।'},
  {id:'home',n:'2',t:'Home',d:'Feed, services strip, chips',cap:'<b>Home</b> — reference layout-ই, শুধু sage/gold বদলে আমাদের indigo/lavender। উপরে দেখা যাবে এখন কোন user হিসেবে আছেন।'},
- {id:'search',n:'3',t:'Search / Filters',d:'পাত্র-পাত্রী খোঁজ, saved filter',cap:'<b>Search</b> — website-এর filter flow-ই mobile-এ সহজ করে; pill আর slider দিয়ে দ্রুত বাছাই।'},
- {id:'biodata',n:'4',t:'Biodata detail',d:'Stage lock, verified badge',cap:'<b>Biodata</b> — মুখের ছবি ছাড়া, নীতিমালার ধাপ অনুযায়ী তথ্য lock/unlock।'},
- {id:'services',n:'5',t:'Special services',d:'Verification, coordination, events',cap:'<b>Services</b> — তোমার PDF-এর তিনটি বিশেষ সার্ভিসই app-এর ভেতরে booking flow সহ।'},
- {id:'messages',n:'6',t:'Messages',d:'তালিকা থেকে চ্যাট খুলুন',cap:'<b>Messages</b> — যেকোনো কথোপকথনে ট্যাপ করলেই পুরো চ্যাট এই ফোনের ভেতরেই খুলবে; chat খোলে দুই পক্ষের আগ্রহ ও অভিভাবকের সম্মতির পরেই।'},
- {id:'chat',n:'21',t:'Chat thread',d:'মেসেজের ভেতরেই কথোপকথন',cap:'<b>Chat</b> — মেসেজ তালিকা থেকে খোলা কথোপকথন; নিচে লিখে পাঠালেই bubble যোগ হবে, উপরের তীরে তালিকায় ফেরা যাবে।'},
- {id:'profile',n:'7',t:'My profile + Logout',d:'Completion, approval, user বদলানো',cap:'<b>Profile</b> — এখন কোন user আছেন, biodata কতটা সম্পূর্ণ, আর নিচে <b>Logout</b> — Logout করলেই Login screen থেকে অন্য role বেছে ঢোকা যাবে।'},
- {id:'admin',n:'8',t:'Admin Dashboard',d:'শুধু Admin হিসেবে Login করলে',cap:'<b>Admin Dashboard</b> — Login screen-এ Admin বেছে ঢুকলেই এই view; approval queue, user পরিচালনা, notice এখান থেকে।'},
- {id:'register',n:'9',t:'Registration',d:'Bride / Groom / Guardian / ঘটক',cap:'<b>Registration</b> — আগে ভূমিকা, তারপর ১১ ধাপের পূর্ণ biodata form। Google দিয়েও একই নিয়ম।'},
- {id:'policy',n:'10',t:'নীতিমালা',d:'তথ্য প্রকাশের ৫ ধাপ',cap:'<b>নীতিমালা</b> — কোন ধাপে কী তথ্য খোলে, timeline আকারে পরিষ্কার করে।'},
- {id:'form',n:'11',t:'Biodata Form — ১১ ধাপ',d:'PDF form-এর ৪৫টি প্রশ্ন, ধাপে ধাপে',cap:'<b>Biodata Form</b> — HTML ভার্সনের পুরো ১১ ধাপের form মোবাইলে: মালিকানা থেকে প্রত্যাশা ও ঘোষণা পর্যন্ত, ছবি বাধ্যতামূলক নোটিশসহ।'},
- {id:'filter20',n:'12',t:'Filter — ২০ ধাপ',d:'সব filter field, মিলের সংখ্যাসহ',cap:'<b>২০ ধাপের Filter</b> — ধর্ম, সন্তান, ওজন, রক্তের গ্রুপ, আয়, স্কোর, রাজনৈতিক/ধর্মীয় ব্যাকগ্রাউন্ডসহ সব field।'},
- {id:'packages',n:'13',t:'Packages + Custom',d:'ন্যূনতম খরচের হিসাব ও জিজ্ঞাসা',cap:'<b>Packages</b> — Basic/Premium/Wedding আর নিজের মতো Custom Package; সেবা বাছলেই ন্যূনতম খরচ হিসাব হয়।'},
- {id:'quiz',n:'14',t:'কুফু / আর্থিক সংগতি Quiz',d:'সামঞ্জস্যের সূচক ও মিলের ফল',cap:'<b>কুফু Quiz</b> — আর্থিক সংগতিসহ ৬টি সূচকে মিলের ফল, আর্থিক সীমা slider সহ।'},
- {id:'shortlist',n:'15',t:'Shortlist / Saved',d:'পছন্দের biodata এক জায়গায়',cap:'<b>Shortlist</b> — সংরক্ষিত biodata দেখা ও সরানো যায়।'},
- {id:'print',n:'16',t:'Biodata Sheet',d:'A4 sheet preview, download ও ছাপানো',cap:'<b>Biodata Sheet</b> — আপনার PDF form-এর design-এ A4 sheet; download করে browser থেকে ছাপানো বা Save as PDF করার নির্দেশনাসহ।'},
- {id:'stories',n:'17',t:'সফল গল্প, পরিসংখ্যান, Review',d:'Testimonial, সংখ্যা, star review',cap:'<b>সফল গল্প ও পরিসংখ্যান</b> — পুনর্বিবাহের নারী/পুরুষ বিভাজনসহ, আর non-admin user-দের review form।'},
- {id:'kazi',n:'18',t:'কাজী তালিকা',d:'এলাকা দিয়ে খুঁজে বাছাই',cap:'<b>কাজী তালিকা</b> — ম্যাচ নিশ্চিত হলে এলাকা অনুযায়ী খুঁজে কাজী বাছাই করা যায়।'},
- {id:'guardian',n:'19',t:'Guardian Dashboard',d:'পরিচালিত biodata ও আগ্রহ',cap:'<b>Guardian Dashboard</b> — নিকটাত্মীয়ের biodata, আগ্রহ, shortlist ও কাজী এক জায়গায়।'},
- {id:'ghotok',n:'20',t:'ঘটক Dashboard',d:'প্রোফাইল, প্রস্তাব, commission',cap:'<b>ঘটক Dashboard</b> — পরিচালিত প্রোফাইল, চলমান প্রস্তাব ও সফল বিয়েতে commission।'}
+ {id:'search',n:'3',t:'Search / Filters',d:'পাত্র-পাত্রী খোঁজ, saved filter',cap:'<b>Search</b> — সবাই / পাত্রী / পাত্র, বয়স, জেলা, শিক্ষা, বৈবাহিক অবস্থা ও দ্বীনদারী দিয়ে বাছাই; শর্ত বদলালেই মিলের সংখ্যা সরাসরি বদলায়।'},
+ {id:'results',n:'4',t:'Search Results — সব biodata',d:'৫০টি টেস্ট ডেটা কার্ড, স্ক্রল করে দেখুন',cap:'<b>Search Results</b> — পাত্রী ও পাত্র মিলিয়ে ৫০টি টেস্ট ডেটা biodata কার্ড; filter অনুযায়ী তালিকা কমে, কার্ডে ট্যাপ করলেই সেই biodata খোলে, ♥ দিয়ে shortlist করা যায়।'},
+ {id:'biodata',n:'5',t:'Biodata detail',d:'Stage lock, verified badge',cap:'<b>Biodata</b> — Results-এর যেকোনো কার্ড থেকে খোলে; মুখের ছবি ছাড়া, নীতিমালার ধাপ অনুযায়ী তথ্য lock/unlock, উপরে টেস্ট ডেটা লেবেল।'},
+ {id:'services',n:'6',t:'Special services',d:'Verification, coordination, events',cap:'<b>Services</b> — তোমার PDF-এর তিনটি বিশেষ সার্ভিসই app-এর ভেতরে booking flow সহ।'},
+ {id:'messages',n:'7',t:'Messages',d:'তালিকা থেকে চ্যাট খুলুন',cap:'<b>Messages</b> — যেকোনো কথোপকথনে ট্যাপ করলেই পুরো চ্যাট এই ফোনের ভেতরেই খুলবে; chat খোলে দুই পক্ষের আগ্রহ ও অভিভাবকের সম্মতির পরেই।'},
+ {id:'chat',n:'8',t:'Chat thread',d:'মেসেজের ভেতরেই কথোপকথন',cap:'<b>Chat</b> — মেসেজ তালিকা থেকে খোলা কথোপকথন; নিচে লিখে পাঠালেই bubble যোগ হবে, উপরের তীরে তালিকায় ফেরা যাবে।'},
+ {id:'notifications',n:'9',t:'Notifications',d:'Bell থেকে আগ্রহ, approval, message',cap:'<b>Notifications</b> — Home-এর bell (badge সহ) ট্যাপ করলেই এই তালিকা; আগ্রহ, profile approval, verification, message ও notice — unread dot, সময় আর সব পড়া হয়েছে বোতামসহ।'},
+ {id:'profile',n:'10',t:'My profile + Logout',d:'Completion, approval, user বদলানো',cap:'<b>Profile</b> — এখন কোন user আছেন, biodata কতটা সম্পূর্ণ, আর নিচে <b>Logout</b> — Logout করলেই Login screen থেকে অন্য role বেছে ঢোকা যাবে।'},
+ {id:'admin',n:'11',t:'Admin Dashboard',d:'শুধু Admin হিসেবে Login করলে',cap:'<b>Admin Dashboard</b> — Login screen-এ Admin বেছে ঢুকলেই এই view; approval queue, user পরিচালনা, notice এখান থেকে।'},
+ {id:'register',n:'12',t:'Registration',d:'Bride / Groom / Guardian / ঘটক',cap:'<b>Registration</b> — আগে ভূমিকা, তারপর ১১ ধাপের পূর্ণ biodata form। Google দিয়েও একই নিয়ম।'},
+ {id:'policy',n:'13',t:'নীতিমালা',d:'তথ্য প্রকাশের ৫ ধাপ',cap:'<b>নীতিমালা</b> — কোন ধাপে কী তথ্য খোলে, timeline আকারে পরিষ্কার করে।'},
+ {id:'form',n:'14',t:'Biodata Form — ১১ ধাপ',d:'PDF form-এর ৪৫টি প্রশ্ন, ধাপে ধাপে',cap:'<b>Biodata Form</b> — HTML ভার্সনের পুরো ১১ ধাপের form মোবাইলে: মালিকানা থেকে প্রত্যাশা ও ঘোষণা পর্যন্ত, ছবি বাধ্যতামূলক নোটিশসহ।'},
+ {id:'filter20',n:'15',t:'Filter — ২০ ধাপ',d:'সব filter field, মিলের সংখ্যাসহ',cap:'<b>২০ ধাপের Filter</b> — ধর্ম, সন্তান, ওজন, রক্তের গ্রুপ, আয়, স্কোর, রাজনৈতিক/ধর্মীয় ব্যাকগ্রাউন্ডসহ সব field।'},
+ {id:'packages',n:'16',t:'Packages + Custom',d:'ন্যূনতম খরচের হিসাব ও জিজ্ঞাসা',cap:'<b>Packages</b> — Basic/Premium/Wedding আর নিজের মতো Custom Package; সেবা বাছলেই ন্যূনতম খরচ হিসাব হয়।'},
+ {id:'quiz',n:'17',t:'কুফু / আর্থিক সংগতি Quiz',d:'সামঞ্জস্যের সূচক ও মিলের ফল',cap:'<b>কুফু Quiz</b> — আর্থিক সংগতিসহ ৬টি সূচকে মিলের ফল, আর্থিক সীমা slider সহ।'},
+ {id:'shortlist',n:'18',t:'Shortlist / Saved',d:'পছন্দের biodata এক জায়গায়',cap:'<b>Shortlist</b> — সংরক্ষিত biodata দেখা ও সরানো যায়।'},
+ {id:'print',n:'19',t:'Biodata Sheet',d:'A4 sheet preview, download ও ছাপানো',cap:'<b>Biodata Sheet</b> — আপনার PDF form-এর design-এ A4 sheet; download করে browser থেকে ছাপানো বা Save as PDF করার নির্দেশনাসহ।'},
+ {id:'stories',n:'20',t:'সফল গল্প, পরিসংখ্যান, Review',d:'Testimonial, সংখ্যা, star review',cap:'<b>সফল গল্প ও পরিসংখ্যান</b> — পুনর্বিবাহের নারী/পুরুষ বিভাজনসহ, আর non-admin user-দের review form।'},
+ {id:'kazi',n:'21',t:'কাজী তালিকা',d:'এলাকা দিয়ে খুঁজে বাছাই',cap:'<b>কাজী তালিকা</b> — ম্যাচ নিশ্চিত হলে এলাকা অনুযায়ী খুঁজে কাজী বাছাই করা যায়।'},
+ {id:'guardian',n:'22',t:'Guardian Dashboard',d:'পরিচালিত biodata ও আগ্রহ',cap:'<b>Guardian Dashboard</b> — নিকটাত্মীয়ের biodata, আগ্রহ, shortlist ও কাজী এক জায়গায়।'},
+ {id:'ghotok',n:'23',t:'ঘটক Dashboard',d:'প্রোফাইল, প্রস্তাব, commission',cap:'<b>ঘটক Dashboard</b> — পরিচালিত প্রোফাইল, চলমান প্রস্তাব ও সফল বিয়েতে commission।'}
 ];
 var CHECK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4338ca" stroke-width="3.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
 var SERVICES_STRIP=['Verification','Biodata Writing','Profile Matching','Media','Counselling','Courses'];
 var CHIPS=[['all','All'],['bride','Bride'],['groom','Groom'],['notices','Notices'],['family','Family Life']];
 var ICONS={
- bride:'<svg width="34" height="34" viewBox="0 0 48 48" fill="none"><path d="M24 6c6 0 10 4.4 10 10.5 0 3-1 5.4-2.4 7.4L38 42H10l6.4-18.1C15 22 14 19.6 14 16.5 14 10.4 18 6 24 6Z" fill="#7c6cf0"/><ellipse cx="24" cy="17" rx="5.4" ry="6.4" fill="#efeafd"/></svg>',
- groom:'<svg width="34" height="34" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="15" r="7.5" fill="#c9c3f7"/><path d="M9 42c1.6-8.4 7.6-12.5 15-12.5S37.4 33.6 39 42H9Z" fill="#4338ca"/><path d="M21 30h6l-3 6-3-6Z" fill="#fff"/></svg>',
- note:'<svg width="30" height="30" viewBox="0 0 24 24" fill="#c93a6b"><path d="M3 10v4a1 1 0 0 0 1 1h2l4.5 5.2a1 1 0 0 0 1.7-.7V16l7.6 2.5A1.6 1.6 0 0 0 21.5 17V7a1.6 1.6 0 0 0-2.1-1.5L6.2 9H4a1 1 0 0 0-1 1Z"/></svg>',
- tip:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#a06a00" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.7.5 1 1.2 1.1 2.1h4.8c.1-.9.4-1.6 1.1-2.1A6 6 0 0 0 12 3Z" fill="#ffe3ae"/></svg>'
+ bride:'<svg viewBox="0 0 64 64" style="width:100%;height:100%" aria-hidden="true"><rect width="64" height="64" fill="#e9e6fb"/><path d="M8 64c2-11 9-17 24-17s22 6 24 17H8Z" fill="#4338ca"/><path d="M32 7c10 0 15.5 8 15.5 19 0 12-6.5 21-15.5 21S16.5 38 16.5 26C16.5 15 22 7 32 7Z" fill="#6d5df0"/><ellipse cx="32" cy="27" rx="8.6" ry="10.6" fill="#f3cdaa"/><path d="M23.5 24c.8-6 4-9 8.5-9s7.7 3 8.5 9c-2.2-3.4-5-5-8.5-5s-6.3 1.6-8.5 5Z" fill="#8f83f5"/></svg>',
+ groom:'<svg viewBox="0 0 64 64" style="width:100%;height:100%" aria-hidden="true"><rect width="64" height="64" fill="#e3e0f7"/><path d="M6 64c2-12 10-18 26-18s24 6 26 18H6Z" fill="#2b2570"/><path d="M25 46l7 13 7-13-4-2h-6l-4 2Z" fill="#fff"/><path d="M30.4 45h3.2l-.7 8h-1.8l-.7-8Z" fill="#4338ca"/><rect x="28" y="36" width="8" height="9" rx="3" fill="#eebd93"/><circle cx="22.6" cy="28" r="2.6" fill="#f3cdaa"/><circle cx="41.4" cy="28" r="2.6" fill="#f3cdaa"/><ellipse cx="32" cy="27" rx="9.2" ry="11" fill="#f3cdaa"/><path d="M22.6 27c-.6-9 3.4-14 9.4-14s10 5 9.4 14c-1.2-5.6-4.4-8-9.4-8s-8.2 2.4-9.4 8Z" fill="#2e2a3a"/></svg>',
+ note:'<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h2l4.5 5.2a1 1 0 0 0 1.7-.7V16l7.6 2.5A1.6 1.6 0 0 0 21.5 17V7a1.6 1.6 0 0 0-2.1-1.5L6.2 9H4a1 1 0 0 0-1 1Z" fill="#4338ca"/><path d="M6.2 9.6 18 6.2v11.6L6.2 14.4V9.6Z" fill="#fff" opacity=".85"/></svg>',
+ tip:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#a06a00" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.7.5 1 1.2 1.1 2.1h4.8c.1-.9.4-1.6 1.1-2.1A6 6 0 0 0 12 3Z" fill="#ffe3ae"/></svg>'
 };
 var FEED=[
- {cat:'bride',icon:'bride',cls:'m-bride',title:'Looking for a bride…',text:'২৮ বছর, ঢাকায় চাকরিজীবী পাত্রের জন্য দ্বীনদার পাত্রী খোঁজা হচ্ছে। Verified biodata।',tag:'Bride',time:'5 mins ago',go:'biodata'},
- {cat:'groom',icon:'groom',cls:'m-groom',title:'Looking for a groom…',text:'২৫ বছর, স্নাতকোত্তর পাত্রীর পরিবার থেকে উপযুক্ত পাত্রের সন্ধান। অভিভাবক পরিচালিত।',tag:'Groom',time:'15 mins ago',go:'biodata'},
- {cat:'notices',icon:'note',cls:'m-note',title:'Notices',text:'Pre-marriage counselling-এর নতুন batch শুরু হচ্ছে — আসন সীমিত, app থেকেই booking।',tag:'Notice',tagcls:'rose',time:'1 hour ago',go:'services'},
- {cat:'family',icon:'tip',cls:'m-tip',title:'Tips for Effective Conjugal Life',text:'দাম্পত্য জীবনে পারস্পরিক সম্মান ও যোগাযোগ — সাপ্তাহিক লেখা, পরিবার বিভাগে।',tag:'Family Life',tagcls:'amber',time:'Yesterday',go:'policy'},
- {cat:'bride',icon:'bride',cls:'m-bride',title:'নতুন verified biodata',text:'চট্টগ্রামের ২৪ বছর বয়সী পাত্রীর biodata admin approval পেয়েছে।',tag:'Bride',time:'2 hours ago',go:'biodata'}
+ {cat:'bride',icon:'bride',cls:'m-bride',title:'Looking for bride…',text:'২৮ বছর বয়সী, ঢাকায় বেসরকারি চাকরিরত পাত্রের জন্য দ্বীনদার ও পর্দানশীল পাত্রী খোঁজা হচ্ছে। যোগাযোগ হবে পরিবারের সম্মতিতে, নীতিমালার ধাপ অনুযায়ী।',tag:'Bride',time:'5 mins ago',go:'results',gender:'bride'},
+ {cat:'groom',icon:'groom',cls:'m-groom',title:'Looking for groom…',text:'২৫ বছর বয়সী, স্নাতকোত্তর পাত্রীর পরিবার থেকে হালাল উপার্জনকারী উপযুক্ত পাত্রের সন্ধান করা হচ্ছে। biodata অভিভাবক পরিচালিত।',tag:'Groom',time:'15 mins ago',go:'results',gender:'groom'},
+ {cat:'notices',icon:'note',cls:'m-note',title:'Notices',text:'Pre-marriage counselling-এর নতুন batch আগামী শুক্রবার থেকে শুরু হচ্ছে। আসন সীমিত — আগ্রহীরা Services থেকে booking করে রাখুন।',tag:'Notice',tagcls:'rose',time:'1 hour ago',go:'services'},
+ {cat:'family',icon:'tip',cls:'m-tip',title:'Tips for Effective Conjugal Life',text:'দাম্পত্য জীবনে পারস্পরিক সম্মান, ধৈর্য আর খোলামেলা যোগাযোগ — এই সপ্তাহের লেখা Family Life বিভাগে প্রকাশিত হয়েছে।',tag:'Family Life',tagcls:'amber',time:'Yesterday',go:'policy'},
+ {cat:'bride',icon:'bride',cls:'m-bride',title:'নতুন verified biodata',text:'চট্টগ্রামের ২৪ বছর বয়সী শিক্ষিকা পাত্রীর biodata admin approval পেয়েছে। Search results-এ টেস্ট ডেটা কার্ডগুলোর মধ্যে দেখা যাবে।',tag:'Bride',time:'2 hours ago',go:'results',gender:'bride'}
 ];
 var SVC_LIST=[
  {icon:'note',cls:'m-note',t:'০১ · Verification Service',d:'ঠিকানা, পরিবার, দ্বীনদারী, হালাল উপার্জন — প্রতিনিধি সরাসরি গিয়ে যাচাই করে। কোন বিষয়ে জানতে চান, app-এ বেছে নিন।'},
@@ -1157,7 +1224,7 @@ $('#feedChips').innerHTML=CHIPS.map(function(c,i){
 function renderFeed(cat){
   var items=FEED.filter(function(f){return cat==='all'||f.cat===cat});
   $('#feed').innerHTML=items.map(function(f){
-    return '<button class="feedcard" data-go="'+f.go+'"><span class="medallion '+f.cls+'">'+ICONS[f.icon]+'</span>'+
+    return '<button class="feedcard" data-go="'+f.go+'"'+(f.gender?' data-feed-gender="'+f.gender+'"':'')+'><span class="medallion '+f.cls+'">'+ICONS[f.icon]+'</span>'+
       '<span class="body"><h4>'+f.title+'</h4><p>'+f.text+'</p>'+
       '<span class="meta"><span class="tag '+(f.tagcls||'')+'">'+f.tag+'</span><span class="time">'+f.time+'</span></span></span></button>';
   }).join('');
@@ -1232,6 +1299,47 @@ $('#chatForm').addEventListener('submit',function(e){
   scrollChat();
   input.focus();
 });
+
+/* ---------- notifications (bell in header) ---------- */
+var NOTIFS=[
+ {icon:'bride',cls:'m-bride',t:'নতুন আগ্রহ এসেছে',p:'পাত্রী · ID DM-1077 (টেস্ট ডেটা ২) আপনার biodata-তে আগ্রহ প্রকাশ করেছেন। সম্মতি দিলে নীতিমালার ধাপ ৩ খুলবে।',time:'১০ মিনিট আগে',tag:'আগ্রহ',unread:true,profile:'DM-1077'},
+ {icon:'note',cls:'m-note',t:'Profile approved হয়েছে',p:'আলহামদুলিল্লাহ — আপনার biodata admin approval পেয়েছে। এখন অন্যরা search results-এ আপনার profile খুঁজে পাবে।',time:'১ ঘণ্টা আগে',tag:'Approval',unread:true,go:'profile'},
+ {icon:'groom',cls:'m-groom',t:'Verification update',p:'Verification Team জানিয়েছে: ঠিকানা ও পরিবারের যাচাই সম্পন্ন, report আপনার profile-এ যোগ হয়েছে।',time:'৩ ঘণ্টা আগে',tag:'Verification',unread:true,chat:2},
+ {icon:'bride',cls:'m-bride',t:'নতুন message',p:'পাত্রীর অভিভাবক: “আলহামদুলিল্লাহ। তাহলে পরের ধাপে পরিবারিক আলোচনার জন্য সময় ঠিক করা যায় কি?”',time:'সকাল ১০:২৪',tag:'Message',unread:true,chat:0},
+ {icon:'note',cls:'m-note',t:'Notice: counselling batch',p:'Pre-marriage counselling-এর নতুন batch আগামী শুক্রবার থেকে শুরু হচ্ছে। আসন সীমিত, Services থেকে booking করুন।',time:'গতকাল',tag:'Notice',unread:false,go:'services'},
+ {icon:'tip',cls:'m-tip',t:'Shortlist-এর biodata update',p:'আপনার shortlist করা পাত্র · ID DM-2031 (টেস্ট ডেটা ১)-এর biodata-তে নতুন তথ্য যোগ হয়েছে।',time:'গতকাল',tag:'Shortlist',unread:false,profile:'DM-2031'},
+ {icon:'groom',cls:'m-groom',t:'কাজী তালিকা খুলেছে',p:'আপনাদের ম্যাচ ধাপ ৪-এ পৌঁছেছে — এখন এলাকা অনুযায়ী কাজীর তালিকা থেকে একজন বাছাই করা যাবে।',time:'২ দিন আগে',tag:'কাজী',unread:false,go:'kazi'}
+];
+function unreadCount(){return NOTIFS.filter(function(n){return n.unread}).length}
+function renderNotifs(){
+  var u=unreadCount();
+  var badge=$('#bellBadge');
+  badge.textContent=u; badge.style.display=u?'grid':'none';
+  $('#notifSummary').textContent=u?bnNum(u)+'টি নতুন notification আছে। যেকোনোটিতে ট্যাপ করলেই সংশ্লিষ্ট জায়গায় যাওয়া যাবে।':'সব notification পড়া হয়েছে।';
+  $('#markAllRead').disabled=!u;
+  $('#markAllRead').style.opacity=u?'1':'.55';
+  $('#notifList').innerHTML=NOTIFS.map(function(n,i){
+    return '<button class="msgrow notifrow'+(n.unread?'':' read')+'" data-notif="'+i+'" aria-label="'+escHtml(n.t)+'">'+
+      '<span class="medallion '+n.cls+'" style="flex-basis:52px;height:52px">'+ICONS[n.icon]+'</span>'+
+      '<span style="flex:1;min-width:0"><h4>'+escHtml(n.t)+'</h4><p>'+escHtml(n.p)+'</p>'+
+      '<span class="tag" style="margin-top:6px;display:inline-block">'+escHtml(n.tag)+'</span></span>'+
+      '<span class="side"><span class="time">'+escHtml(n.time)+'</span>'+(n.unread?'<span class="unreaddot" aria-label="পড়া হয়নি"></span>':'')+'</span></button>';
+  }).join('');
+  $$('#notifList [data-notif]').forEach(function(row){
+    row.addEventListener('click',function(){
+      var n=NOTIFS[+row.dataset.notif];
+      n.unread=false; renderNotifs();
+      if(n.profile)openProfile(n.profile,'notifications');
+      else if(typeof n.chat==='number')openChat(n.chat);
+      else go(n.go||'home');
+    });
+  });
+}
+$('#markAllRead').addEventListener('click',function(){
+  NOTIFS.forEach(function(n){n.unread=false});
+  renderNotifs();
+  toast('সব notification পড়া হয়েছে');
+});
 $('#roles').innerHTML=ROLES.map(function(r,i){
   return '<button class="role'+(i===0?' on':'')+'" data-role="'+i+'"><span class="medallion '+r.cls+'">'+ICONS[r.icon]+'</span><b>'+r.t+'</b><span>'+r.d+'</span></button>';
 }).join('');
@@ -1242,7 +1350,7 @@ $('#policyTl').innerHTML=POLICY.map(function(p,i){
 
 /* ---------- navigation ---------- */
 var BNAV={home:'home',services:'services',messages:'messages',profile:'profile',
-  search:'home',biodata:'home',register:'profile',policy:'profile',admin:'profile',login:null,
+  search:'home',results:'home',biodata:'home',notifications:'home',register:'profile',policy:'profile',admin:'profile',login:null,
   form:'profile',filter20:'home',packages:'services',quiz:'home',shortlist:'profile',
   print:'profile',stories:'home',kazi:'messages',guardian:'profile',ghotok:'profile',chat:'messages'};
 function go(id){
@@ -1274,6 +1382,7 @@ function bindGo(scope){
 }
 bindGo(document);
 renderFeed('all');
+$('#homeAvatar').innerHTML=ICONS.groom;
 
 /* ---------- toast + sheets ---------- */
 var toastTimer;
@@ -1287,7 +1396,7 @@ $('#scrim').addEventListener('click',closeSheets);
 $('#openFilters').addEventListener('click',function(){openSheet('#filterSheet')});
 $('#fabBtn').addEventListener('click',function(){openSheet('#createSheet')});
 $('#applyFilters').addEventListener('click',function(){closeSheets();toast('Filters apply হয়েছে')});
-$('#interestBtn').addEventListener('click',function(){toast('আগ্রহ পাঠানো হয়েছে — সম্মতি এলে ধাপ ৩ খুলবে')});
+$('#interestBtn').addEventListener('click',function(){toast(currentProfile.id+'-তে আগ্রহ পাঠানো হয়েছে — সম্মতি এলে ধাপ ৩ খুলবে')});
 
 /* ---------- controls ---------- */
 $('#feedChips').addEventListener('click',function(e){
@@ -1306,8 +1415,8 @@ $$('.seg').forEach(function(seg){
     $$('button',seg).forEach(function(x){x.classList.remove('on')}); b.classList.add('on');
   });
 });
-$('#ageRange').addEventListener('input',function(){$('#ageOut').textContent='22 – '+this.value});
-$('#sheetAge').addEventListener('input',function(){$('#sheetAgeOut').textContent=this.value});
+/* age range handled with the match filter below */
+$('#sheetAge').addEventListener('input',function(){$('#sheetAgeOut').textContent=bnNum(this.value)});
 $('#roles').addEventListener('click',function(e){
   var r=e.target.closest('[data-role]'); if(!r)return;
   $$('.role').forEach(function(x){x.classList.remove('on')}); r.classList.add('on');
@@ -1359,7 +1468,7 @@ function applyUser(){
   var meta=DEMO_ROLES[currentUser.role],name=demoName(currentUser.role,currentUser.no);
   $('#switchWho').textContent=name+' ('+meta.label+')';
   $('#switchBtn').textContent='Logout করে User বদলান';
-  $('#homeAvatar').textContent=meta.initial;
+  $('#homeAvatar').innerHTML=(currentUser.role==='bride'?ICONS.bride:ICONS.groom);
   $('#homeGreeting').innerHTML='আসসালামু আলাইকুম, <b>'+name+'</b>';
   $('#profileAvatar').textContent=meta.initial;
   $('#profileName').textContent=name;
@@ -1458,42 +1567,377 @@ $('#formNext').addEventListener('click',function(){
 });
 renderForm();
 
-/* 20-step filter */
+
+/* ---------- search results: 50 test-data biodata (25 bride + 25 groom) ---------- */
+var AREAS={
+ 'ঢাকা':['মিরপুর','উত্তরা','ধানমন্ডি','মোহাম্মদপুর','বনানী','যাত্রাবাড়ী'],
+ 'চট্টগ্রাম':['আগ্রাবাদ','খুলশী','হালিশহর','পাঁচলাইশ'],
+ 'খুলনা':['সোনাডাঙ্গা','খালিশপুর','দৌলতপুর'],
+ 'রাজশাহী':['উপশহর','বোয়ালিয়া','মতিহার'],
+ 'সিলেট':['জিন্দাবাজার','উপশহর','শাহপরান'],
+ 'বরিশাল':['নথুল্লাবাদ','রূপাতলী'],
+ 'রংপুর':['জাহাজ কোম্পানি মোড়','ধাপ'],
+ 'ময়মনসিংহ':['গাঙ্গিনাপার','চরপাড়া'],
+ 'প্রবাসী':['লন্ডন','দুবাই','কুয়ালালামপুর','রিয়াদ']
+};
+var DISTRICTS=Object.keys(AREAS);
+var EDU_CYCLE=['স্নাতকোত্তর','স্নাতক','স্নাতক','আলিম / ফাজিল','স্নাতকোত্তর','HSC','ডাক্তার / ইঞ্জিনিয়ার','স্নাতক'];
+var BLOOD_CYCLE=['B+','O+','A+','AB+','B+','O+','A−','O−'];
+function professionFor(gender,edu,n){
+  if(edu==='ডাক্তার / ইঞ্জিনিয়ার')return n%2?{job:gender==='bride'?'চিকিৎসক':'প্রকৌশলী',type:'সরকারি চাকরি',special:n%4===1?'ডাক্তার':'ইঞ্জিনিয়ার'}:{job:'প্রকৌশলী',type:'বেসরকারি',special:'ইঞ্জিনিয়ার'};
+  if(edu==='আলিম / ফাজিল')return gender==='bride'?{job:'মাদরাসা শিক্ষিকা',type:'সরকারি চাকরি',special:'কোনোটিই নয়'}:{job:n%2?'ইমাম ও খতিব':'মাদরাসা শিক্ষক',type:'সরকারি চাকরি',special:'কোনোটিই নয়'};
+  if(gender==='bride'){
+    var bj=[['শিক্ষিকা','সরকারি চাকরি'],['ব্যাংক কর্মকর্তা','বেসরকারি'],['সফটওয়্যার ইঞ্জিনিয়ার','বেসরকারি'],['গৃহিণী','গৃহিণী'],['সরকারি কর্মকর্তা','সরকারি চাকরি'],['উদ্যোক্তা','ব্যবসা'],['নার্স','সরকারি চাকরি'],['ফ্রিল্যান্সার','স্বাধীন পেশা']][n%8];
+    return {job:bj[0],type:bj[1],special:bj[0]==='ব্যাংক কর্মকর্তা'?'ব্যাংক':'কোনোটিই নয়'};
+  }
+  var gj=[['সরকারি চাকরি','সরকারি চাকরি','কোনোটিই নয়'],['ব্যাংক কর্মকর্তা','বেসরকারি','ব্যাংক'],['সফটওয়্যার ইঞ্জিনিয়ার','বেসরকারি','ইঞ্জিনিয়ার'],['ব্যবসায়ী','ব্যবসা','কোনোটিই নয়'],['BCS ক্যাডার','সরকারি চাকরি','BCS ক্যাডার'],['প্রবাসী চাকরিজীবী','প্রবাসী','কোনোটিই নয়'],['শিক্ষক','সরকারি চাকরি','কোনোটিই নয়'],['ফ্রিল্যান্সার','স্বাধীন পেশা','কোনোটিই নয়']][n%8];
+  return {job:gj[0],type:gj[1],special:gj[2]};
+}
+function makeProfile(gender,n,usedIds){
+  var idNum=gender==='bride'?(n===0?1042:n===1?1077:1005+((n*29)%160)):(n===0?2031:2005+((n*31)%170));
+  while(usedIds[idNum])idNum++;
+  usedIds[idNum]=1;
+  var district=DISTRICTS[(n*4+(gender==='groom'?1:0))%DISTRICTS.length];
+  var area=AREAS[district][n%AREAS[district].length];
+  var edu=EDU_CYCLE[(n+(gender==='groom'?3:0))%EDU_CYCLE.length];
+  var prof=professionFor(gender,edu,n);
+  if(district==='প্রবাসী'&&gender==='groom'){prof={job:'প্রবাসী চাকরিজীবী',type:'প্রবাসী',special:'কোনোটিই নয়'}}
+  var marital=n%9===4?(gender==='bride'?'বিধবা':'বিপত্নীক'):(n%11===6?'তালাকপ্রাপ্ত':'অবিবাহিত');
+  var deen=[];
+  if(n%7!==5)deen.push('নামাজি');
+  if(gender==='bride'&&n%5!==3)deen.push('পর্দানশীল');
+  if(edu==='আলিম / ফাজিল'||n%8===2)deen.push('হাফেজ / আলেম');
+  if(n%4!==2)deen.push('হালাল উপার্জন');
+  var heightIn=gender==='bride'?60+(n%7):65+(n%8);
+  return {
+    id:'DM-'+idNum,gender:gender,testNo:1+(n%3),
+    age:gender==='bride'?21+((n*3)%14):25+((n*3)%16),
+    heightIn:heightIn,
+    height:bnNum(Math.floor(heightIn/12))+'′ '+bnNum(heightIn%12)+'″',
+    edu:edu,job:prof.job,profType:prof.type,special:prof.special,
+    district:district,area:area,
+    homeDistrict:DISTRICTS[(n*5+2)%8],
+    marital:marital,children:marital!=='অবিবাহিত'&&n%2===0,
+    deen:deen,verified:n%5!==3,stage:1+(n%3),
+    religion:'মুসলিম',
+    weightCat:gender==='bride'?['৫০ কেজির নিচে','৫০–৬০ কেজি','৫০–৬০ কেজি','৬০–৭০ কেজি'][n%4]:['৬০–৭০ কেজি','৬০–৭০ কেজি','৭০ কেজির বেশি','৫০–৬০ কেজি'][n%4],
+    complexion:n%3===0?'ফরসা':'শ্যামলা',
+    blood:BLOOD_CYCLE[n%BLOOD_CYCLE.length],
+    inst:edu==='আলিম / ফাজিল'?'মাদরাসা':(n%6===4?'English medium':(n%2?'সরকারি':'বেসরকারি')),
+    income:(gender==='groom'?[35000,60000,85000,120000,45000,150000]:[0,25000,40000,65000,90000,30000])[n%6],
+    deenScore:58+((n*7)%40),fitScore:55+((n*11)%42),familyScore:57+((n*5)%40),
+    political:['ইসলামি দল','কোনোটিই নয়','বলতে চাই না','জাতীয়তাবাদী'][n%4],
+    updatedDays:n%12
+  };
+}
+var PROFILES=(function(){
+  var used={},list=[];
+  for(var n=0;n<25;n++){list.push(makeProfile('bride',n,used));list.push(makeProfile('groom',n,used))}
+  function fix(id,patch){var pr=list.filter(function(x){return x.id===id})[0];if(pr)Object.keys(patch).forEach(function(k){pr[k]=patch[k]})}
+  fix('DM-1042',{age:25,heightIn:64,height:'৫′ ৪″',edu:'স্নাতকোত্তর',job:'শিক্ষিকা',profType:'সরকারি চাকরি',district:'ঢাকা',area:'মিরপুর',homeDistrict:'কুমিল্লা',marital:'অবিবাহিত',children:false,deen:['নামাজি','পর্দানশীল','হালাল উপার্জন'],verified:true,stage:2,testNo:1,updatedDays:1});
+  fix('DM-1077',{age:24,edu:'স্নাতকোত্তর',job:'শিক্ষিকা',profType:'সরকারি চাকরি',district:'চট্টগ্রাম',area:'খুলশী',marital:'অবিবাহিত',verified:true,testNo:2,updatedDays:0});
+  fix('DM-2031',{age:28,job:'সরকারি চাকরি',profType:'সরকারি চাকরি',district:'ঢাকা',area:'উত্তরা',marital:'অবিবাহিত',verified:true,testNo:1,updatedDays:2});
+  return list;
+})();
+function profileById(id){return PROFILES.filter(function(x){return x.id===id})[0]||PROFILES[0]}
+var shortIds=['DM-1042','DM-1077','DM-2031'];
+var currentProfile=profileById('DM-1042');
+
+function defaultFilter(){
+  return {gender:'all',religion:'all',marital:[],children:'any',maxAge:60,minHeight:0,
+    weight:[],complexion:[],blood:[],edu:[],inst:[],prof:[],special:[],minIncome:0,
+    deen:[],minDeen:0,minFit:0,minFamily:0,political:'any',district:'all',homePref:'any',verifiedOnly:false};
+}
+var matchFilter=defaultFilter();
+function applyMatchFilter(){
+  var f=matchFilter;
+  return PROFILES.filter(function(pr){
+    if(f.gender!=='all'&&pr.gender!==f.gender)return false;
+    if(f.religion!=='all'&&pr.religion!==f.religion)return false;
+    if(f.marital.length&&f.marital.indexOf(pr.marital)<0)return false;
+    if(f.children==='no'&&pr.children)return false;
+    if(pr.age>f.maxAge)return false;
+    if(pr.heightIn<f.minHeight)return false;
+    if(f.weight.length&&f.weight.indexOf(pr.weightCat)<0)return false;
+    if(f.complexion.length&&f.complexion.indexOf(pr.complexion)<0)return false;
+    if(f.blood.length&&f.blood.indexOf(pr.blood)<0)return false;
+    if(f.edu.length&&f.edu.indexOf(pr.edu)<0)return false;
+    if(f.inst.length&&f.inst.indexOf(pr.inst)<0)return false;
+    if(f.prof.length&&f.prof.indexOf(pr.profType)<0)return false;
+    if(f.special.length&&f.special.indexOf(pr.special)<0)return false;
+    if(pr.income<f.minIncome)return false;
+    for(var i=0;i<f.deen.length;i++)if(pr.deen.indexOf(f.deen[i])<0)return false;
+    if(pr.deenScore<f.minDeen||pr.fitScore<f.minFit||pr.familyScore<f.minFamily)return false;
+    if(f.political==='same'&&pr.political!=='ইসলামি দল')return false;
+    if(f.political==='none'&&pr.political!=='কোনোটিই নয়'&&pr.political!=='বলতে চাই না')return false;
+    if(f.district!=='all'&&pr.district!==f.district)return false;
+    if(f.verifiedOnly&&!pr.verified)return false;
+    return true;
+  });
+}
+function updatedLabel(d){return d===0?'আজ':d===1?'গতকাল':bnNum(d)+' দিন আগে'}
+function activeSummary(){
+  var f=matchFilter,out=[];
+  if(f.gender==='bride')out.push('পাত্রী');else if(f.gender==='groom')out.push('পাত্র');
+  if(f.religion!=='all')out.push(f.religion);
+  f.marital.forEach(function(x){out.push(x)});
+  if(f.children==='no')out.push('সন্তান ছাড়া');
+  if(f.maxAge<60)out.push('বয়স সর্বোচ্চ '+bnNum(f.maxAge));
+  if(f.minHeight)out.push('উচ্চতা কমপক্ষে '+bnNum(Math.floor(f.minHeight/12))+'′ '+bnNum(f.minHeight%12)+'″');
+  f.weight.forEach(function(x){out.push(x)});
+  f.complexion.forEach(function(x){out.push(x)});
+  f.blood.forEach(function(x){out.push('রক্তের গ্রুপ '+x)});
+  f.edu.forEach(function(x){out.push(x)});
+  f.inst.forEach(function(x){out.push(x)});
+  f.prof.forEach(function(x){out.push(x)});
+  f.special.forEach(function(x){out.push(x)});
+  if(f.minIncome)out.push('মাসিক আয় '+bnNum(f.minIncome/1000)+' হাজার+');
+  f.deen.forEach(function(x){out.push(x)});
+  if(f.minDeen)out.push('দ্বীনদারী স্কোর '+bnNum(f.minDeen)+'+');
+  if(f.minFit)out.push('সৌন্দর্য/ফিটনেস স্কোর '+bnNum(f.minFit)+'+');
+  if(f.minFamily)out.push('পরিবার স্কোর '+bnNum(f.minFamily)+'+');
+  if(f.political==='same')out.push('একই মতাদর্শ');
+  if(f.political==='none')out.push('রাজনীতি নয়');
+  if(f.district!=='all')out.push(f.district);
+  if(f.homePref==='home')out.push('নিজ জেলা (ঢাকা) অগ্রাধিকার');
+  if(f.verifiedOnly)out.push('শুধু Verified');
+  return out;
+}
+var HEART='<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.6C3.5 6.6 5.8 4.5 8.4 4.5c1.5 0 2.9.8 3.6 2 .7-1.2 2.1-2 3.6-2 2.6 0 4.9 2.1 4.9 5.1 0 5.8-8.5 10.9-8.5 10.9Z"/></svg>';
+function renderResults(){
+  var list=applyMatchFilter().slice();
+  var sort=$('#sortSelect').value;
+  list.sort(function(a,b){
+    if(matchFilter.homePref==='home'){
+      var ah=a.district==='ঢাকা'?0:1,bh=b.district==='ঢাকা'?0:1;
+      if(ah!==bh)return ah-bh;
+    }
+    if(sort==='ageAsc')return a.age-b.age;
+    if(sort==='ageDesc')return b.age-a.age;
+    if(sort==='verified')return (b.verified-a.verified)||(a.updatedDays-b.updatedDays);
+    return a.updatedDays-b.updatedDays;
+  });
+  var n=list.length,brides=list.filter(function(x){return x.gender==='bride'}).length,grooms=n-brides;
+  var who=matchFilter.gender==='bride'?'পাত্রীর biodata':matchFilter.gender==='groom'?'পাত্রের biodata':'পাত্রী ও পাত্র মিলিয়ে';
+  $('#resultsCount').innerHTML='<b>'+bnNum(n)+'টি biodata</b> পাওয়া গেছে — '+who+
+    (matchFilter.gender==='all'&&n?' (পাত্রী '+bnNum(brides)+'টি, পাত্র '+bnNum(grooms)+'টি)':'')+
+    '। সবগুলোই টেস্ট ডেটা; কার্ডে ট্যাপ করলেই biodata খুলবে।';
+  $('#searchCount').textContent=bnNum(n)+'টি biodata মিলেছে';
+  $('#searchResultsBtn').textContent='Results দেখুন ('+bnNum(n)+'টি)';
+  $('#filterCount').textContent=bnNum(n)+'টি biodata মিলেছে';
+  $('#filterResultsBtn').textContent='এখনই Results দেখুন ('+bnNum(n)+'টি)';
+  var sum=activeSummary();
+  $('#activeChips').innerHTML=sum.map(function(x){return '<span class="achip">'+escHtml(x)+'</span>'}).join('');
+  $('#resultsEmpty').style.display=n?'none':'block';
+  $('#resultsList').innerHTML=list.map(function(pr){
+    var saved=shortIds.indexOf(pr.id)>=0;
+    return '<article class="resultcard" data-profile="'+pr.id+'" tabindex="0" role="button" aria-label="'+
+      (pr.gender==='bride'?'পাত্রী':'পাত্র')+' '+pr.id+'-এর biodata খুলুন">'+
+      '<span class="medallion '+(pr.gender==='bride'?'m-bride':'m-groom')+'">'+ICONS[pr.gender]+'</span>'+
+      '<span class="body"><span class="toprow"><h4>'+(pr.gender==='bride'?'পাত্রী':'পাত্র')+' · ID '+pr.id+'</h4>'+
+      '<span class="testtag">টেস্ট ডেটা '+bnNum(pr.testNo)+'</span>'+
+      '<button class="heartbtn'+(saved?' on':'')+'" data-heart="'+pr.id+'" aria-label="Shortlist '+(saved?'থেকে সরান':'করুন')+'">'+HEART+'</button></span>'+
+      '<p class="line">'+bnNum(pr.age)+' বছর · '+pr.height+' · '+escHtml(pr.marital)+(pr.children?' · সন্তান আছে':'')+'</p>'+
+      '<p class="line">'+escHtml(pr.edu)+' · '+escHtml(pr.job)+'</p>'+
+      '<p class="line">'+escHtml(pr.area)+', '+escHtml(pr.district)+' · স্থায়ী: '+escHtml(pr.homeDistrict)+'</p>'+
+      '<span class="tags"><span>'+(pr.verified?'✓ Verified':'যাচাই অপেক্ষমাণ')+'</span>'+
+      pr.deen.slice(0,3).map(function(d){return '<span>'+escHtml(d)+'</span>'}).join('')+
+      '<span class="muted">'+updatedLabel(pr.updatedDays)+'</span></span></span></article>';
+  }).join('');
+}
+function syncSearchUI(){
+  var f=matchFilter;
+  $$('#lookingSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.gender===f.gender)});
+  $('#ageRange').value=f.maxAge;
+  $('#ageOut').textContent='১৮ – '+bnNum(f.maxAge)+' বছর';
+  $('#districtSelect').value=f.district;
+  $$('[data-filter-group]').forEach(function(row){
+    var key=row.dataset.filterGroup;
+    $$('.pill',row).forEach(function(pill){pill.classList.toggle('on',f[key].indexOf(pill.dataset.value)>=0)});
+  });
+  $('#sheetAge').value=f.maxAge;
+  $('#sheetAgeOut').textContent=bnNum(f.maxAge);
+  $$('#sheetDistrict .pill').forEach(function(pill){pill.classList.toggle('on',pill.dataset.value===f.district)});
+  $$('#sheetVerifiedSeg button').forEach(function(b){b.classList.toggle('on',(b.dataset.verified==='1')===f.verifiedOnly)});
+}
+function refreshResults(){syncSearchUI();renderResults()}
+function resetFilter(){matchFilter=defaultFilter();refreshResults();renderFilter();toast('সব শর্ত মুছে ফেলা হয়েছে — ৫০টি biodata-ই দেখাচ্ছে')}
+function toggleShort(id){
+  var i=shortIds.indexOf(id);
+  if(i>=0){shortIds.splice(i,1);toast(id+' shortlist থেকে সরানো হয়েছে')}
+  else{shortIds.push(id);toast(id+' shortlist-এ যোগ হয়েছে')}
+  renderShort();renderResults();syncBioHeart();
+}
+function syncBioHeart(){
+  var saved=shortIds.indexOf(currentProfile.id)>=0;
+  $('#bioHeart').classList.toggle('on',saved);
+  $('#bioHeart').innerHTML=HEART;
+}
+function setCurrentProfile(id){
+  currentProfile=profileById(id);
+  var pr=currentProfile;
+  $('#bioAvatar').innerHTML=ICONS[pr.gender];
+  $('#bioTitle').textContent=(pr.gender==='bride'?'পাত্রী':'পাত্র')+' · ID '+pr.id;
+  $('#bioSub').textContent='টেস্ট ডেটা '+bnNum(pr.testNo)+' · ছবি নীতিমালা অনুযায়ী ধাপে ধাপে প্রকাশ পায়';
+  $('#bioTestTag').textContent='টেস্ট ডেটা '+bnNum(pr.testNo);
+  $('#bioBadge').innerHTML=(pr.verified?
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg> Verified biodata':
+    'যাচাই অপেক্ষমাণ');
+  var kv=[['বয়স',bnNum(pr.age)+' বছর'],['উচ্চতা',pr.height],['শিক্ষা',pr.edu],['পেশা',pr.job],
+    ['বর্তমান ঠিকানা',pr.area+', '+pr.district],['স্থায়ী ঠিকানা',pr.homeDistrict],
+    ['বৈবাহিক অবস্থা',pr.marital+(pr.children?' · সন্তান আছে':'')],['দ্বীনদারী',pr.deen.join(', ')||'—'],
+    ['রক্তের গ্রুপ',pr.blood],['ওজন / গায়ের রং',pr.weightCat+' · '+pr.complexion]];
+  $('#bioKv').innerHTML=kv.map(function(row){return '<div><span>'+row[0]+'</span><b>'+escHtml(row[1])+'</b></div>'}).join('');
+  $$('#bioStageBar i').forEach(function(bar,i){bar.classList.toggle('done',i<pr.stage)});
+  $('#bioStageNote').textContent='নীতিমালা: ধাপ '+bnNum(pr.stage)+' পর্যন্ত খোলা — আগ্রহ প্রকাশের পর দুই পক্ষের সম্মতিতে পরের ধাপ খুলবে।';
+  syncBioHeart();
+  if(typeof renderSheet==='function')renderSheet(pr);
+}
+function openProfile(id,from){
+  setCurrentProfile(id);
+  $('#bioBack').dataset.go=from||'results';
+  go('biodata');
+}
+$('#resultsList').addEventListener('click',function(e){
+  var heart=e.target.closest('[data-heart]');
+  if(heart){e.stopPropagation();toggleShort(heart.dataset.heart);return}
+  var card=e.target.closest('[data-profile]');
+  if(card)openProfile(card.dataset.profile,'results');
+});
+$('#resultsList').addEventListener('keydown',function(e){
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  var card=e.target.closest('[data-profile]');
+  if(card){e.preventDefault();openProfile(card.dataset.profile,'results')}
+});
+$('#sortSelect').addEventListener('change',renderResults);
+$('#bioHeart').addEventListener('click',function(){toggleShort(currentProfile.id)});
+document.addEventListener('click',function(e){
+  var opener=e.target.closest('[data-open-profile]');
+  if(opener){openProfile(opener.dataset.openProfile,opener.dataset.from||'results');return}
+  if(e.target.closest('[data-reset-filter]'))resetFilter();
+  var feed=e.target.closest('[data-feed-gender]');
+  if(feed){matchFilter.gender=feed.dataset.feedGender;refreshResults();renderFilter()}
+});
+$('#myBioRow').addEventListener('click',function(){
+  var role=currentUser?currentUser.role:'groom';
+  openProfile(role==='bride'||role==='guardian'?'DM-1042':'DM-2031','profile');
+});
+/* quick search controls -> same filter as results */
+$('#lookingSeg').addEventListener('click',function(e){
+  var b=e.target.closest('[data-gender]');if(!b)return;
+  matchFilter.gender=b.dataset.gender;refreshResults();renderFilter();
+});
+$('#ageRange').addEventListener('input',function(){
+  matchFilter.maxAge=+this.value;refreshResults();
+});
+$('#districtSelect').addEventListener('change',function(){
+  matchFilter.district=this.value;refreshResults();renderFilter();
+});
+$$('[data-filter-group]').forEach(function(row){
+  row.addEventListener('click',function(){
+    var key=row.dataset.filterGroup;
+    matchFilter[key]=$$('.pill.on',row).map(function(pill){return pill.dataset.value});
+    renderResults();
+  });
+});
+/* home quick-filter sheet -> same filter, then results */
+$('#sheetDistrict').addEventListener('click',function(e){
+  var pill=e.target.closest('.pill');if(!pill)return;
+  $$('#sheetDistrict .pill').forEach(function(x){x.classList.toggle('on',x===pill)});
+});
+$('#applyFilters').addEventListener('click',function(){
+  matchFilter.maxAge=+$('#sheetAge').value;
+  var d=$('#sheetDistrict .pill.on');
+  matchFilter.district=d?d.dataset.value:'all';
+  var v=$('#sheetVerifiedSeg button.on');
+  matchFilter.verifiedOnly=!!(v&&v.dataset.verified==='1');
+  refreshResults();renderFilter();
+  go('results');
+});
+setCurrentProfile('DM-1042');
+refreshResults();
+renderNotifs();
+
+/* 20-step filter — every step narrows the same 50 test-data biodata */
 var FILTER_STEPS=[
- {t:'১. খুঁজছি',f:{l:'কার biodata খুঁজছেন?',t:'chips',o:['পাত্রী','পাত্র']}},
- {t:'২. ধর্ম',f:{l:'ধর্মীয় পরিচয়',t:'chips',o:['মুসলিম','নন-মুসলিম','সবাই']}},
- {t:'৩. বৈবাহিক অবস্থা',f:{l:'বৈবাহিক অবস্থা',t:'chips',o:['অবিবাহিত','বিধবা','বিপত্নীক','তালাকপ্রাপ্ত']}},
- {t:'৪. সন্তান',f:{l:'সন্তান থাকলে চলবে?',t:'chips',o:['আপত্তি নেই','সন্তান ছাড়া']}},
- {t:'৫. বয়স',f:{l:'বয়স সর্বোচ্চ',t:'range'}},
- {t:'৬. উচ্চতা',f:{l:'উচ্চতা সর্বনিম্ন',t:'select',o:['৫′ ০″','৫′ ২″','৫′ ৪″','৫′ ৬″','৫′ ৮″']}},
- {t:'৭. ওজন',f:{l:'ওজনের সীমা',t:'chips',o:['যেকোনো','৫০–৬০ কেজি','৬০–৭০ কেজি']}},
- {t:'৮. গায়ের রং',f:{l:'গায়ের রং',t:'chips',o:['যেকোনো','শ্যামলা','ফরসা']}},
- {t:'৯. রক্তের গ্রুপ',f:{l:'রক্তের গ্রুপ',t:'chips',o:['যেকোনো','A+','B+','O+','AB+']}},
- {t:'১০. শিক্ষা',f:{l:'সর্বনিম্ন শিক্ষা',t:'chips',o:['স্নাতক','স্নাতকোত্তর','আলিম / ফাজিল','HSC','ডাক্তার / ইঞ্জিনিয়ার']}},
- {t:'১১. প্রতিষ্ঠান / মাধ্যম',f:{l:'শিক্ষা প্রতিষ্ঠান ও মাধ্যম',t:'chips',o:['যেকোনো','সরকারি','মাদরাসা','English medium']}},
- {t:'১২. পেশা',f:{l:'পেশার ধরন',t:'chips',o:['সরকারি চাকরি','বেসরকারি','ব্যবসা','স্বাধীন পেশা','গৃহিণী','প্রবাসী']}},
- {t:'১৩. সরকারি চাকরি / ডাক্তার',f:{l:'বিশেষ পেশা',t:'chips',o:['আপত্তি নেই','BCS ক্যাডার','ব্যাংক','ডাক্তার','ইঞ্জিনিয়ার']}},
- {t:'১৪. মাসিক আয়',f:{l:'মাসিক আয় সর্বনিম্ন',t:'chips',o:['যেকোনো','৩০ হাজার+','৬০ হাজার+','১ লাখ+']}},
- {t:'১৫. দ্বীনদারী স্কোর',f:{l:'দ্বীনদারী (নামাজ, পর্দা, হালাল উপার্জন)',t:'range'}},
- {t:'১৬. সৌন্দর্য / ফিটনেস স্কোর',f:{l:'সৌন্দর্য (পাত্রী) / ফিটনেস (পাত্র) স্কোর',t:'range'}},
- {t:'১৭. শিক্ষিত পরিবার / সামাজিক পরিচিতি',f:{l:'পরিবার ও সামাজিক অবস্থান',t:'range'}},
- {t:'১৮. রাজনৈতিক ও ধর্মীয় ব্যাকগ্রাউন্ড',f:{l:'আপত্তি আছে কি?',t:'chips',o:['কোনো আপত্তি নেই','একই মতাদর্শ চাই','রাজনীতি নয়']}},
- {t:'১৯. বর্তমান অবস্থান',f:{l:'জেলা / বর্তমান অবস্থান',t:'select',o:['ঢাকা','চট্টগ্রাম','খুলনা','রাজশাহী','সিলেট','বরিশাল','রংপুর','ময়মনসিংহ','প্রবাসী','সব জেলা']}},
- {t:'২০. নিজ এলাকা / Saved filter',f:{l:'উৎস এলাকা ও সংরক্ষণ',t:'chips',o:['নিজ জেলা অগ্রাধিকার','যেকোনো এলাকা','এই filter save করুন']}}
+ {t:'১. খুঁজছি',key:'gender',type:'single',label:'কার biodata খুঁজছেন?',options:[['সবাই','all'],['পাত্রী','bride'],['পাত্র','groom']]},
+ {t:'২. ধর্ম',key:'religion',type:'single',label:'ধর্মীয় পরিচয়',options:[['সবাই','all'],['মুসলিম','মুসলিম'],['নন-মুসলিম','নন-মুসলিম']]},
+ {t:'৩. বৈবাহিক অবস্থা',key:'marital',type:'multi',label:'বৈবাহিক অবস্থা (একাধিক বাছা যাবে)',options:[['অবিবাহিত'],['বিধবা'],['বিপত্নীক'],['তালাকপ্রাপ্ত']]},
+ {t:'৪. সন্তান',key:'children',type:'single',label:'সন্তান থাকলে চলবে?',options:[['আপত্তি নেই','any'],['সন্তান ছাড়া','no']]},
+ {t:'৫. বয়স',key:'maxAge',type:'range',label:'বয়স সর্বোচ্চ',min:18,max:60,unit:' বছর'},
+ {t:'৬. উচ্চতা',key:'minHeight',type:'select',label:'উচ্চতা সর্বনিম্ন',options:[['যেকোনো উচ্চতা','0'],['৫′ ০″','60'],['৫′ ২″','62'],['৫′ ৪″','64'],['৫′ ৬″','66'],['৫′ ৮″','68']]},
+ {t:'৭. ওজন',key:'weight',type:'multi',label:'ওজনের সীমা',options:[['৫০ কেজির নিচে'],['৫০–৬০ কেজি'],['৬০–৭০ কেজি'],['৭০ কেজির বেশি']]},
+ {t:'৮. গায়ের রং',key:'complexion',type:'multi',label:'গায়ের রং',options:[['শ্যামলা'],['ফরসা']]},
+ {t:'৯. রক্তের গ্রুপ',key:'blood',type:'multi',label:'রক্তের গ্রুপ',options:[['A+'],['B+'],['O+'],['AB+'],['A−'],['O−']]},
+ {t:'১০. শিক্ষা',key:'edu',type:'multi',label:'শিক্ষাগত যোগ্যতা (একাধিক বাছা যাবে)',options:[['স্নাতক'],['স্নাতকোত্তর'],['আলিম / ফাজিল'],['HSC'],['ডাক্তার / ইঞ্জিনিয়ার']]},
+ {t:'১১. প্রতিষ্ঠান / মাধ্যম',key:'inst',type:'multi',label:'শিক্ষা প্রতিষ্ঠান ও মাধ্যম',options:[['সরকারি'],['বেসরকারি'],['মাদরাসা'],['English medium']]},
+ {t:'১২. পেশা',key:'prof',type:'multi',label:'পেশার ধরন (একাধিক বাছা যাবে)',options:[['সরকারি চাকরি'],['বেসরকারি'],['ব্যবসা'],['স্বাধীন পেশা'],['গৃহিণী'],['প্রবাসী']]},
+ {t:'১৩. বিশেষ পেশা',key:'special',type:'multi',label:'সরকারি চাকরি / ডাক্তার / ইঞ্জিনিয়ার',options:[['BCS ক্যাডার'],['ব্যাংক'],['ডাক্তার'],['ইঞ্জিনিয়ার']]},
+ {t:'১৪. মাসিক আয়',key:'minIncome',type:'single',label:'মাসিক আয় সর্বনিম্ন (শুধু সার্চে ব্যবহৃত হয়)',options:[['যেকোনো','0'],['৩০ হাজার+','30000'],['৬০ হাজার+','60000'],['১ লাখ+','100000']]},
+ {t:'১৫. দ্বীনদারী স্কোর',key:'minDeen',type:'range',label:'দ্বীনদারী স্কোর কমপক্ষে (নামাজ, পর্দা, হালাল উপার্জন)',min:0,max:90,unit:''},
+ {t:'১৬. সৌন্দর্য / ফিটনেস স্কোর',key:'minFit',type:'range',label:'সৌন্দর্য (পাত্রী) / ফিটনেস (পাত্র) স্কোর কমপক্ষে',min:0,max:90,unit:''},
+ {t:'১৭. শিক্ষিত পরিবার / সামাজিক পরিচিতি',key:'minFamily',type:'range',label:'পরিবার ও সামাজিক অবস্থান স্কোর কমপক্ষে',min:0,max:90,unit:''},
+ {t:'১৮. রাজনৈতিক ও ধর্মীয় ব্যাকগ্রাউন্ড',key:'political',type:'single',label:'আপত্তি আছে কি?',options:[['কোনো আপত্তি নেই','any'],['একই মতাদর্শ চাই','same'],['রাজনীতি নয়','none']]},
+ {t:'১৯. বর্তমান অবস্থান',key:'district',type:'select',label:'জেলা / বর্তমান অবস্থান',options:[['সব জেলা','all'],['ঢাকা'],['চট্টগ্রাম'],['খুলনা'],['রাজশাহী'],['সিলেট'],['বরিশাল'],['রংপুর'],['ময়মনসিংহ'],['প্রবাসী']]},
+ {t:'২০. নিজ এলাকা / Saved filter',key:'homePref',type:'single',label:'উৎস এলাকার অগ্রাধিকার (তালিকার সাজানো বদলায়)',options:[['যেকোনো এলাকা','any'],['নিজ জেলা (ঢাকা) আগে','home']]}
 ];
 var filterStep=0;
+function filterFieldHtml(step){
+  var val=matchFilter[step.key];
+  if(step.type==='range'){
+    return '<div class="field"><label>'+step.label+' · <b id="filterRangeOut">'+bnNum(val)+step.unit+'</b></label>'+
+      '<input type="range" id="filterRange" min="'+step.min+'" max="'+step.max+'" step="'+(step.max>60?10:1)+'" value="'+val+'" aria-label="'+step.label+'">'+
+      '<div class="rangelab"><span>'+bnNum(step.min)+step.unit+'</span><span>'+bnNum(step.max)+step.unit+'</span></div></div>';
+  }
+  if(step.type==='select'){
+    return '<div class="field"><label>'+step.label+'</label><select class="select" id="filterSelect">'+
+      step.options.map(function(o){var v=o[1]!==undefined?o[1]:o[0];
+        return '<option value="'+escHtml(v)+'"'+(String(val)===String(v)?' selected':'')+'>'+escHtml(o[0])+'</option>'}).join('')+
+      '</select></div>';
+  }
+  return '<div class="field"><label>'+step.label+'</label><div class="pillrow" id="filterPills">'+
+    step.options.map(function(o){var v=o[1]!==undefined?o[1]:o[0];
+      var on=step.type==='multi'?val.indexOf(v)>=0:String(val)===String(v);
+      return '<button class="pill'+(on?' on':'')+'" data-fvalue="'+escHtml(v)+'">'+escHtml(o[0])+'</button>'}).join('')+
+    '</div></div>';
+}
 function renderFilter(){
   $('#filterStepTag').textContent='ধাপ '+bnNum(filterStep+1)+'/২০';
   $('#filterProg').style.width=((filterStep+1)/20*100)+'%';
-  $('#filterCount').textContent=bnNum(Math.max(9,128-filterStep*6))+'টি biodata মিলেছে';
-  var s=FILTER_STEPS[filterStep];
-  $('#filterBody').innerHTML='<div class="card"><h4>'+s.t+'</h4>'+fieldHtml(s.f)+'<p>ধাপ '+bnNum(filterStep+1)+' / ২০ — চাইলে ধাপ এড়িয়ে সরাসরি Results দেখতে পারেন।</p></div>';
-  bindPills($('#filterBody'));
+  var step=FILTER_STEPS[filterStep];
+  $('#filterBody').innerHTML='<div class="card"><h4>'+step.t+'</h4>'+filterFieldHtml(step)+
+    '<p>ধাপ '+bnNum(filterStep+1)+' / ২০ — শর্ত বদলালেই উপরের সংখ্যা আর Results তালিকা সরাসরি বদলাবে। চাইলে ধাপ এড়িয়ে সরাসরি Results দেখতে পারেন।</p></div>';
+  var pills=$('#filterPills');
+  if(pills)pills.addEventListener('click',function(e){
+    var pill=e.target.closest('.pill');if(!pill)return;
+    var v=pill.dataset.fvalue;
+    if(step.type==='multi'){
+      var arr=matchFilter[step.key],i=arr.indexOf(v);
+      if(i>=0)arr.splice(i,1);else arr.push(v);
+      pill.classList.toggle('on',i<0);
+    }else{
+      matchFilter[step.key]=(step.key==='minIncome')?+v:v;
+      $$('.pill',pills).forEach(function(x){x.classList.toggle('on',x===pill)});
+    }
+    refreshResults();
+  });
+  var range=$('#filterRange');
+  if(range)range.addEventListener('input',function(){
+    matchFilter[step.key]=+this.value;
+    $('#filterRangeOut').textContent=bnNum(this.value)+step.unit;
+    refreshResults();
+  });
+  var sel=$('#filterSelect');
+  if(sel)sel.addEventListener('change',function(){
+    matchFilter[step.key]=(step.key==='minHeight')?+this.value:this.value;
+    refreshResults();
+  });
   $('#filterPrev').style.display=filterStep===0?'none':'';
   $('#filterNext').textContent=filterStep===19?'Results দেখুন':'পরের ধাপ';
+  renderResults();
 }
 $('#filterPrev').addEventListener('click',function(){if(filterStep>0){filterStep--;renderFilter()}});
-$('#filterNext').addEventListener('click',function(){if(filterStep<19){filterStep++;renderFilter()}else go('biodata')});
+$('#filterNext').addEventListener('click',function(){if(filterStep<19){filterStep++;renderFilter()}else go('results')});
 renderFilter();
 
 /* packages + custom */
@@ -1554,59 +1998,67 @@ $('#quizRun').addEventListener('click',function(){
   $('#quizResult').innerHTML='<div class="card"><h4>সবচেয়ে কাছের মিল · পাত্রী ID DM-1042</h4>'+
     '<p>মোট কুফু মিল <b style="color:var(--indigo);font-size:20px">৭৯%</b> · আর্থিক সংগতি আপনার সীমার উপরে।</p>'+
     bars.map(function(b){return '<div class="bar"><div class="blab"><span>'+b[0]+'</span><span>'+bnNum(b[1])+'%</span></div><div class="track"><div class="fill" style="width:'+b[1]+'%"></div></div></div>'}).join('')+
-    '<button class="btn" data-go="biodata" style="margin-top:10px">Biodata দেখুন</button></div>';
+    '<button class="btn" data-open-profile="DM-1042" data-from="quiz" style="margin-top:10px">Biodata দেখুন (টেস্ট ডেটা ১)</button></div>';
   bindGo($('#quizResult'));
 });
 
-/* shortlist */
-var SHORT=[
- {icon:'bride',cls:'m-bride',t:'পাত্রী · ID DM-1042',d:'২৫ বছর · স্নাতকোত্তর · মিরপুর, ঢাকা · Verified'},
- {icon:'bride',cls:'m-bride',t:'পাত্রী · ID DM-1077',d:'২৪ বছর · শিক্ষিকা · চট্টগ্রাম · Verified'},
- {icon:'groom',cls:'m-groom',t:'পাত্র · ID DM-2031',d:'২৮ বছর · সরকারি চাকরি · ঢাকা · Verified'}
-];
+/* shortlist — same test-data profiles as search results */
 function renderShort(){
-  $('#shortCount').textContent=bnNum(SHORT.length)+'টি';
-  $('#shortList').innerHTML=SHORT.length?SHORT.map(function(s,i){
-    return '<div class="card svcitem"><span class="medallion '+s.cls+'">'+ICONS[s.icon]+'</span><div style="flex:1"><h4>'+s.t+'</h4><p>'+s.d+'</p>'+
-    '<div style="display:flex;gap:8px;margin-top:10px"><button class="pill on" data-go="biodata">Biodata</button><button class="pill" data-unshort="'+i+'">সরিয়ে ফেলুন</button></div></div></div>';
-  }).join(''):'<p class="empty" style="display:block">Shortlist খালি — biodata থেকে ♥ দিয়ে যোগ করুন।</p>';
-  bindGo($('#shortList'));
-  $$('#shortList [data-unshort]').forEach(function(b){b.addEventListener('click',function(){SHORT.splice(+b.dataset.unshort,1);renderShort();toast('Shortlist থেকে সরানো হয়েছে')})});
+  $('#shortCount').textContent=bnNum(shortIds.length)+'টি';
+  $('#shortList').innerHTML=shortIds.length?shortIds.map(function(id){
+    var pr=profileById(id);
+    return '<div class="card svcitem"><span class="medallion '+(pr.gender==='bride'?'m-bride':'m-groom')+'" style="border-radius:50%">'+ICONS[pr.gender]+'</span><div style="flex:1"><h4>'+
+      (pr.gender==='bride'?'পাত্রী':'পাত্র')+' · ID '+pr.id+' <span class="testtag">টেস্ট ডেটা '+bnNum(pr.testNo)+'</span></h4><p>'+
+      bnNum(pr.age)+' বছর · '+escHtml(pr.edu)+' · '+escHtml(pr.job)+' · '+escHtml(pr.area)+', '+escHtml(pr.district)+(pr.verified?' · Verified':'')+'</p>'+
+      '<div style="display:flex;gap:8px;margin-top:10px"><button class="pill on" data-open-profile="'+pr.id+'" data-from="shortlist">Biodata</button><button class="pill" data-unshort="'+pr.id+'">সরিয়ে ফেলুন</button></div></div></div>';
+  }).join(''):'<p class="empty" style="display:block">Shortlist খালি — Search results-এর কার্ডে ♥ দিয়ে যোগ করুন।</p>';
+  $$('#shortList [data-unshort]').forEach(function(b){b.addEventListener('click',function(){toggleShort(b.dataset.unshort)})});
 }
 renderShort();
 
 /* biodata sheet download + print (sheet file; PDF via browser Print → Save as PDF) */
+function sheetRows(pr){
+  return [['ধরন',(pr.gender==='bride'?'পাত্রী':'পাত্র')+' · '+pr.marital+(pr.children?' · সন্তান আছে':'')],
+    ['বয়স / উচ্চতা / ওজন',bnNum(pr.age)+' বছর · '+pr.height+' · '+pr.weightCat],
+    ['গায়ের রং / রক্তের গ্রুপ',pr.complexion+' · '+pr.blood],
+    ['শিক্ষা',pr.edu],['পেশা',pr.job],
+    ['দ্বীনদারী',pr.deen.join(', ')||'—'],
+    ['বর্তমান ঠিকানা',pr.area+', '+pr.district],
+    ['স্থায়ী ঠিকানা',pr.homeDistrict],
+    ['নাম / মোবাইল / ছবি','নীতিমালার ধাপ অনুযায়ী প্রকাশ পায়']];
+}
+function renderSheet(pr){
+  $('#sheetSub').textContent='Halal · Trusted · Harmonious — Biodata · ID '+pr.id+' · টেস্ট ডেটা '+bnNum(pr.testNo);
+  $('#sheetTable').innerHTML=sheetRows(pr).map(function(r){
+    return '<tr><td>'+escHtml(r[0])+'</td><td>'+escHtml(r[1])+'</td></tr>'}).join('');
+}
 function biodataSheetHtml(){
+  var pr=currentProfile;
   return '<!doctype html><html lang="bn"><head><meta charset="utf-8">'+
   '<meta name="viewport" content="width=device-width, initial-scale=1">'+
-  '<title>Dream Marriage Biodata DM-1042</title>'+
-  '<style>body{font-family:"Baloo Da 2",sans-serif;color:#211d52;max-width:720px;margin:32px auto;padding:0 20px}'+
-  'h1{color:#2b2570;text-align:center;margin:0}.sub{text-align:center;color:#6b6794;margin:4px 0 18px}'+
-  'table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #e9e6fd;padding:10px}'+
-  'td:first-child{color:#6b6794;font-weight:bold;width:40%}'+
-  '.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#f4f3fc;border:1.5px dashed #b9b1ec;'+
+  '<title>Dream Marriage Biodata '+pr.id+'</title>'+
+  '<style>body{font-family:"Baloo Da 2",sans-serif;color:#26233f;max-width:720px;margin:32px auto;padding:0 20px}'+
+  'h1{color:#2b2570;text-align:center;margin:0}.sub{text-align:center;color:#6f6c85;margin:4px 0 18px}'+
+  'table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #e9e6fb;padding:10px}'+
+  'td:first-child{color:#6f6c85;font-weight:bold;width:40%}'+
+  '.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#f6f5fa;border:1px dashed #b9b1ec;'+
   'border-radius:14px;padding:14px 16px;margin-bottom:22px;font-size:14px;line-height:1.55;color:#4a4590}'+
   '.bar p{flex:1;min-width:220px;margin:0}'+
     '@page{size:A4;margin:16mm}@media print{.bar{display:none}body{margin:0;max-width:none}}</style></head><body>'+
   '<div class="bar"><p><b>Print / PDF:</b> Keyboard-এ Ctrl+P (Mac-এ Cmd+P) টিপুন, মোবাইলে browser menu থেকে Print বেছে নিন। '+
   'PDF চাইলে Destination-এ <b>Save as PDF</b> বেছে Save করুন, paper size A4 রাখুন।</p></div>'+
-  '<h1>Dream Marriage</h1><p class="sub">Halal · Trusted · Harmonious — Biodata · ID DM-1042</p><table>'+
-  '<tr><td>ধরন</td><td>পাত্রী · অবিবাহিত</td></tr>'+
-  '<tr><td>বয়স / উচ্চতা / ওজন</td><td>২৫ বছর · ৫′ ৪″ · ৫০–৫৫ কেজি</td></tr>'+
-  '<tr><td>গায়ের রং / রক্তের গ্রুপ</td><td>শ্যামলা · B+</td></tr>'+
-  '<tr><td>শিক্ষা</td><td>স্নাতকোত্তর, ঢাকা বিশ্ববিদ্যালয়</td></tr><tr><td>পেশা</td><td>শিক্ষিকা</td></tr>'+
-  '<tr><td>দ্বীনদারী</td><td>নামাজি, পর্দানশীল, হালাল উপার্জন</td></tr>'+
-  '<tr><td>বর্তমান ঠিকানা</td><td>মিরপুর, ঢাকা</td></tr><tr><td>স্থায়ী ঠিকানা</td><td>কুমিল্লা</td></tr>'+
-  '<tr><td>প্রত্যাশা</td><td>দ্বীনদার, হালাল উপার্জনকারী পাত্র</td></tr>'+
-  '<tr><td>নাম / মোবাইল / ছবি</td><td>নীতিমালার ধাপ অনুযায়ী প্রকাশ পায়</td></tr></table></body></html>';
+  '<h1>Dream Marriage</h1><p class="sub">Halal · Trusted · Harmonious — Biodata · ID '+pr.id+' · টেস্ট ডেটা '+bnNum(pr.testNo)+'</p><table>'+
+  sheetRows(pr).map(function(r){return '<tr><td>'+escHtml(r[0])+'</td><td>'+escHtml(r[1])+'</td></tr>'}).join('')+
+  '</table></body></html>';
 }
+renderSheet(currentProfile);
 function biodataSheetUrl(){
   return URL.createObjectURL(new Blob([biodataSheetHtml()],{type:'text/html'}));
 }
 function downloadBiodata(){
   var a=document.createElement('a');
   a.href=biodataSheetUrl();
-  a.download='Dream-Marriage-Biodata-DM-1042.html';
+  a.download='Dream-Marriage-Biodata-'+currentProfile.id+'.html';
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
   toast('Biodata sheet download হয়েছে');
