@@ -229,7 +229,7 @@ input[type=range]{width:100%;accent-color:var(--indigo);height:36px}
 .sheet .sub{color:#8a85b8;font-size:13.5px;margin:0 0 16px}
 .toast{position:absolute;left:50%;bottom:108px;transform:translate(-50%,16px);background:var(--indigo-ink);color:#fff;
   border-radius:999px;padding:11px 20px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:60;
-  box-shadow:0 14px 30px rgba(25,22,56,.4);white-space:nowrap;max-width:92%}
+  box-shadow:0 14px 30px rgba(25,22,56,.4);text-align:center;line-height:1.35;width:max-content;max-width:92%}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .caption{text-align:center;color:var(--muted);font-size:14px;max-width:400px;line-height:1.5;margin:0}
 .caption b{color:var(--ink)}
@@ -288,6 +288,66 @@ footer{margin-top:30px;color:var(--muted);font-size:13.5px;text-align:center}
 .statcard span{font-size:13px;color:#7a76a6;font-weight:700}
 .greeting{margin:0 2px 13px;color:#6b6794;font-size:14px;font-weight:600}
 .greeting b{color:var(--indigo-deep)}
+/* ---------- HTML-version features, mobile-adapted ---------- */
+.prog{height:9px;border-radius:99px;background:#e4e0f7;overflow:hidden;margin:8px 0 12px}
+.prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--indigo),var(--violet),var(--rose));transition:width .35s}
+.stepchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.stepchip{border:1.5px solid #e4e0f7;background:#fff;border-radius:999px;padding:6px 11px;font-weight:700;font-size:12.5px;color:#6b6794}
+.stepchip.on{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.stepchip.done{background:var(--lav-soft);color:var(--indigo-deep)}
+.navrow{display:flex;gap:10px;margin-top:14px}
+.navrow .btn{flex:1}
+textarea.input{resize:vertical;min-height:74px}
+.checkrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid #e9e6fb;border-radius:16px;padding:13px 14px;margin-bottom:10px;color:inherit}
+.checkrow .box{flex:0 0 26px;height:26px;border-radius:8px;border:2px solid #cfc9ef;display:grid;place-items:center;color:#fff;font-weight:800}
+.checkrow.on{border-color:var(--indigo);background:var(--lav-bg)}
+.checkrow.on .box{background:var(--indigo);border-color:var(--indigo)}
+.checkrow b{font-size:15px;display:block}
+.checkrow span{font-size:12.5px;color:#8a85b8}
+.checkrow .price{margin-left:auto;font-weight:800;color:var(--indigo);white-space:nowrap}
+.pkg{position:relative}
+.pkg.hot{border:2px solid var(--indigo);background:linear-gradient(160deg,#fff,var(--lav-bg))}
+.pkg .amount{font-size:27px;font-weight:800;color:var(--indigo)}
+.pkg ul{margin:10px 0 14px;padding:0;list-style:none}
+.pkg li{display:flex;gap:8px;padding:5px 0;font-size:14px;color:#4a4590}
+.totalbar{position:sticky;bottom:0;background:var(--indigo-ink);color:#fff;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 14px 30px rgba(25,22,56,.35);z-index:5}
+.totalbar b{font-size:20px}
+.totalbar span{font-size:12.5px;color:#c9c3f7;display:block}
+.totalbar button{margin-left:auto;border:0;border-radius:12px;background:#fff;color:var(--indigo-deep);font-weight:800;padding:11px 14px}
+.bar{margin:10px 0}
+.bar .blab{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;color:#4a4590;margin-bottom:5px}
+.bar .track{height:10px;border-radius:99px;background:#e9e6fb;overflow:hidden}
+.bar .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--indigo),var(--violet))}
+.stars{display:flex;gap:6px;margin:6px 0 12px}
+.star{border:0;background:var(--lav-soft);width:46px;height:46px;border-radius:14px;font-size:23px;color:#b6b1da;line-height:1}
+.star.on{background:#fff4dd;color:#e8a100}
+.quote{font-size:15.5px;line-height:1.6;color:#3d3870}
+.sheetdoc{background:#fff;border:2px solid var(--lav);border-radius:8px;padding:18px 16px;box-shadow:0 10px 26px rgba(43,37,112,.10)}
+.sheetdoc h4{text-align:center;font-size:19px;margin:0;color:var(--indigo-deep)}
+.sheetdoc .sub2{text-align:center;color:#8a85b8;font-size:12.5px;margin:2px 0 12px}
+.sheetdoc table{font-size:13.5px}
+.sheetdoc td{border-bottom:1px solid #efeafd;padding:7px 6px}
+.sheetdoc td:first-child{color:#8a85b8;font-weight:700;width:42%}
+.warn{background:#fff8e6;border:1.5px dashed #e8b34b;color:#7a5200;border-radius:16px;padding:13px 15px;font-size:13.5px;line-height:1.5;margin-bottom:13px}
+.printsteps{margin:14px 0 0;padding:0;list-style:none;counter-reset:ps}
+.printsteps li{counter-increment:ps;position:relative;padding:0 0 11px 38px;font-size:13.8px;line-height:1.55;color:#4a4590}
+.printsteps li:last-child{padding-bottom:0}
+.printsteps li:before{content:counter(ps);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;
+  background:var(--lav-soft);color:var(--indigo);font-weight:800;font-size:13px;display:grid;place-items:center}
+.printsteps b{color:var(--indigo-deep)}
+.printsteps kbd{font-family:inherit;font-weight:800;background:var(--lav-bg);border:1px solid #ddd9f4;border-bottom-width:2px;
+  border-radius:6px;padding:0 6px;font-size:12.5px;color:var(--indigo-deep)}
+@media print{
+  body{background:#fff;padding:0}
+  body *{visibility:hidden}
+  .sheetdoc,.sheetdoc *{visibility:visible}
+  .sheetdoc{position:absolute;top:0;left:0;right:0;border:0;box-shadow:none;border-radius:0}
+  @page{size:A4;margin:16mm}
+}
+.quickgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.quick{background:#fff;border:1px solid #efeafd;border-radius:18px;padding:14px;text-align:left;color:inherit;box-shadow:0 6px 16px rgba(43,37,112,.05)}
+.quick b{display:block;font-size:14.5px;margin-top:7px}
+.quick span{font-size:12px;color:#8a85b8;line-height:1.35;display:block}
 </style>
 </head>
 <body>
@@ -299,7 +359,7 @@ footer{margin-top:30px;color:var(--muted);font-size:13.5px;text-align:center}
       <p>তোমার দেওয়া reference-এর layout sense ধরে, কিন্তু Dream Marriage-এর নিজের indigo / lavender রঙে।
          ফোনটা শুরু হবে <b>Login screen</b> দিয়ে — সেখানে role বেছে (Bride / Groom / Guardian / ঘটক / Admin)
          <b>টেস্ট ডেটা</b> বোতামে ১, ২, ৩ বদলে Login করলেই সেই user হিসেবে app দেখা যাবে।
-         User বদলাতে Profile থেকে <b>Logout</b> করলেই আবার Login screen আসবে।</p>
+         User বদলাতে Profile থেকে <b>Logout</b> করলেই আবার Login screen আসবে। HTML ভার্সনের সব ফিচারই এখন মোবাইলে আছে — <b>১১ ধাপের biodata form, ২০ ধাপের filter, packages ও custom package, কুফু quiz, shortlist, print/PDF, সফল গল্প ও পরিসংখ্যান, review, কাজী তালিকা, Guardian ও ঘটক dashboard</b> — বাঁয়ের Screens তালিকা থেকে যেকোনোটা খুলুন।</p>
     </div>
     <div class="badges">
       <span class="badge"><i></i>Flutter · Android + iOS</span>
@@ -417,6 +477,14 @@ footer{margin-top:30px;color:var(--muted);font-size:13.5px;text-align:center}
 
           <div class="chips" id="feedChips" role="tablist" aria-label="Feed filter"></div>
 
+          <div class="quickgrid">
+            <button class="quick" data-go="form"><span class="tag">১১ ধাপ</span><b>Biodata Form</b><span>৪৫টি প্রশ্ন, ধাপে ধাপে</span></button>
+            <button class="quick" data-go="filter20"><span class="tag">২০ ধাপ</span><b>Filter</b><span>সব field দিয়ে খুঁজুন</span></button>
+            <button class="quick" data-go="quiz"><span class="tag rose">কুফু</span><b>আর্থিক সংগতি Quiz</b><span>সামঞ্জস্যের সূচক</span></button>
+            <button class="quick" data-go="packages"><span class="tag amber">Packages</span><b>Custom Package</b><span>ন্যূনতম খরচ দেখুন</span></button>
+            <button class="quick" data-go="stories"><span class="tag">সফল গল্প</span><b>পরিসংখ্যান ও Review</b><span>Testimonial ও সংখ্যা</span></button>
+            <button class="quick" data-go="shortlist"><span class="tag rose">Saved</span><b>Shortlist</b><span>পছন্দের biodata</span></button>
+          </div>
           <div id="feed"></div>
           <p class="empty" id="feedEmpty">এই বিভাগে এখন কিছু নেই।</p>
         </section>
@@ -468,7 +536,8 @@ footer{margin-top:30px;color:var(--muted);font-size:13.5px;text-align:center}
             <div style="flex:1"><h4 style="margin:0">১২৮টি biodata মিলেছে</h4><p>Saved filter হিসেবে রেখে দিলে নতুন profile এলেই notification পাবে।</p></div>
             <button class="pill" data-toast="Filter save হয়ে গেছে">Save</button>
           </div>
-          <button class="btn" data-go="biodata">Results দেখুন</button>
+          <button class="btn" data-go="filter20">২০ ধাপের পূর্ণ Filter খুলুন</button>
+          <button class="btn ghost" data-go="biodata" style="margin-top:10px">Results দেখুন</button>
         </section>
 
         <!-- ============ BIODATA ============ -->
@@ -515,6 +584,7 @@ footer{margin-top:30px;color:var(--muted);font-size:13.5px;text-align:center}
           </div>
           <button class="btn" id="interestBtn" style="margin-top:6px">আগ্রহ প্রকাশ করুন</button>
           <button class="btn ghost" data-go="policy" style="margin-top:10px">নীতিমালার ৫টি ধাপ দেখুন</button>
+          <div class="navrow"><button class="btn ghost" data-go="shortlist">Shortlist</button><button class="btn ghost" data-go="print">Biodata Sheet</button></div>
         </section>
 
         <!-- ============ SERVICES ============ -->
@@ -527,6 +597,7 @@ footer{margin-top:30px;color:var(--muted);font-size:13.5px;text-align:center}
           <div class="card">
             <h4>আরও সার্ভিস</h4>
             <p>Biodata Writing · Profile Matching · Counselling · Pre-marriage Courses · Media — প্রতিটির জন্য আলাদা booking flow থাকবে app-এ।</p>
+            <button class="pill on" data-go="packages" style="margin-top:11px">Packages ও Custom Package দেখুন</button>
           </div>
         </section>
 
@@ -574,6 +645,12 @@ footer{margin-top:30px;color:var(--muted);font-size:13.5px;text-align:center}
             <button class="menurow" id="adminEntry" data-go="admin" style="display:none">Admin Dashboard<small>Approval, user, notice ও service পরিচালনা</small><span class="tag" style="margin-left:auto">Admin</span></button>
             <button class="menurow" data-go="biodata">আমার biodata দেখুন<small>অন্যরা যেভাবে দেখে</small><span class="chev">›</span></button>
             <button class="menurow" data-toast="Admin approval: অপেক্ষমাণ">Approval status<small>সম্পূর্ণ profile + admin অনুমোদনের পরই দৃশ্যমান</small><span class="tag" style="margin-left:auto">Pending</span></button>
+            <button class="menurow" data-go="form">Biodata Form — ১১ ধাপ<small>৪৫টি প্রশ্ন, খসড়া সংরক্ষিত হয়</small><span class="chev">›</span></button>
+            <button class="menurow" data-go="shortlist">Shortlist / Saved<small>পছন্দের biodata</small><span class="chev">›</span></button>
+            <button class="menurow" data-go="print">Biodata Sheet<small>A4 sheet download · ছাপানোর নির্দেশনা</small><span class="chev">›</span></button>
+            <button class="menurow" data-go="guardian">Guardian Dashboard<small>পরিচালিত biodata ও আগ্রহ</small><span class="chev">›</span></button>
+            <button class="menurow" data-go="ghotok">ঘটক Dashboard<small>প্রস্তাব ও commission</small><span class="chev">›</span></button>
+            <button class="menurow" data-go="kazi">কাজী তালিকা<small>এলাকা দিয়ে খুঁজুন</small><span class="chev">›</span></button>
             <button class="menurow" data-go="search">Saved filters<small>নতুন match এলে notification</small><span class="chev">›</span></button>
             <button class="menurow" data-go="policy">নীতিমালা — ৫ ধাপ<small>কোন ধাপে কী তথ্য খোলে</small><span class="chev">›</span></button>
             <button class="menurow" id="langRow">ভাষা / Language<small id="langNow">এখন: English + বাংলা মিশ্র</small><span class="tag" style="margin-left:auto" id="langTag">বাংলা</span></button>
@@ -627,9 +704,9 @@ footer{margin-top:30px;color:var(--muted);font-size:13.5px;text-align:center}
           <p style="color:#7a76a6;margin:0 0 14px;font-size:14.5px;line-height:1.5">আগে বলুন আপনি কে — Google দিয়ে ঢুকলেও এই পছন্দটা আগে নিতে হবে।</p>
           <div class="roles" id="roles"></div>
           <div class="card" id="roleNote"><p>একটা ভূমিকা বেছে নিন।</p></div>
-          <button class="btn" data-toast="ধাপ ১: ব্যক্তিগত তথ্য (app-এ)">পরের ধাপ</button>
+          <button class="btn" data-go="form">১১ ধাপের Biodata Form শুরু করুন</button>
           <div class="stepdots"><i class="on"></i><i></i><i></i><i></i></div>
-          <p style="text-align:center;color:#a19cc4;font-size:12.5px;font-weight:700;margin:8px 0 0">Biodata মাত্র ৪টি ছোট ধাপে</p>
+          <p style="text-align:center;color:#a19cc4;font-size:12.5px;font-weight:700;margin:8px 0 0">এরপর ১১ ধাপের পূর্ণ biodata form (৪৫টি প্রশ্ন)</p>
           <button class="btn ghost" data-go="login" style="margin-top:14px">আগে থেকেই account আছে? Login করুন</button>
         </section>
 
@@ -644,6 +721,161 @@ footer{margin-top:30px;color:var(--muted);font-size:13.5px;text-align:center}
           <div class="card" style="background:var(--lav-bg)">
             <p><b style="color:var(--indigo-deep)">ছবির নীতি:</b> কারও মুখের ছবি প্রকাশ্যে নয়। ছবি শুধু সম্মতির ধাপে, নির্দিষ্ট পক্ষের কাছেই যায়।</p>
           </div>
+        </section>
+
+        <!-- ============ BIODATA FORM 11 STEP ============ -->
+        <section class="screen" data-screen="form">
+          <div class="backrow"><button class="backbtn" data-go="profile" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Biodata Form</h3><span class="tag" id="formStepTag">ধাপ ১/১১</span></div>
+          <p style="color:#7a76a6;margin:0;font-size:13.5px">HTML ভার্সনের পুরো ১১ ধাপের form (৪৫টি প্রশ্ন) — মোবাইলে ধাপে ধাপে। খসড়া প্রতিটি ধাপে সংরক্ষিত হয়।</p>
+          <div class="prog"><i id="formProg" style="width:9%"></i></div>
+          <div class="stepchips" id="formChips"></div>
+          <div id="formBody"></div>
+          <div class="navrow"><button class="btn ghost" id="formPrev">পেছনে</button><button class="btn" id="formNext">সামনে যান</button></div>
+          <button class="btn ghost" data-go="print" style="margin-top:10px">Preview · Biodata Sheet দেখুন</button>
+        </section>
+
+        <!-- ============ FILTER 20 STEP ============ -->
+        <section class="screen" data-screen="filter20">
+          <div class="backrow"><button class="backbtn" data-go="search" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>২০ ধাপের Filter</h3><span class="tag" id="filterStepTag">ধাপ ১/২০</span></div>
+          <p style="color:#7a76a6;margin:0;font-size:13.5px">HTML ভার্সনের সব filter field — মোবাইলে এক ধাপে একটা করে, নিচে মিলের সংখ্যা সরাসরি বদলায়।</p>
+          <div class="prog"><i id="filterProg" style="width:5%"></i></div>
+          <div class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><h4 style="margin:0" id="filterCount">১২৮টি biodata মিলেছে</h4><p>শর্ত বদলালেই সংখ্যা আপডেট হবে।</p></div><button class="pill" data-toast="Filter save হয়ে গেছে">Save filter</button></div>
+          <div id="filterBody"></div>
+          <div class="navrow"><button class="btn ghost" id="filterPrev">পেছনে</button><button class="btn" id="filterNext">পরের ধাপ</button></div>
+          <button class="btn ghost" data-go="biodata" style="margin-top:10px">এখনই Results দেখুন</button>
+        </section>
+
+        <!-- ============ PACKAGES ============ -->
+        <section class="screen" data-screen="packages">
+          <div class="backrow"><button class="backbtn" data-go="services" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Packages ও Custom</h3></div>
+          <div class="card" style="background:linear-gradient(130deg,var(--indigo),var(--violet));border:0"><p style="color:#fff;font-weight:700">উদ্বোধনী অফার: Premium প্যাকেজে ৫০% ছাড়, Wedding Planning নিলে কুফু পরামর্শ সম্পূর্ণ ফ্রি!</p></div>
+          <div id="pkgList"></div>
+          <h3 class="sec" style="margin-top:18px">Custom Package বানান</h3>
+          <p style="color:#7a76a6;margin:0 0 12px;font-size:13.5px">পছন্দের সেবা বাছুন — ন্যূনতম খরচ নিচে সরাসরি হিসাব হবে।</p>
+          <div id="customList"></div>
+          <div class="totalbar"><div><span>ন্যূনতম খরচ · <span id="customCount" style="display:inline;color:#fff">০টি সেবা</span></span><b id="customTotal">৳০</b></div><button id="customQueryBtn">জিজ্ঞাসা পাঠান</button></div>
+          <div class="card" id="queryCard" style="margin-top:14px;display:none">
+            <h4>এই প্যাকেজের জন্য জিজ্ঞাসা</h4>
+            <div class="field"><label>আপনার নাম</label><input class="input" id="qName" placeholder="নাম লিখুন"></div>
+            <div class="field"><label>ফোন / ইমেইল</label><input class="input" id="qContact" placeholder="01XXX-XXXXXX"></div>
+            <div class="field"><label>বার্তা (ঐচ্ছিক)</label><textarea class="input" id="qMsg" placeholder="কিছু জানতে চাইলে লিখুন"></textarea></div>
+            <button class="btn" id="qSend">জিজ্ঞাসা পাঠান</button>
+          </div>
+        </section>
+
+        <!-- ============ KUFU QUIZ ============ -->
+        <section class="screen" data-screen="quiz">
+          <div class="backrow"><button class="backbtn" data-go="home" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>কুফু ও আর্থিক সংগতি</h3></div>
+          <p style="color:#7a76a6;margin:0 0 14px;font-size:13.5px;line-height:1.5">আর্থিক সংগতি, শিক্ষা, পরিবার, ধর্মীয় অনুশীলন, জীবনধারা ও অবস্থান মিলিয়ে সামঞ্জস্যের সূচক। এটি সহায়ক সূচক মাত্র — ধর্মীয় বিধান বা ফতোয়া নয়; সিদ্ধান্ত পরিবার ও আলেমদের পরামর্শে নিন।</p>
+          <div id="quizBody"></div>
+          <div class="field"><label>আর্থিক সংগতি কমপক্ষে · <b id="quizMinOut">৫০%</b></label><input type="range" id="quizMin" min="0" max="90" step="10" value="50" aria-label="Minimum financial compatibility"></div>
+          <button class="btn" id="quizRun">কুফু মিল দেখুন</button>
+          <div id="quizResult" style="margin-top:16px"></div>
+        </section>
+
+        <!-- ============ SHORTLIST ============ -->
+        <section class="screen" data-screen="shortlist">
+          <div class="backrow"><button class="backbtn" data-go="profile" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Shortlist / Saved</h3><span class="tag" id="shortCount">৩টি</span></div>
+          <div id="shortList"></div>
+          <button class="btn ghost" data-go="search">আরও খুঁজুন — ২০ ধাপের filter</button>
+        </section>
+
+        <!-- ============ PRINT / PDF ============ -->
+        <section class="screen" data-screen="print">
+          <div class="backrow"><button class="backbtn" data-go="form" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Biodata Print / PDF</h3></div>
+          <div class="warn"><b>ছবি বাকি আছে:</b> ছবি বাধ্যতামূলক — ছবি ছাড়া biodata জমা দেওয়া যাবে না। Form-এর ধাপ ২ থেকে ছবি যোগ করুন।</div>
+          <div class="sheetdoc">
+            <h4>Dream Marriage</h4><p class="sub2">Halal · Trusted · Harmonious — Biodata · ID DM-1042</p>
+            <table>
+              <tr><td>ধরন</td><td>পাত্রী · অবিবাহিত</td></tr>
+              <tr><td>বয়স / উচ্চতা / ওজন</td><td>২৫ বছর · ৫′ ৪″ · ৫০–৫৫ কেজি</td></tr>
+              <tr><td>গায়ের রং / রক্তের গ্রুপ</td><td>শ্যামলা · B+</td></tr>
+              <tr><td>শিক্ষা</td><td>স্নাতকোত্তর, ঢাকা বিশ্ববিদ্যালয়</td></tr>
+              <tr><td>পেশা</td><td>শিক্ষিকা</td></tr>
+              <tr><td>দ্বীনদারী</td><td>নামাজি, পর্দানশীল, হালাল উপার্জন</td></tr>
+              <tr><td>বর্তমান ঠিকানা</td><td>মিরপুর, ঢাকা</td></tr>
+              <tr><td>স্থায়ী ঠিকানা</td><td>কুমিল্লা</td></tr>
+              <tr><td>প্রত্যাশা</td><td>দ্বীনদার, হালাল উপার্জনকারী পাত্র</td></tr>
+              <tr><td>নাম / মোবাইল / ছবি</td><td>নীতিমালার ধাপ অনুযায়ী প্রকাশ পায়</td></tr>
+            </table>
+          </div>
+          <button class="btn" id="pdfBtn" style="margin-top:16px">Biodata Sheet Download করুন</button>
+          <button class="btn ghost" id="printBtn" style="margin-top:10px">ছাপানোর জন্য Sheet খুলুন</button>
+          <div class="card" style="margin-top:14px">
+            <h4>Print / PDF করার উপায়</h4>
+            <p>Download হবে একটি <b>biodata sheet file</b> — সরাসরি PDF নয়। Browser থেকে সেটাই print করে বা PDF হিসেবে save করে নিতে হয়:</p>
+            <ol class="printsteps">
+              <li><b>Biodata Sheet Download করুন</b> বোতামে sheet-টা নামিয়ে নিন। অথবা <b>ছাপানোর জন্য Sheet খুলুন</b> টিপলে sheet নতুন tab-এ খুলবে (tab না খুললে file-টাই download হয়ে যাবে)। এই frame-এর ভেতর থেকে সরাসরি ছাপানো যায় না বলেই sheet-টা আলাদা করে খুলতে হয়।</li>
+              <li>Download করা file-টা browser-এ (Chrome / Edge / Firefox) খুলুন।</li>
+              <li>সেখানে keyboard-এ <kbd>Ctrl</kbd>+<kbd>P</kbd> (Mac-এ <kbd>Cmd</kbd>+<kbd>P</kbd>), মোবাইলে browser-এর menu থেকে <b>Print</b> বেছে নিন।</li>
+              <li>কাগজে ছাপতে printer বেছে <b>Print</b> করুন। PDF চাইলে Destination-এ <b>Save as PDF</b> বেছে <b>Save</b> করুন। Paper size <b>A4</b> রাখুন।</li>
+            </ol>
+            <p style="margin-top:11px">এই screen-এ থাকা অবস্থায় browser-এর menu থেকে print করলেও শুধু উপরের sheet-টাই ছাপা হবে।</p>
+          </div>
+        </section>
+
+        <!-- ============ STORIES / STATS / REVIEW ============ -->
+        <section class="screen" data-screen="stories">
+          <div class="backrow"><button class="backbtn" data-go="home" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>সফল গল্প ও পরিসংখ্যান</h3></div>
+          <div class="statgrid">
+            <div class="statcard"><b>১,২৪০</b><span>Verified biodata</span></div>
+            <div class="statcard"><b>৩৮৬</b><span>সম্পন্ন বিয়ে</span></div>
+            <div class="statcard"><b>৭৪</b><span>পুনর্বিবাহ (বিধবা/বিপত্নীক/তালাকপ্রাপ্ত)</span></div>
+            <div class="statcard"><b>৪১ / ৩৩</b><span>পুনর্বিবাহে নারী / পুরুষ</span></div>
+          </div>
+          <h3 class="sec">Testimonials · সফল গল্প</h3>
+          <div id="storyList"></div>
+          <div class="card">
+            <h4>আপনার মতামত দিন</h4>
+            <p>Admin ছাড়া সব user review দিতে পারবেন।</p>
+            <div class="stars" id="stars" role="radiogroup" aria-label="Rating"></div>
+            <div class="field"><label>আপনার বার্তা</label><textarea class="input" id="reviewMsg" placeholder="অভিজ্ঞতা লিখুন…"></textarea></div>
+            <button class="btn" id="reviewSend">Review পাঠান</button>
+          </div>
+        </section>
+
+        <!-- ============ KAZI ============ -->
+        <section class="screen" data-screen="kazi">
+          <div class="backrow"><button class="backbtn" data-go="messages" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>কাজী তালিকা</h3></div>
+          <p style="color:#7a76a6;margin:0 0 14px;font-size:13.5px;line-height:1.5">ম্যাচ নিশ্চিত (ধাপ ৪) হলে এলাকা অনুযায়ী কাজীর তালিকা খোলে। বিভাগ / জেলা / এলাকা দিয়ে খুঁজে একজন বাছাই করুন — কাজী ঘটক থেকে আলাদা।</p>
+          <div class="field"><label>এলাকা খুঁজুন</label><input class="input" id="kaziSearch" placeholder="যেমন: মিরপুর, ঢাকা, সিলেট…"></div>
+          <div id="kaziList"></div>
+        </section>
+
+        <!-- ============ GUARDIAN DASH ============ -->
+        <section class="screen" data-screen="guardian">
+          <div class="backrow"><button class="backbtn" data-go="profile" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Guardian Dashboard</h3><span class="tag">অভিভাবক</span></div>
+          <div class="statgrid">
+            <div class="statcard"><b>২</b><span>পরিচালিত biodata</span></div>
+            <div class="statcard"><b>৫</b><span>নতুন আগ্রহ এসেছে</span></div>
+            <div class="statcard"><b>১</b><span>ধাপ ৪-এ পৌঁছেছে</span></div>
+            <div class="statcard"><b>৩</b><span>Shortlist করা</span></div>
+          </div>
+          <div class="card" style="padding:6px 17px">
+            <button class="menurow" data-go="form">নিকটাত্মীয়ের biodata সম্পূর্ণ করুন<small>নিজের email-এ দায়িত্বসহ পরিচালনা</small><span class="chev">›</span></button>
+            <button class="menurow" data-go="shortlist">Shortlist দেখুন<small>পছন্দের প্রস্তাবগুলো এক জায়গায়</small><span class="chev">›</span></button>
+            <button class="menurow" data-go="messages">আগ্রহ ও যোগাযোগ<small>সম্মতির ধাপ অনুযায়ী chat</small><span class="chev">›</span></button>
+            <button class="menurow" data-go="kazi">কাজী বাছাই<small>ম্যাচ নিশ্চিত হলে এলাকা অনুযায়ী</small><span class="chev">›</span></button>
+          </div>
+          <div class="warn">সম্পূর্ণ profile + admin approval ছাড়া পরিচালিত biodata search-এ আসবে না, আগ্রহও পাঠানো যাবে না।</div>
+        </section>
+
+        <!-- ============ GHOTOK DASH ============ -->
+        <section class="screen" data-screen="ghotok">
+          <div class="backrow"><button class="backbtn" data-go="profile" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>ঘটক Dashboard</h3><span class="tag rose">ঘটক</span></div>
+          <div class="statgrid">
+            <div class="statcard"><b>৯</b><span>পরিচালিত প্রোফাইল</span></div>
+            <div class="statcard"><b>৪</b><span>চলমান প্রস্তাব</span></div>
+            <div class="statcard"><b>২</b><span>সম্পন্ন বিয়ে</span></div>
+            <div class="statcard"><b>৳—</b><span>Commission (সফল বিয়েতে)</span></div>
+          </div>
+          <div class="card" style="padding:6px 17px">
+            <button class="menurow" data-go="form">পাত্র / পাত্রীর প্রোফাইল যোগ করুন<small>একই approval নিয়ম প্রযোজ্য</small><span class="chev">›</span></button>
+            <button class="menurow" data-go="quiz">কুফু মিলিয়ে প্রস্তাব সাজান<small>আর্থিক সংগতিসহ সূচক</small><span class="chev">›</span></button>
+            <button class="menurow" data-go="messages">দুই পক্ষের সমন্বয়<small>সূচনা → অগ্রগতি → পরিণতি</small><span class="chev">›</span></button>
+            <button class="menurow" data-go="packages">Packages ও commission<small>সফল বিয়েতে commission থাকবে</small><span class="chev">›</span></button>
+          </div>
+          <div class="warn">ঘটক আলাদা user type — কাজী নন। পরিচালিত প্রোফাইলেও সম্পূর্ণ biodata + admin approval বাধ্যতামূলক।</div>
         </section>
 
         <!-- bottom nav -->
@@ -690,7 +922,9 @@ footer{margin-top:30px;color:var(--muted);font-size:13.5px;text-align:center}
           <h3>কী করতে চান?</h3>
           <p class="sub">মাঝখানের + বোতাম — app-এর প্রধান কাজগুলো এক জায়গায়।</p>
           <div class="card" style="padding:4px 17px">
-            <button class="menurow" data-go="register">Biodata তৈরি / সম্পূর্ণ করুন<span class="chev">›</span></button>
+            <button class="menurow" data-go="form">Biodata Form — ১১ ধাপ<span class="chev">›</span></button>
+            <button class="menurow" data-go="quiz">কুফু / আর্থিক সংগতি quiz<span class="chev">›</span></button>
+            <button class="menurow" data-go="packages">Packages / Custom package<span class="chev">›</span></button>
             <button class="menurow" data-go="search">নতুন করে খুঁজুন<span class="chev">›</span></button>
             <button class="menurow" data-go="services">সার্ভিস বুক করুন<span class="chev">›</span></button>
             <button class="menurow" id="noticeRow">Notice দিন (admin)<span class="chev">›</span></button>
@@ -733,7 +967,13 @@ footer{margin-top:30px;color:var(--muted);font-size:13.5px;text-align:center}
   app/router.dart       <span class="c">// go_router — 5-tab shell + sheets</span>
   features/
     home/               <span class="c">// feed, chips, services strip</span>
-    search/             <span class="c">// 19-step filter, saved filters</span>
+    search/             <span class="c">// 20-step filter, saved filters</span>
+    form/               <span class="c">// 11-step biodata form, print/PDF</span>
+    packages/           <span class="c">// packages, custom minimum-cost query</span>
+    quiz/               <span class="c">// kufu & financial compatibility</span>
+    stories/            <span class="c">// testimonials, statistics, review</span>
+    kazi/               <span class="c">// area-wise kazi listing</span>
+    dashboards/         <span class="c">// guardian, ghotok, admin</span>
     biodata/            <span class="c">// detail, stage locks, interest</span>
     services/           <span class="c">// verification, coordination, events</span>
     messages/           <span class="c">// consent-gated chat</span>
@@ -775,8 +1015,18 @@ var SCREENS=[
  {id:'messages',n:'6',t:'Messages',d:'সম্মতির পর chat',cap:'<b>Messages</b> — chat খোলে দুই পক্ষের আগ্রহ ও অভিভাবকের সম্মতির পরেই।'},
  {id:'profile',n:'7',t:'My profile + Logout',d:'Completion, approval, user বদলানো',cap:'<b>Profile</b> — এখন কোন user আছেন, biodata কতটা সম্পূর্ণ, আর নিচে <b>Logout</b> — Logout করলেই Login screen থেকে অন্য role বেছে ঢোকা যাবে।'},
  {id:'admin',n:'8',t:'Admin Dashboard',d:'শুধু Admin হিসেবে Login করলে',cap:'<b>Admin Dashboard</b> — Login screen-এ Admin বেছে ঢুকলেই এই view; approval queue, user পরিচালনা, notice এখান থেকে।'},
- {id:'register',n:'9',t:'Registration',d:'Bride / Groom / Guardian / ঘটক',cap:'<b>Registration</b> — আগে ভূমিকা, তারপর ৪টি ছোট ধাপে biodata। Google দিয়েও একই নিয়ম।'},
- {id:'policy',n:'10',t:'নীতিমালা',d:'তথ্য প্রকাশের ৫ ধাপ',cap:'<b>নীতিমালা</b> — কোন ধাপে কী তথ্য খোলে, timeline আকারে পরিষ্কার করে।'}
+ {id:'register',n:'9',t:'Registration',d:'Bride / Groom / Guardian / ঘটক',cap:'<b>Registration</b> — আগে ভূমিকা, তারপর ১১ ধাপের পূর্ণ biodata form। Google দিয়েও একই নিয়ম।'},
+ {id:'policy',n:'10',t:'নীতিমালা',d:'তথ্য প্রকাশের ৫ ধাপ',cap:'<b>নীতিমালা</b> — কোন ধাপে কী তথ্য খোলে, timeline আকারে পরিষ্কার করে।'},
+ {id:'form',n:'11',t:'Biodata Form — ১১ ধাপ',d:'PDF form-এর ৪৫টি প্রশ্ন, ধাপে ধাপে',cap:'<b>Biodata Form</b> — HTML ভার্সনের পুরো ১১ ধাপের form মোবাইলে: মালিকানা থেকে প্রত্যাশা ও ঘোষণা পর্যন্ত, ছবি বাধ্যতামূলক নোটিশসহ।'},
+ {id:'filter20',n:'12',t:'Filter — ২০ ধাপ',d:'সব filter field, মিলের সংখ্যাসহ',cap:'<b>২০ ধাপের Filter</b> — ধর্ম, সন্তান, ওজন, রক্তের গ্রুপ, আয়, স্কোর, রাজনৈতিক/ধর্মীয় ব্যাকগ্রাউন্ডসহ সব field।'},
+ {id:'packages',n:'13',t:'Packages + Custom',d:'ন্যূনতম খরচের হিসাব ও জিজ্ঞাসা',cap:'<b>Packages</b> — Basic/Premium/Wedding আর নিজের মতো Custom Package; সেবা বাছলেই ন্যূনতম খরচ হিসাব হয়।'},
+ {id:'quiz',n:'14',t:'কুফু / আর্থিক সংগতি Quiz',d:'সামঞ্জস্যের সূচক ও মিলের ফল',cap:'<b>কুফু Quiz</b> — আর্থিক সংগতিসহ ৬টি সূচকে মিলের ফল, আর্থিক সীমা slider সহ।'},
+ {id:'shortlist',n:'15',t:'Shortlist / Saved',d:'পছন্দের biodata এক জায়গায়',cap:'<b>Shortlist</b> — সংরক্ষিত biodata দেখা ও সরানো যায়।'},
+ {id:'print',n:'16',t:'Biodata Sheet',d:'A4 sheet preview, download ও ছাপানো',cap:'<b>Biodata Sheet</b> — আপনার PDF form-এর design-এ A4 sheet; download করে browser থেকে ছাপানো বা Save as PDF করার নির্দেশনাসহ।'},
+ {id:'stories',n:'17',t:'সফল গল্প, পরিসংখ্যান, Review',d:'Testimonial, সংখ্যা, star review',cap:'<b>সফল গল্প ও পরিসংখ্যান</b> — পুনর্বিবাহের নারী/পুরুষ বিভাজনসহ, আর non-admin user-দের review form।'},
+ {id:'kazi',n:'18',t:'কাজী তালিকা',d:'এলাকা দিয়ে খুঁজে বাছাই',cap:'<b>কাজী তালিকা</b> — ম্যাচ নিশ্চিত হলে এলাকা অনুযায়ী খুঁজে কাজী বাছাই করা যায়।'},
+ {id:'guardian',n:'19',t:'Guardian Dashboard',d:'পরিচালিত biodata ও আগ্রহ',cap:'<b>Guardian Dashboard</b> — নিকটাত্মীয়ের biodata, আগ্রহ, shortlist ও কাজী এক জায়গায়।'},
+ {id:'ghotok',n:'20',t:'ঘটক Dashboard',d:'প্রোফাইল, প্রস্তাব, commission',cap:'<b>ঘটক Dashboard</b> — পরিচালিত প্রোফাইল, চলমান প্রস্তাব ও সফল বিয়েতে commission।'}
 ];
 var CHECK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4338ca" stroke-width="3.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
 var SERVICES_STRIP=['Verification','Biodata Writing','Profile Matching','Media','Counselling','Courses'];
@@ -856,7 +1106,9 @@ $('#policyTl').innerHTML=POLICY.map(function(p,i){
 
 /* ---------- navigation ---------- */
 var BNAV={home:'home',services:'services',messages:'messages',profile:'profile',
-  search:'home',biodata:'home',register:'profile',policy:'profile',admin:'profile',login:null};
+  search:'home',biodata:'home',register:'profile',policy:'profile',admin:'profile',login:null,
+  form:'profile',filter20:'home',packages:'services',quiz:'home',shortlist:'profile',
+  print:'profile',stories:'home',kazi:'messages',guardian:'profile',ghotok:'profile'};
 function go(id){
   if(id==='admin'&&(!currentUser||currentUser.role!=='admin')){
     $('#roleSelect').value='admin'; updateLoginPreview();
@@ -1025,6 +1277,263 @@ $('#noticeRow').addEventListener('click',function(){
 });
 updateLoginPreview();
 applyUser();
+
+
+/* ---------- HTML-version features ---------- */
+var bnNum=function(n){return String(n).replace(/[0-9]/g,function(c){return '০১২৩৪৫৬৭৮৯'[+c]})};
+function fieldHtml(f){
+  if(f.t==='chips')return '<div class="field"><label>'+f.l+'</label><div class="pillrow" data-pills>'+f.o.map(function(o,i){return '<button class="pill'+(i===0?' on':'')+'">'+o+'</button>'}).join('')+'</div></div>';
+  if(f.t==='select')return '<div class="field"><label>'+f.l+'</label><select class="select">'+f.o.map(function(o){return '<option>'+o+'</option>'}).join('')+'</select></div>';
+  if(f.t==='area')return '<div class="field"><label>'+f.l+'</label><textarea class="input" placeholder="'+(f.p||'লিখুন…')+'"></textarea></div>';
+  if(f.t==='range')return '<div class="field"><label>'+f.l+'</label><input type="range" min="0" max="100" value="60" aria-label="'+f.l+'"><div class="rangelab"><span>কম</span><span>বেশি</span></div></div>';
+  return '<div class="field"><label>'+f.l+'</label><input class="input" type="'+(f.t||'text')+'" placeholder="'+(f.p||'')+'"></div>';
+}
+function bindPills(scope){$$('[data-pills]',scope).forEach(function(row){if(row.dataset.pb)return;row.dataset.pb=1;row.addEventListener('click',function(e){var p=e.target.closest('.pill');if(p)p.classList.toggle('on')})})}
+
+/* 11-step biodata form (Dream_Marriage_Biodata_Form.pdf, 45 questions) */
+var FORM_STEPS=[
+ {t:'মালিকানা',f:[{l:'১. কার জন্য?',t:'chips',o:['নিজের জন্য','ছেলের জন্য','মেয়ের জন্য','নিকটাত্মীয়ের জন্য','ঘটক হিসেবে']},{l:'২. সূচনা বক্তব্য',t:'area'},{l:'নিজের সম্পর্কে (ঐচ্ছিক)',t:'area'},{l:'৩. যোগাযোগ — নাম *',p:'যোগাযোগের ব্যক্তির নাম'},{l:'সম্পর্ক *',p:'যেমন: পিতা / নিজে'},{l:'মোবাইল নম্বর *',t:'tel',p:'01XXX-XXXXXX'},{l:'বিকল্প নম্বর',t:'tel'},{l:'ইমেইল',t:'email'}]},
+ {t:'মৌলিক তথ্য',f:[{l:'৪. কার বায়োডাটা?',t:'chips',o:['পাত্রী','পাত্র']},{l:'৫. নাম (প্রকাশ করা হবে না)',p:'পূর্ণ নাম'},{l:'৬. মোবাইল নম্বর (প্রকাশ করা হবে না)',t:'tel'},{l:'ছবি (বাধ্যতামূলক)',t:'chips',o:['ছবি যোগ করুন','পরে দেব — নোটিশ থাকবে']},{l:'৭. বৈবাহিক অবস্থা',t:'chips',o:['অবিবাহিত','বিধবা','বিপত্নীক','তালাকপ্রাপ্ত']},{l:'সন্তান আছে কি?',t:'chips',o:['না','হ্যাঁ']},{l:'৮. জন্ম সাল',t:'select',o:['২০০৫','২০০২','২০০০','১৯৯৮','১৯৯৫','১৯৯২','১৯৯০']},{l:'৯. বয়সের ধরন *',t:'chips',o:['প্রকৃত','সার্টিফিকেট','আনুমানিক']},{l:'১০. উচ্চতা',t:'select',o:['৫′ ০″','৫′ ২″','৫′ ৪″','৫′ ৬″','৫′ ৮″','৫′ ১০″','৬′ ০″']},{l:'১১. উচ্চতার ধরন *',t:'chips',o:['মেপে দেখা','তুলনা করে অনুমান','আনুমানিক']},{l:'১২. ওজন',t:'chips',o:['৫০ কেজির নিচে','৫০–৬০ কেজি','৬০–৭০ কেজি','৭০ কেজির বেশি']},{l:'১৩. গায়ের রং',t:'chips',o:['শ্যামলা','ফরসা']},{l:'১৪. রক্তের গ্রুপ',t:'chips',o:['A+','B+','O+','AB+','A−','B−','O−','জানা নেই']},{l:'১৫. ধর্মীয় পরিচয়',t:'chips',o:['মুসলিম','নন-মুসলিম']}]},
+ {t:'শিক্ষাগত তথ্য',f:[{l:'১৬. সর্বোচ্চ শিক্ষাগত যোগ্যতা',t:'chips',o:['স্নাতকোত্তর','স্নাতক','HSC','আলিম / ফাজিল','দাওরা','ডাক্তার / ইঞ্জিনিয়ার']},{l:'১৭. শিক্ষা প্রতিষ্ঠানের ধরন',t:'chips',o:['সরকারি','বেসরকারি','মাদরাসা','বিদেশি']},{l:'১৮. স্কুল পর্যায়ে পড়ালেখার মাধ্যম',t:'chips',o:['বাংলা মাধ্যম','English medium','মাদরাসা']},{l:'ডিগ্রি',p:'যেমন: B.Sc, M.A'},{l:'বিভাগ / বিষয়',p:'বিষয়ের নাম'},{l:'প্রতিষ্ঠান',p:'প্রতিষ্ঠানের নাম'},{l:'সাল / ফলাফল',p:'যেমন: ২০২২ · CGPA ৩.৬০'},{l:'হিফজুল কুরআন',t:'chips',o:['সম্পন্ন নয়','সম্পন্ন (হাফেজ)']}]},
+ {t:'পেশা',f:[{l:'১৯. পেশার ধরন (ফিল্টারের জন্য)',t:'chips',o:['সরকারি চাকরি','বেসরকারি চাকরি','ব্যবসা','স্বাধীন পেশা','গৃহিণী','প্রবাসী','ছাত্র/ছাত্রী']},{l:'সরকারি চাকরির বিবরণ',t:'chips',o:['প্রযোজ্য নয়','BCS ক্যাডার','ব্যাংক','শিক্ষকতা','অন্যান্য']},{l:'মাসিক আয় (প্রকাশিত হবে না, শুধু সার্চে)',t:'chips',o:['৩০ হাজারের নিচে','৩০–৬০ হাজার','৬০ হাজার–১ লাখ','১ লাখের বেশি']},{l:'পদবী',p:'চাকরির পদবী'},{l:'প্রতিষ্ঠান',p:'প্রতিষ্ঠানের নাম'},{l:'ঠিকানা',p:'কর্মস্থলের ঠিকানা'},{l:'শুরুর সাল — এখনো চলমান?',t:'chips',o:['চলমান','শেষ হয়েছে']}]},
+ {t:'পারিবারিক তথ্য',f:[{l:'২০. পিতা — নাম, শিক্ষা, পেশা',t:'area'},{l:'২১. মাতা — নাম, শিক্ষা, পেশা',t:'area'},{l:'২২. ভাই-বোন — প্রত্যেকের শিক্ষা, পেশা, বৈবাহিক অবস্থা',t:'area'},{l:'২৩. বৃহত্তর পরিবার',t:'area'},{l:'পরিবারের ধরন',t:'chips',o:['একক পরিবার','যৌথ পরিবার']}]},
+ {t:'দ্বীনদারী তথ্য',f:[{l:'২৪. নামাজ',t:'chips',o:['পাঁচ ওয়াক্ত নিয়মিত','মাঝে মাঝে ছুটে যায়','শুক্রবারে','শিখছি']},{l:'২৫. জামায়াতে নামাজ প্রতিদিন (পাত্র)',t:'chips',o:['প্রযোজ্য নয়','নিয়মিত','মাঝে মাঝে']},{l:'২৬. কুরআন তিলাওয়াত',t:'chips',o:['প্রতিদিন','সপ্তাহে কয়েকবার','মাঝে মাঝে']},{l:'২৭. হালাল উপার্জন',t:'chips',o:['সম্পূর্ণ হালাল','চেষ্টা করি']},{l:'২৮. পিতার হালাল উপার্জন',t:'chips',o:['সম্পূর্ণ হালাল','জানা নেই']},{l:'২৯. মা ও বোনের উত্তরাধিকার সম্পদ',t:'chips',o:['দেওয়া হয়েছে','প্রক্রিয়াধীন','প্রযোজ্য নয়']},{l:'৩০. চাচা-ফুফুদের উত্তরাধিকার সম্পদ',t:'chips',o:['দেওয়া হয়েছে','প্রক্রিয়াধীন','প্রযোজ্য নয়']},{l:'৩১. নিজের দ্বীনি শিক্ষার বিশেষ ব্যাকগ্রাউন্ড',t:'area'},{l:'৩২. পরিবারের দ্বীনি শিক্ষার বিশেষ ব্যাকগ্রাউন্ড',t:'area'}]},
+ {t:'ঠিকানা',f:[{l:'৩৩. বর্তমান ঠিকানা — কোথায়?',t:'chips',o:['বাংলাদেশ','বিদেশ']},{l:'বিভাগ',t:'select',o:['ঢাকা','চট্টগ্রাম','খুলনা','রাজশাহী','সিলেট','বরিশাল','রংপুর','ময়মনসিংহ']},{l:'জেলা / থানা',p:'জেলা ও থানা / উপজেলা'},{l:'স্থায়ী ঠিকানা',p:'বিভাগ, জেলা, থানা'},{l:'বিদেশ হলে দেশের নাম',p:'প্রবাসী হলে দেশ'}]},
+ {t:'সামাজিক অবস্থান',f:[{l:'৩৪. সামাজিক অবস্থান (বর্তমান বা সাবেক)',t:'area'},{l:'৩৫. আত্মীয়-প্রতিবেশী-বন্ধুদের কাছে যে গুণের জন্য পরিচিত',t:'area'},{l:'৩৬. রাজনৈতিক সমর্থন (একাধিক টিক দেওয়া যাবে)',t:'chips',o:['কোনোটিই নয়','ইসলামি দল','জাতীয়তাবাদী','অন্যান্য','বলতে চাই না']}]},
+ {t:'ব্যক্তিত্ব ও আদর্শ',f:[{l:'নিজের ব্যক্তিত্ব',t:'chips',o:['শান্ত','মিশুক','পরিশ্রমী','ধৈর্যশীল','নেতৃত্বগুণ']},{l:'জীবনের আদর্শ / লক্ষ্য',t:'area'},{l:'শখ ও আগ্রহ',p:'যেমন: বই পড়া, ভ্রমণ'}]},
+ {t:'সৌন্দর্য / ফিটনেস স্কোর',f:[{l:'৩৭. সৌন্দর্য স্কোর (পাত্রী) / শারীরিক ফিটনেস (পাত্র)',t:'range'},{l:'পাত্রের ফিটনেস — পুশ-আপ',t:'chips',o:['প্রযোজ্য নয়','১০টির কম','১০–২০টি','২০টির বেশি']},{l:'হাঁটা',t:'chips',o:['প্রযোজ্য নয়','প্রতিদিন হাঁটি','মাঝে মাঝে']},{l:'ওজন বহন',t:'chips',o:['প্রযোজ্য নয়','সহজে পারি','কষ্ট হয়']}]},
+ {t:'প্রত্যাশা ও জমা',f:[{l:'৩৮. প্রত্যাশিত জীবনসঙ্গী',t:'area'},{l:'৩৯. প্রত্যাশিত বয়স — সর্বনিম্ন',t:'select',o:['১৮','২১','২৫','২৮','৩০']},{l:'৪০. প্রত্যাশিত উচ্চতা — সর্বনিম্ন',t:'select',o:['৫′ ০″','৫′ ৪″','৫′ ৬″','৫′ ৮″']},{l:'৪১. প্রত্যাশিত সৌন্দর্য / ফিটনেস স্কোর',t:'range'},{l:'৪২. প্রত্যাশিত ধর্মীয় শিক্ষার ব্যাকগ্রাউন্ড',t:'chips',o:['নামাজি','পর্দানশীল','হাফেজ / আলেম','হালাল উপার্জন']},{l:'৪৩. প্রত্যাশিত এলাকা',t:'chips',o:['ঢাকা','নিজ জেলা','যেকোনো জেলা','প্রবাসী চলবে']},{l:'৪৪. প্রত্যাশিত রাজনৈতিক সমর্থন',t:'chips',o:['আপত্তি নেই','একই মতাদর্শ','রাজনীতি নয়']},{l:'৪৫. ঘোষণা: প্রদত্ত তথ্য আমার জানা মতে সঠিক *',t:'chips',o:['সম্মত আছি']}]}
+];
+var formStep=0;
+function renderForm(){
+  $('#formStepTag').textContent='ধাপ '+bnNum(formStep+1)+'/১১';
+  $('#formProg').style.width=((formStep+1)/11*100)+'%';
+  $('#formChips').innerHTML=FORM_STEPS.map(function(s,i){return '<button class="stepchip'+(i===formStep?' on':i<formStep?' done':'')+'" data-fstep="'+i+'">'+bnNum(i+1)+'. '+s.t+'</button>'}).join('');
+  $('#formBody').innerHTML='<div class="card"><h4>'+FORM_STEPS[formStep].t+'</h4>'+FORM_STEPS[formStep].f.map(fieldHtml).join('')+'</div>';
+  bindPills($('#formBody'));
+  $('#formPrev').style.display=formStep===0?'none':'';
+  $('#formNext').textContent=formStep===10?'Admin অনুমোদনের জন্য পাঠান':'সামনে যান';
+  $$('#formChips [data-fstep]').forEach(function(b){b.addEventListener('click',function(){formStep=+b.dataset.fstep;renderForm()})});
+}
+$('#formPrev').addEventListener('click',function(){if(formStep>0){formStep--;renderForm()}});
+$('#formNext').addEventListener('click',function(){
+  if(formStep<10){formStep++;renderForm();toast('খসড়া সংরক্ষিত হয়েছে')}
+  else toast('Biodata admin অনুমোদনের জন্য পাঠানো হয়েছে');
+});
+renderForm();
+
+/* 20-step filter */
+var FILTER_STEPS=[
+ {t:'১. খুঁজছি',f:{l:'কার biodata খুঁজছেন?',t:'chips',o:['পাত্রী','পাত্র']}},
+ {t:'২. ধর্ম',f:{l:'ধর্মীয় পরিচয়',t:'chips',o:['মুসলিম','নন-মুসলিম','সবাই']}},
+ {t:'৩. বৈবাহিক অবস্থা',f:{l:'বৈবাহিক অবস্থা',t:'chips',o:['অবিবাহিত','বিধবা','বিপত্নীক','তালাকপ্রাপ্ত']}},
+ {t:'৪. সন্তান',f:{l:'সন্তান থাকলে চলবে?',t:'chips',o:['আপত্তি নেই','সন্তান ছাড়া']}},
+ {t:'৫. বয়স',f:{l:'বয়স সর্বোচ্চ',t:'range'}},
+ {t:'৬. উচ্চতা',f:{l:'উচ্চতা সর্বনিম্ন',t:'select',o:['৫′ ০″','৫′ ২″','৫′ ৪″','৫′ ৬″','৫′ ৮″']}},
+ {t:'৭. ওজন',f:{l:'ওজনের সীমা',t:'chips',o:['যেকোনো','৫০–৬০ কেজি','৬০–৭০ কেজি']}},
+ {t:'৮. গায়ের রং',f:{l:'গায়ের রং',t:'chips',o:['যেকোনো','শ্যামলা','ফরসা']}},
+ {t:'৯. রক্তের গ্রুপ',f:{l:'রক্তের গ্রুপ',t:'chips',o:['যেকোনো','A+','B+','O+','AB+']}},
+ {t:'১০. শিক্ষা',f:{l:'সর্বনিম্ন শিক্ষা',t:'chips',o:['স্নাতক','স্নাতকোত্তর','আলিম / ফাজিল','HSC','ডাক্তার / ইঞ্জিনিয়ার']}},
+ {t:'১১. প্রতিষ্ঠান / মাধ্যম',f:{l:'শিক্ষা প্রতিষ্ঠান ও মাধ্যম',t:'chips',o:['যেকোনো','সরকারি','মাদরাসা','English medium']}},
+ {t:'১২. পেশা',f:{l:'পেশার ধরন',t:'chips',o:['সরকারি চাকরি','বেসরকারি','ব্যবসা','স্বাধীন পেশা','গৃহিণী','প্রবাসী']}},
+ {t:'১৩. সরকারি চাকরি / ডাক্তার',f:{l:'বিশেষ পেশা',t:'chips',o:['আপত্তি নেই','BCS ক্যাডার','ব্যাংক','ডাক্তার','ইঞ্জিনিয়ার']}},
+ {t:'১৪. মাসিক আয়',f:{l:'মাসিক আয় সর্বনিম্ন',t:'chips',o:['যেকোনো','৩০ হাজার+','৬০ হাজার+','১ লাখ+']}},
+ {t:'১৫. দ্বীনদারী স্কোর',f:{l:'দ্বীনদারী (নামাজ, পর্দা, হালাল উপার্জন)',t:'range'}},
+ {t:'১৬. সৌন্দর্য / ফিটনেস স্কোর',f:{l:'সৌন্দর্য (পাত্রী) / ফিটনেস (পাত্র) স্কোর',t:'range'}},
+ {t:'১৭. শিক্ষিত পরিবার / সামাজিক পরিচিতি',f:{l:'পরিবার ও সামাজিক অবস্থান',t:'range'}},
+ {t:'১৮. রাজনৈতিক ও ধর্মীয় ব্যাকগ্রাউন্ড',f:{l:'আপত্তি আছে কি?',t:'chips',o:['কোনো আপত্তি নেই','একই মতাদর্শ চাই','রাজনীতি নয়']}},
+ {t:'১৯. বর্তমান অবস্থান',f:{l:'জেলা / বর্তমান অবস্থান',t:'select',o:['ঢাকা','চট্টগ্রাম','খুলনা','রাজশাহী','সিলেট','বরিশাল','রংপুর','ময়মনসিংহ','প্রবাসী','সব জেলা']}},
+ {t:'২০. নিজ এলাকা / Saved filter',f:{l:'উৎস এলাকা ও সংরক্ষণ',t:'chips',o:['নিজ জেলা অগ্রাধিকার','যেকোনো এলাকা','এই filter save করুন']}}
+];
+var filterStep=0;
+function renderFilter(){
+  $('#filterStepTag').textContent='ধাপ '+bnNum(filterStep+1)+'/২০';
+  $('#filterProg').style.width=((filterStep+1)/20*100)+'%';
+  $('#filterCount').textContent=bnNum(Math.max(9,128-filterStep*6))+'টি biodata মিলেছে';
+  var s=FILTER_STEPS[filterStep];
+  $('#filterBody').innerHTML='<div class="card"><h4>'+s.t+'</h4>'+fieldHtml(s.f)+'<p>ধাপ '+bnNum(filterStep+1)+' / ২০ — চাইলে ধাপ এড়িয়ে সরাসরি Results দেখতে পারেন।</p></div>';
+  bindPills($('#filterBody'));
+  $('#filterPrev').style.display=filterStep===0?'none':'';
+  $('#filterNext').textContent=filterStep===19?'Results দেখুন':'পরের ধাপ';
+}
+$('#filterPrev').addEventListener('click',function(){if(filterStep>0){filterStep--;renderFilter()}});
+$('#filterNext').addEventListener('click',function(){if(filterStep<19){filterStep++;renderFilter()}else go('biodata')});
+renderFilter();
+
+/* packages + custom */
+var PACKAGES=[
+ {t:'Basic',price:999,items:['Verified biodata দেখা','২০ ধাপের filter search','Shortlist ও saved filter']},
+ {t:'Premium',price:4999,hot:true,items:['যাচাইকৃত biodata দেখা','কুফু মেলানো ও আর্থিক সংগতি রিপোর্ট','অভিভাবক সমন্বয়','অগ্রাধিকার সহায়তা']},
+ {t:'Wedding',price:49999,items:['ভেন্যু, ডেকোর, ক্যাটারিং','Event management','কুফু পরামর্শ সম্পূর্ণ ফ্রি']}
+];
+$('#pkgList').innerHTML=PACKAGES.map(function(p){
+  return '<div class="card pkg'+(p.hot?' hot':'')+'">'+(p.hot?'<span class="tag rose">সবচেয়ে জনপ্রিয় · ৫০% ছাড়</span>':'')+
+  '<h4 style="margin-top:6px">'+p.t+' Package</h4><div class="amount">৳'+bnNum(p.price.toLocaleString('en-IN'))+'</div><ul>'+
+  p.items.map(function(i){return '<li>'+CHECK+i+'</li>'}).join('')+'</ul>'+
+  '<button class="btn'+(p.hot?'':' ghost')+'" data-toast="'+p.t+' package বেছে নেওয়া হয়েছে">এই package নিন</button></div>';
+}).join('');
+var CUSTOM=[
+ {t:'কুফু মেলানো ও ম্যাচমেকিং পরামর্শ',d:'আর্থিক সংগতিসহ রিপোর্ট',price:2999},
+ {t:'Verification Service',d:'প্রতিনিধি গিয়ে যাচাই',price:4999},
+ {t:'Coordination / Mediation',d:'সূচনা থেকে পরিণতি',price:9999},
+ {t:'Biodata Writing',d:'পেশাদার biodata তৈরি',price:1499},
+ {t:'Profile Matching',d:'হাতে বাছাই করা প্রস্তাব',price:3999},
+ {t:'Counselling / Pre-marriage Course',d:'বিয়ের আগের প্রস্তুতি',price:2499},
+ {t:'Wedding Planning ও Event',d:'ভেন্যু, ডেকোর, ক্যাটারিং',price:49999}
+];
+var customOn={};
+function renderCustom(){
+  $('#customList').innerHTML=CUSTOM.map(function(c,i){
+    return '<button class="checkrow'+(customOn[i]?' on':'')+'" data-custom="'+i+'"><span class="box">'+(customOn[i]?'✓':'')+'</span><span style="flex:1"><b>'+c.t+'</b><span>'+c.d+'</span></span><span class="price">৳'+bnNum(c.price.toLocaleString('en-IN'))+'</span></button>';
+  }).join('');
+  var n=0,total=0;Object.keys(customOn).forEach(function(k){if(customOn[k]){n++;total+=CUSTOM[k].price}});
+  $('#customCount').textContent=bnNum(n)+'টি সেবা';
+  $('#customTotal').textContent='৳'+bnNum(total.toLocaleString('en-IN'));
+  $$('#customList [data-custom]').forEach(function(b){b.addEventListener('click',function(){customOn[b.dataset.custom]=!customOn[b.dataset.custom];renderCustom()})});
+}
+renderCustom();
+$('#customQueryBtn').addEventListener('click',function(){
+  $('#queryCard').style.display='block';
+  $('#queryCard').scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('#qSend').addEventListener('click',function(){
+  if(!$('#qName').value.trim()||!$('#qContact').value.trim()){toast('নাম ও ফোন/ইমেইল দিন');return}
+  toast('Custom package জিজ্ঞাসা পাঠানো হয়েছে — ন্যূনতম খরচ '+$('#customTotal').textContent);
+});
+
+/* kufu quiz */
+var QUIZ=[
+ {l:'আপনার মাসিক আয়ের সীমা',o:['৩০ হাজারের নিচে','৩০–৬০ হাজার','৬০ হাজার–১ লাখ','১ লাখের বেশি']},
+ {l:'শিক্ষার স্তর',o:['HSC','স্নাতক','স্নাতকোত্তর','ডাক্তার / ইঞ্জিনিয়ার']},
+ {l:'পরিবারের ধরন ও অবস্থান',o:['একক পরিবার','যৌথ পরিবার','শিক্ষিত পরিবার']},
+ {l:'ধর্মীয় অনুশীলন',o:['নামাজি','নামাজি ও পর্দানশীল','হাফেজ / আলেম পরিবার']},
+ {l:'জীবনধারা',o:['সাধারণ','মধ্যম','উচ্চ']},
+ {l:'পছন্দের অবস্থান',o:['নিজ জেলা','ঢাকা','যেকোনো জেলা','প্রবাসী চলবে']}
+];
+$('#quizBody').innerHTML='<div class="card">'+QUIZ.map(function(q){return fieldHtml({l:q.l,t:'chips',o:q.o})}).join('')+'</div>';
+bindPills($('#quizBody'));
+$('#quizMin').addEventListener('input',function(){$('#quizMinOut').textContent=bnNum(this.value)+'%'});
+$('#quizRun').addEventListener('click',function(){
+  var bars=[['আর্থিক সংগতি',82],['শিক্ষা',76],['পরিবার',88],['ধর্মীয় অনুশীলন',91],['জীবনধারা',70],['অবস্থান',64]];
+  $('#quizResult').innerHTML='<div class="card"><h4>সবচেয়ে কাছের মিল · পাত্রী ID DM-1042</h4>'+
+    '<p>মোট কুফু মিল <b style="color:var(--indigo);font-size:20px">৭৯%</b> · আর্থিক সংগতি আপনার সীমার উপরে।</p>'+
+    bars.map(function(b){return '<div class="bar"><div class="blab"><span>'+b[0]+'</span><span>'+bnNum(b[1])+'%</span></div><div class="track"><div class="fill" style="width:'+b[1]+'%"></div></div></div>'}).join('')+
+    '<button class="btn" data-go="biodata" style="margin-top:10px">Biodata দেখুন</button></div>';
+  bindGo($('#quizResult'));
+});
+
+/* shortlist */
+var SHORT=[
+ {icon:'bride',cls:'m-bride',t:'পাত্রী · ID DM-1042',d:'২৫ বছর · স্নাতকোত্তর · মিরপুর, ঢাকা · Verified'},
+ {icon:'bride',cls:'m-bride',t:'পাত্রী · ID DM-1077',d:'২৪ বছর · শিক্ষিকা · চট্টগ্রাম · Verified'},
+ {icon:'groom',cls:'m-groom',t:'পাত্র · ID DM-2031',d:'২৮ বছর · সরকারি চাকরি · ঢাকা · Verified'}
+];
+function renderShort(){
+  $('#shortCount').textContent=bnNum(SHORT.length)+'টি';
+  $('#shortList').innerHTML=SHORT.length?SHORT.map(function(s,i){
+    return '<div class="card svcitem"><span class="medallion '+s.cls+'">'+ICONS[s.icon]+'</span><div style="flex:1"><h4>'+s.t+'</h4><p>'+s.d+'</p>'+
+    '<div style="display:flex;gap:8px;margin-top:10px"><button class="pill on" data-go="biodata">Biodata</button><button class="pill" data-unshort="'+i+'">সরিয়ে ফেলুন</button></div></div></div>';
+  }).join(''):'<p class="empty" style="display:block">Shortlist খালি — biodata থেকে ♥ দিয়ে যোগ করুন।</p>';
+  bindGo($('#shortList'));
+  $$('#shortList [data-unshort]').forEach(function(b){b.addEventListener('click',function(){SHORT.splice(+b.dataset.unshort,1);renderShort();toast('Shortlist থেকে সরানো হয়েছে')})});
+}
+renderShort();
+
+/* biodata sheet download + print (sheet file; PDF via browser Print → Save as PDF) */
+function biodataSheetHtml(){
+  return '<!doctype html><html lang="bn"><head><meta charset="utf-8">'+
+  '<meta name="viewport" content="width=device-width, initial-scale=1">'+
+  '<title>Dream Marriage Biodata DM-1042</title>'+
+  '<style>body{font-family:"Baloo Da 2",sans-serif;color:#211d52;max-width:720px;margin:32px auto;padding:0 20px}'+
+  'h1{color:#2b2570;text-align:center;margin:0}.sub{text-align:center;color:#6b6794;margin:4px 0 18px}'+
+  'table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #e9e6fd;padding:10px}'+
+  'td:first-child{color:#6b6794;font-weight:bold;width:40%}'+
+  '.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#f4f3fc;border:1.5px dashed #b9b1ec;'+
+  'border-radius:14px;padding:14px 16px;margin-bottom:22px;font-size:14px;line-height:1.55;color:#4a4590}'+
+  '.bar p{flex:1;min-width:220px;margin:0}'+
+    '@page{size:A4;margin:16mm}@media print{.bar{display:none}body{margin:0;max-width:none}}</style></head><body>'+
+  '<div class="bar"><p><b>Print / PDF:</b> Keyboard-এ Ctrl+P (Mac-এ Cmd+P) টিপুন, মোবাইলে browser menu থেকে Print বেছে নিন। '+
+  'PDF চাইলে Destination-এ <b>Save as PDF</b> বেছে Save করুন, paper size A4 রাখুন।</p></div>'+
+  '<h1>Dream Marriage</h1><p class="sub">Halal · Trusted · Harmonious — Biodata · ID DM-1042</p><table>'+
+  '<tr><td>ধরন</td><td>পাত্রী · অবিবাহিত</td></tr>'+
+  '<tr><td>বয়স / উচ্চতা / ওজন</td><td>২৫ বছর · ৫′ ৪″ · ৫০–৫৫ কেজি</td></tr>'+
+  '<tr><td>গায়ের রং / রক্তের গ্রুপ</td><td>শ্যামলা · B+</td></tr>'+
+  '<tr><td>শিক্ষা</td><td>স্নাতকোত্তর, ঢাকা বিশ্ববিদ্যালয়</td></tr><tr><td>পেশা</td><td>শিক্ষিকা</td></tr>'+
+  '<tr><td>দ্বীনদারী</td><td>নামাজি, পর্দানশীল, হালাল উপার্জন</td></tr>'+
+  '<tr><td>বর্তমান ঠিকানা</td><td>মিরপুর, ঢাকা</td></tr><tr><td>স্থায়ী ঠিকানা</td><td>কুমিল্লা</td></tr>'+
+  '<tr><td>প্রত্যাশা</td><td>দ্বীনদার, হালাল উপার্জনকারী পাত্র</td></tr>'+
+  '<tr><td>নাম / মোবাইল / ছবি</td><td>নীতিমালার ধাপ অনুযায়ী প্রকাশ পায়</td></tr></table></body></html>';
+}
+function biodataSheetUrl(){
+  return URL.createObjectURL(new Blob([biodataSheetHtml()],{type:'text/html'}));
+}
+function downloadBiodata(){
+  var a=document.createElement('a');
+  a.href=biodataSheetUrl();
+  a.download='Dream-Marriage-Biodata-DM-1042.html';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  toast('Biodata sheet download হয়েছে');
+}
+function printBiodata(){
+  var url=biodataSheetUrl();
+  var win=null;
+  try{win=window.open(url,'_blank')}catch(e){win=null}
+  if(win){
+    toast('Sheet নতুন tab-এ খুলেছে');
+    setTimeout(function(){URL.revokeObjectURL(url)},60000);
+  }else{
+    URL.revokeObjectURL(url);
+    downloadBiodata();
+  }
+}
+$('#pdfBtn').addEventListener('click',downloadBiodata);
+$('#printBtn').addEventListener('click',printBiodata);
+
+/* stories + review */
+var STORIES=[
+ {q:'বিচ্ছেদের পর দুজনেই দ্বিতীয়বার সুযোগ চেয়েছিলাম। কুফু মেলানো ফিচারটা আমাদের সামঞ্জস্য বুঝতে সাহায্য করেছে।',who:'সফল গল্প · পুনর্বিবাহ'},
+ {q:'অভিভাবক হিসেবে ধাপে ধাপে তথ্য প্রকাশের নীতিমালাটাই আমাদের সবচেয়ে বেশি আশ্বস্ত করেছে।',who:'অভিভাবকের সুপারিশ'},
+ {q:'Verification service-এ প্রতিনিধি নিজে গিয়ে যাচাই করায় পরিবার নিশ্চিন্তে সিদ্ধান্ত নিতে পেরেছে।',who:'ব্যবহারকারীর মতামত'}
+];
+$('#storyList').innerHTML=STORIES.map(function(s){
+  return '<div class="card"><div style="color:#e8a100;font-size:17px">★★★★★</div><p class="quote">“'+s.q+'”</p><span class="tag" style="margin-top:9px;display:inline-block">'+s.who+'</span></div>';
+}).join('');
+var rating=5;
+function renderStars(){
+  $('#stars').innerHTML=[1,2,3,4,5].map(function(i){return '<button class="star'+(i<=rating?' on':'')+'" data-star="'+i+'" aria-label="'+i+' star">★</button>'}).join('');
+  $$('#stars [data-star]').forEach(function(b){b.addEventListener('click',function(){rating=+b.dataset.star;renderStars()})});
+}
+renderStars();
+$('#reviewSend').addEventListener('click',function(){
+  if(currentUser&&currentUser.role==='admin'){toast('Admin review দিতে পারবেন না — অন্য user হিসেবে Login করুন');return}
+  if(!$('#reviewMsg').value.trim()){toast('আগে মতামত লিখুন');return}
+  toast(bnNum(rating)+'★ review পাঠানো হয়েছে, ধন্যবাদ!');
+  $('#reviewMsg').value='';
+});
+
+/* kazi listing */
+var KAZI=[
+ ['কাজী অফিস — ধানমন্ডি','ধানমন্ডি, ঢাকা','01XXX-XXXX01'],['কাজী অফিস — উত্তরা','উত্তরা, ঢাকা','01XXX-XXXX02'],
+ ['কাজী অফিস — মিরপুর','মিরপুর, ঢাকা','01XXX-XXXX03'],['কাজী অফিস — গাজীপুর সদর','গাজীপুর','01XXX-XXXX04'],
+ ['কাজী অফিস — নারায়ণগঞ্জ সদর','নারায়ণগঞ্জ','01XXX-XXXX05'],['কাজী অফিস — চট্টগ্রাম সদর','চট্টগ্রাম','01XXX-XXXX06'],
+ ['কাজী অফিস — কুমিল্লা সদর','কুমিল্লা','01XXX-XXXX07'],['কাজী অফিস — সিলেট সদর','সিলেট','01XXX-XXXX08'],
+ ['কাজী অফিস — খুলনা সদর','খুলনা','01XXX-XXXX09'],['কাজী অফিস — যশোর সদর','যশোর','01XXX-XXXX10'],
+ ['কাজী অফিস — রাজশাহী সদর','রাজশাহী','01XXX-XXXX11'],['কাজী অফিস — বরিশাল সদর','বরিশাল','01XXX-XXXX12']
+];
+function renderKazi(q){
+  var items=KAZI.filter(function(k){return !q||(k[0]+k[1]).indexOf(q)>-1});
+  $('#kaziList').innerHTML=items.length?items.map(function(k){
+    return '<div class="card svcitem"><span class="medallion m-groom">'+ICONS.groom+'</span><div style="flex:1"><h4>'+k[0]+'</h4><p>'+k[1]+' · '+k[2]+'</p>'+
+    '<div style="display:flex;gap:8px;margin-top:10px"><button class="pill on" data-kazi="'+k[0]+'">এই কাজী বাছাই করুন</button><button class="pill" data-toast="Call: '+k[2]+'">Call</button></div></div></div>';
+  }).join(''):'<p class="empty" style="display:block">এই এলাকায় কাজী পাওয়া যায়নি — অন্য এলাকা লিখুন।</p>';
+  bindGo($('#kaziList'));
+  $$('#kaziList [data-kazi]').forEach(function(b){b.addEventListener('click',function(){toast(b.dataset.kazi+' ম্যাচের সঙ্গে সংরক্ষিত হয়েছে')})});
+}
+renderKazi('');
+$('#kaziSearch').addEventListener('input',function(){renderKazi(this.value.trim())});
+
+bindGo(document);
 
 /* ---------- language toggle ---------- */
 var lang='en';
