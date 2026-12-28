@@ -298,6 +298,19 @@ input[type=range]{width:100%;accent-color:var(--indigo);height:36px}
 .sheet::-webkit-scrollbar{display:none}
 .sheet.on{transform:none;pointer-events:auto}
 .sheet .grab{width:46px;height:5px;border-radius:99px;background:#ddd9f4;margin:0 auto 14px}
+/* Quick Filters opens right under the Home Filters button, at the top
+   of the phone — not at the phone's bottom edge, which sits below the
+   visible page on desktop (Screens list + phone side by side), so the
+   tap looked like it did nothing. */
+#filterSheet{top:196px;bottom:auto;left:12px;right:12px;border-radius:24px;
+  padding:16px 20px 22px;max-height:calc(100% - 212px);
+  display:none;transform:none;
+  box-shadow:0 18px 44px rgba(25,22,56,.28)}
+#filterSheet.on{display:block;animation:filterIn .28s cubic-bezier(.32,.72,.24,1)}
+@keyframes filterIn{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#filterSheet.on{animation:none}}
+#filterSheet .grab{display:none}
+.filters[aria-expanded="true"]{background:var(--indigo);color:#fff}
 .sheet h3{margin:0 0 4px;font-size:19px;font-weight:700}
 .sheet .sub{color:#8a85b8;font-size:13.5px;margin:0 0 16px}
 .toast{position:absolute;left:50%;bottom:108px;transform:translate(-50%,16px);background:var(--indigo-ink);color:#fff;
@@ -621,7 +634,7 @@ input[type=file].input{padding:10px}
 
           <div class="filterrow">
             <div class="rule"></div>
-            <button class="filters" id="openFilters" type="button" aria-haspopup="dialog" aria-controls="filterSheet">
+            <button class="filters" id="openFilters" type="button" aria-haspopup="dialog" aria-controls="filterSheet" aria-expanded="false">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.4" fill="#e9e6fd"/><circle cx="9" cy="17" r="2.4" fill="#e9e6fd"/></svg>
               <span data-en="Filters" data-bn="ফিল্টার">Filters</span>
             </button>
@@ -1200,9 +1213,11 @@ input[type=file].input{padding:10px}
 
         <!-- sheets -->
         <div class="scrim" id="scrim"></div>
-        <div class="sheet" id="filterSheet" role="dialog" aria-label="Filters">
-          <div class="grab"></div>
-          <h3>Quick filters</h3>
+        <div class="sheet" id="filterSheet" role="dialog" aria-labelledby="filterSheetTitle">
+          <div class="dochead">
+            <div class="doctitle"><h3 id="filterSheetTitle">Quick filters</h3></div>
+            <button class="docclose" id="filterCloseX" type="button" aria-label="Quick filters বন্ধ করুন"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+          </div>
           <p class="sub">Home feed-এর জন্য — পূর্ণাঙ্গ খোঁজ Search screen-এ।</p>
           <div class="field"><label>বয়স সর্বোচ্চ · <b id="sheetAgeOut">৬০</b></label>
             <input type="range" id="sheetAge" min="18" max="60" value="60" aria-label="Maximum age"></div>
@@ -1584,10 +1599,25 @@ function toast(msg){
 }
 function openSheet(id){
   closeSheets();$('#scrim').classList.add('on');$(id).classList.add('on');
-  /* The sheet sits at the bottom of the phone frame, which can be
-     below the visible part of the page — bring the phone's bottom
-     (and the whole sheet, Apply button included) into view so the
-     tap visibly does something. */
+  if(id==='#filterSheet'){
+    /* Anchored under the Filters button at the top of the phone, so
+       its heading is in view wherever the page is scrolled. Then, as
+       an enhancement only, scroll the page just enough to show the
+       whole sheet (Apply included) — if the host frame ignores the
+       scroll, the sheet is still visibly open under the button. */
+    $('#openFilters').setAttribute('aria-expanded','true');
+    var sheet=$(id),top=$('#phone').getBoundingClientRect().top+196,
+        bottom=top+sheet.offsetHeight;
+    if(bottom>window.innerHeight){
+      window.scrollBy({top:bottom-window.innerHeight+16,behavior:'smooth'});
+    }else if(top<0){
+      window.scrollBy({top:top-16,behavior:'smooth'});
+    }
+    return;
+  }
+  /* The other sheets sit at the bottom of the phone frame, which can
+     be below the visible part of the page — bring the phone's bottom
+     (and the whole sheet) into view so the tap visibly does something. */
   var phone=$('#phone'),rect=phone.getBoundingClientRect();
   if(rect.bottom>window.innerHeight){
     window.scrollBy({top:rect.bottom-window.innerHeight+16,behavior:'smooth'});
@@ -1595,8 +1625,14 @@ function openSheet(id){
     window.scrollBy({top:rect.top-16,behavior:'smooth'});
   }
 }
-function closeSheets(){$('#scrim').classList.remove('on');$$('.sheet').forEach(function(s){s.classList.remove('on')})}
+function closeSheets(){
+  $('#scrim').classList.remove('on');
+  $$('.sheet').forEach(function(s){s.classList.remove('on')});
+  $('#openFilters').setAttribute('aria-expanded','false');
+}
 $('#scrim').addEventListener('click',closeSheets);
+$('#filterCloseX').addEventListener('click',closeSheets);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheets()});
 /* Delegated, so the Filters tap keeps working even if the Home
    header is ever re-rendered and the button node replaced. */
 document.addEventListener('click',function(e){
