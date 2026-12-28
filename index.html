@@ -240,13 +240,32 @@ input[type=range]{width:100%;accent-color:var(--indigo);height:36px}
 .menurow:last-child{border-bottom:0}
 .menurow .chev{margin-left:auto;color:#b6b1da}
 .menurow small{display:block;font-size:12.5px;color:#a19cc4;font-weight:600}
-/* register roles */
-.roles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-.role{background:#fff;border:1px solid #e7e4f1;border-radius:16px;padding:16px 12px;text-align:center;color:inherit}
-.role .medallion{margin:0 auto 9px}
-.role b{display:block;font-size:16px}
-.role span{font-size:12.5px;color:#8a85b8;line-height:1.35;display:block}
+/* register roles — all four cards share one layout: same 56px icon
+   medallion at the same spot, then title, then description. The
+   description class is scoped (.roledesc) so it can never override
+   the medallion's grid centring. */
+.roles{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px;margin-bottom:14px}
+.role{background:#fff;border:1px solid #e7e4f1;border-radius:16px;padding:16px 12px;text-align:center;color:inherit;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;height:100%}
+.role .medallion{width:56px;height:56px;flex:0 0 56px;margin:0 0 9px;display:grid;place-items:center}
+.role .medallion svg{width:100%;height:100%;display:block}
+.role b{display:block;font-size:16px;line-height:1.3}
+.role .roledesc{font-size:12.5px;color:#8a85b8;line-height:1.35;display:block}
 .role.on{border-color:var(--indigo);background:#f4f2fc}
+.regnav{position:sticky;bottom:0;background:#faf9f7;padding:10px 0 2px;z-index:5}
+.doclink{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:2px 2px 12px 40px;
+  color:var(--indigo);font-weight:700;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.doclink:active{opacity:.65}
+#docSheet{max-height:92%}
+.dochead{display:flex;align-items:flex-start;gap:10px}
+.dochead h3{flex:1}
+.docclose{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:1px solid #eceaf3;background:#fff;
+  display:grid;place-items:center;color:var(--indigo-deep);font-size:16px;font-weight:700}
+.docbody{font-size:14.5px;line-height:1.65;color:#3f3c55}
+.docbody h4{font-size:15.5px;margin:16px 0 5px;color:var(--indigo-deep)}
+.docbody p{margin:0 0 9px}
+.docbody ul{margin:0 0 10px;padding-left:20px}
+.docbody li{margin-bottom:5px}
 .stepdots{display:flex;gap:6px;justify-content:center;margin:16px 0 4px}
 .stepdots i{width:26px;height:6px;border-radius:99px;background:#e4e0f7}
 .stepdots i.on{background:var(--indigo)}
@@ -1193,6 +1212,15 @@ input[type=file].input{padding:10px}
             <button class="menurow" id="noticeRow">Notice দিন (admin)<span class="chev">›</span></button>
           </div>
         </div>
+        <div class="sheet" id="docSheet" role="dialog" aria-modal="true" aria-labelledby="docTitle">
+          <div class="grab"></div>
+          <div class="dochead">
+            <div><h3 id="docTitle">ডকুমেন্ট</h3><p class="sub" id="docSub" style="margin-bottom:0"></p></div>
+            <button class="docclose" id="docCloseX" type="button" aria-label="বন্ধ করুন">✕</button>
+          </div>
+          <div class="docbody" id="docBody"></div>
+          <button class="btn" id="docClose" type="button" style="margin-top:16px">বন্ধ করে Registration-এ ফিরুন</button>
+        </div>
         <div class="toast" id="toast"></div>
       </div>
       <p class="caption" id="caption"><b>Login</b> — role বেছে টেস্ট ডেটা ১, ২, ৩ বদলে সেই user হিসেবে ঢুকুন; Admin বাছলে Admin Dashboard খুলবে।</p>
@@ -1283,7 +1311,7 @@ var SCREENS=[
  {id:'profile',n:'10',t:'My profile + Logout',d:'Completion, approval, user বদলানো',cap:'<b>Profile</b> — এখন কোন user আছেন, biodata কতটা সম্পূর্ণ, আর নিচে <b>Logout</b> — Logout করলেই Login screen থেকে অন্য role বেছে ঢোকা যাবে।'},
  {id:'settings',n:'⚙',t:'Settings · সেটিংস',d:'Profile-এর gear আইকন থেকে',cap:'<b>Settings</b> — Profile ট্যাবের উপরের ডানদিকের <b>⚙ gear আইকন</b> বা <b>Settings row</b> টিপলেই খোলে। ভাষা EN/বাংলা, notification toggle, privacy ও নীতিমালার ধাপ, profile visibility, password/security, সাহায্য আর Logout/User বদলানো — সব এখানে।'},
  {id:'admin',n:'11',t:'Admin Dashboard',d:'শুধু Admin হিসেবে Login করলে',cap:'<b>Admin Dashboard</b> — Login screen-এ Admin বেছে ঢুকলেই এই view; approval queue, user পরিচালনা, notice এখান থেকে।'},
- {id:'register',n:'12',t:'Registration',d:'Bride / Groom / Guardian / ঘটক',cap:'<b>Registration</b> — আগে ভূমিকা, তারপর ১১ ধাপের পূর্ণ biodata form। Google দিয়েও একই নিয়ম।'},
+ {id:'register',n:'12',t:'Registration',d:'ধাপে ধাপে: ভূমিকা → অ্যাকাউন্ট → সম্মতি',cap:'<b>Registration</b> — desktop-এর মতোই ধাপে ধাপে: ১) ভূমিকা (Bride / Groom / Guardian / ঘটক), ২) অ্যাকাউন্ট বা Google, ৩) Guardian/ঘটক হলে তাঁদের তথ্য, শেষে সম্মতি — শর্তাবলী, গোপনীয়তা নীতি ও তথ্য ব্যবহারের ডকুমেন্ট লিংকে খুলে পড়া যাবে। তারপর ১১ ধাপের পূর্ণ biodata form।'},
  {id:'policy',n:'13',t:'নীতিমালা',d:'তথ্য প্রকাশের ৫ ধাপ',cap:'<b>নীতিমালা</b> — কোন ধাপে কী তথ্য খোলে, timeline আকারে পরিষ্কার করে।'},
  {id:'form',n:'14',t:'Biodata Form — ১১ ধাপ',d:'PDF form-এর ৪৫টি প্রশ্ন, ধাপে ধাপে',cap:'<b>Biodata Form</b> — HTML ভার্সনের পুরো ১১ ধাপের form মোবাইলে: মালিকানা থেকে প্রত্যাশা ও ঘোষণা পর্যন্ত, ছবি বাধ্যতামূলক নোটিশসহ।'},
  {id:'filter20',n:'15',t:'Filter — ২০ ধাপ',d:'সব filter field, মিলের সংখ্যাসহ',cap:'<b>২০ ধাপের Filter</b> — ধর্ম, সন্তান, ওজন, রক্তের গ্রুপ, আয়, স্কোর, রাজনৈতিক/ধর্মীয় ব্যাকগ্রাউন্ডসহ সব field।'},
@@ -1302,6 +1330,8 @@ var CHIPS=[['all','All'],['bride','Bride'],['groom','Groom'],['notices','Notices
 var ICONS={
  bride:'<svg viewBox="0 0 64 64" style="width:100%;height:100%" aria-hidden="true"><rect width="64" height="64" fill="#e9e6fb"/><path d="M8 64c2-11 9-17 24-17s22 6 24 17H8Z" fill="#4338ca"/><path d="M32 7c10 0 15.5 8 15.5 19 0 12-6.5 21-15.5 21S16.5 38 16.5 26C16.5 15 22 7 32 7Z" fill="#6d5df0"/><ellipse cx="32" cy="27" rx="8.6" ry="10.6" fill="#f3cdaa"/><path d="M23.5 24c.8-6 4-9 8.5-9s7.7 3 8.5 9c-2.2-3.4-5-5-8.5-5s-6.3 1.6-8.5 5Z" fill="#8f83f5"/></svg>',
  groom:'<svg viewBox="0 0 64 64" style="width:100%;height:100%" aria-hidden="true"><rect width="64" height="64" fill="#e3e0f7"/><path d="M6 64c2-12 10-18 26-18s24 6 26 18H6Z" fill="#2b2570"/><path d="M25 46l7 13 7-13-4-2h-6l-4 2Z" fill="#fff"/><path d="M30.4 45h3.2l-.7 8h-1.8l-.7-8Z" fill="#4338ca"/><rect x="28" y="36" width="8" height="9" rx="3" fill="#eebd93"/><circle cx="22.6" cy="28" r="2.6" fill="#f3cdaa"/><circle cx="41.4" cy="28" r="2.6" fill="#f3cdaa"/><ellipse cx="32" cy="27" rx="9.2" ry="11" fill="#f3cdaa"/><path d="M22.6 27c-.6-9 3.4-14 9.4-14s10 5 9.4 14c-1.2-5.6-4.4-8-9.4-8s-8.2 2.4-9.4 8Z" fill="#2e2a3a"/></svg>',
+ guardian:'<svg viewBox="0 0 64 64" style="width:100%;height:100%;display:block" aria-hidden="true"><rect width="64" height="64" fill="#f7e8ee"/><path d="M6 64c2-12 10-18 26-18s24 6 26 18H6Z" fill="#a13d63"/><path d="M25 46l7 13 7-13-4-2h-6l-4 2Z" fill="#fff"/><rect x="28" y="36" width="8" height="9" rx="3" fill="#eebd93"/><circle cx="22.6" cy="28" r="2.6" fill="#f3cdaa"/><circle cx="41.4" cy="28" r="2.6" fill="#f3cdaa"/><ellipse cx="32" cy="27" rx="9.2" ry="11" fill="#f3cdaa"/><path d="M23.2 29c.6 7.4 4.2 11 8.8 11s8.2-3.6 8.8-11c-1.8 4.6-4.8 6.6-8.8 6.6s-7-2-8.8-6.6Z" fill="#cfcbe0"/><path d="M22.6 27c-.6-9 3.4-14 9.4-14s10 5 9.4 14c-1.2-5.6-4.4-8-9.4-8s-8.2 2.4-9.4 8Z" fill="#b9b4cc"/><g fill="none" stroke="#4338ca" stroke-width="1.7"><circle cx="27.4" cy="27" r="3.7"/><circle cx="36.6" cy="27" r="3.7"/><path d="M31.1 27h1.8"/></g></svg>',
+ ghotok:'<svg viewBox="0 0 64 64" style="width:100%;height:100%;display:block" aria-hidden="true"><rect width="64" height="64" fill="#f7ecd4"/><path d="M6 64c2-12 10-18 26-18s24 6 26 18H6Z" fill="#4338ca"/><path d="M25 46l7 13 7-13-4-2h-6l-4 2Z" fill="#fff"/><rect x="28" y="36" width="8" height="9" rx="3" fill="#eebd93"/><circle cx="22.6" cy="28" r="2.6" fill="#f3cdaa"/><circle cx="41.4" cy="28" r="2.6" fill="#f3cdaa"/><ellipse cx="32" cy="27" rx="9.2" ry="11" fill="#f3cdaa"/><path d="M22.6 27c-.6-9 3.4-14 9.4-14s10 5 9.4 14c-1.2-5.6-4.4-8-9.4-8s-8.2 2.4-9.4 8Z" fill="#2e2a3a"/><path d="M22.8 21.5c.8-5.4 4.4-8.5 9.2-8.5s8.4 3.1 9.2 8.5c-6-2.2-12.4-2.2-18.4 0Z" fill="#fff"/><path d="M22.8 21.5c6-2.2 12.4-2.2 18.4 0l-.5 2.6c-5.8-2-11.6-2-17.4 0l-.5-2.6Z" fill="#c9c3f7"/><g fill="none" stroke-width="2.3"><circle cx="28.4" cy="55" r="4.7" stroke="#e8a100"/><circle cx="35.6" cy="55" r="4.7" stroke="#e5638c"/></g></svg>',
  note:'<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h2l4.5 5.2a1 1 0 0 0 1.7-.7V16l7.6 2.5A1.6 1.6 0 0 0 21.5 17V7a1.6 1.6 0 0 0-2.1-1.5L6.2 9H4a1 1 0 0 0-1 1Z" fill="#4338ca"/><path d="M6.2 9.6 18 6.2v11.6L6.2 14.4V9.6Z" fill="#fff" opacity=".85"/></svg>',
  tip:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#a06a00" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.7.5 1 1.2 1.1 2.1h4.8c.1-.9.4-1.6 1.1-2.1A6 6 0 0 0 12 3Z" fill="#ffe3ae"/></svg>'
 };
@@ -1346,8 +1376,8 @@ var MSGS=[
 var ROLES=[
  {icon:'bride',cls:'m-bride',t:'Bride · পাত্রী',d:'নিজের biodata নিজে',note:'<b>পাত্রী:</b> নিজের biodata নিজেই তৈরি করবেন। সম্পূর্ণ profile + admin approval-এর পরই অন্যরা খুঁজে পাবে।'},
  {icon:'groom',cls:'m-groom',t:'Groom · পাত্র',d:'নিজের biodata নিজে',note:'<b>পাত্র:</b> একই নিয়ম — সম্পূর্ণ profile + admin approval ছাড়া আগ্রহ প্রকাশ করা যাবে না।'},
- {icon:'note',cls:'m-note',t:'Guardian · অভিভাবক',d:'ছেলে/মেয়ে/নিকটাত্মীয়ের জন্য',note:'<b>অভিভাবক:</b> শুধু নিকটাত্মীয়ের জন্য, নিজের email দিয়ে — দায়িত্ব আপনারই থাকবে।'},
- {icon:'tip',cls:'m-tip',t:'ঘটক · Matchmaker',d:'দুই পক্ষকে মেলান',note:'<b>ঘটক:</b> আলাদা user type — পাত্র-পাত্রী মিলিয়ে দিলে commission পেতে পারেন।'}
+ {icon:'guardian',cls:'m-note',t:'Guardian · অভিভাবক',d:'ছেলে/মেয়ে/নিকটাত্মীয়ের জন্য',note:'<b>অভিভাবক:</b> শুধু নিকটাত্মীয়ের জন্য, নিজের email দিয়ে — দায়িত্ব আপনারই থাকবে।'},
+ {icon:'ghotok',cls:'m-tip',t:'ঘটক · Matchmaker',d:'দুই পক্ষকে মেলান',note:'<b>ঘটক:</b> আলাদা user type — পাত্র-পাত্রী মিলিয়ে দিলে commission পেতে পারেন।'}
 ];
 var POLICY=[
  {t:'ধাপ ১ · সাধারণ পরিচিতি',d:'বয়স, শিক্ষা, পেশা, জেলা — নাম ও ছবি ছাড়া। সবাই দেখতে পারে।',open:true},
@@ -1485,7 +1515,7 @@ $('#markAllRead').addEventListener('click',function(){
   toast('সব notification পড়া হয়েছে');
 });
 $('#roles').innerHTML=ROLES.map(function(r,i){
-  return '<button class="role'+(i===0?' on':'')+'" data-role="'+i+'"><span class="medallion '+r.cls+'">'+ICONS[r.icon]+'</span><b>'+r.t+'</b><span>'+r.d+'</span></button>';
+  return '<button class="role'+(i===0?' on':'')+'" data-role="'+i+'"><span class="medallion '+r.cls+'">'+ICONS[r.icon]+'</span><b>'+r.t+'</b><span class="roledesc">'+r.d+'</span></button>';
 }).join('');
 $('#roleNote').innerHTML='<p>'+ROLES[0].note+'</p>';
 $('#policyTl').innerHTML=POLICY.map(function(p,i){
@@ -2482,74 +2512,261 @@ applyUser=function(){
   renderProfileState();
 };
 function ownerKey(){return currentUser?currentUser.role+'-'+(currentUser.no||1):'guest'}
+/* ---------- agreement documents (terms / privacy / data use) ----------
+   Opened as a sheet over the phone, so the registration step, the
+   entered data and the agreement ticks underneath stay untouched. */
+var REG_DOCS={
+ terms:{title:'শর্তাবলী',sub:'Dream Marriage ব্যবহারের শর্ত',html:
+  '<p>Dream Marriage একটি হালাল ও সম্মানজনক পাত্র-পাত্রী খোঁজার মাধ্যম। Account খোলার অর্থ আপনি নিচের শর্তগুলো পড়েছেন ও মানতে সম্মত হয়েছেন।</p>'+
+  '<h4>১. কে account খুলতে পারবেন</h4><p>পাত্র বা পাত্রী নিজের জন্য, অভিভাবক শুধু ছেলে/মেয়ে/নিকটাত্মীয়ের জন্য, আর ঘটক আলাদা user type হিসেবে পরিচালিত profile-এর জন্য account খুলতে পারবেন। Google দিয়ে ঢুকলেও আগে নিজের ভূমিকা (Bride / Groom / Guardian / ঘটক) বেছে নিতে হবে। অভিভাবক ও ঘটক নিজের email ও mobile দিয়েই account খুলবেন — যোগাযোগ ও তথ্যের দায়িত্ব তাঁদেরই থাকবে। ঘটক কাজী নন; কাজীর তালিকা ম্যাচ নিশ্চিত হওয়ার পর এলাকা অনুযায়ী আলাদাভাবে খোলে।</p>'+
+  '<h4>২. তথ্যের সত্যতা</h4><p>আপনি ঘোষণা করছেন যে দেওয়া তথ্য আপনার জানা মতে সঠিক। ভুল বা বিভ্রান্তিকর তথ্য দিলে admin profile বাতিল বা account বন্ধ করে দিতে পারবেন। অন্যের biodata তাঁর/পরিবারের অনুমতি ছাড়া দেওয়া যাবে না।</p>'+
+  '<h4>৩. Profile কখন search-এ আসবে</h4><p>শুধু account খুললেই profile অন্যরা খুঁজে পাবেন না। Biodata সম্পূর্ণ করা, ছবি দেওয়া এবং admin approval পাওয়ার পরই profile search-এ আসবে। অসম্পূর্ণ (incomplete) বা অনুমোদনের অপেক্ষায় থাকা (pending) profile search-এ দেখা যাবে না, আর সম্পূর্ণ profile ও approval ছাড়া কারও প্রতি আগ্রহ প্রকাশ করা যাবে না।</p>'+
+  '<h4>৪. ধাপে ধাপে তথ্য প্রকাশ</h4><ul>'+
+  '<li><b>ধাপ ১ · সাধারণ পরিচিতি:</b> বয়স, শিক্ষা, পেশা, জেলা — নাম ও ছবি ছাড়া সবাই দেখতে পারেন।</li>'+
+  '<li><b>ধাপ ২ · বিস্তারিত biodata:</b> পরিবার, দ্বীনদারী ও প্রত্যাশা — login করা verified user-দের জন্য।</li>'+
+  '<li><b>ধাপ ৩ · ছবি ও পূর্ণ নাম:</b> দুই পক্ষ আগ্রহ প্রকাশ করলে, সম্মতি সাপেক্ষে খোলে; তখন chat-ও খোলে।</li>'+
+  '<li><b>ধাপ ৪ · অভিভাবকের যোগাযোগ:</b> পরিবারের সম্মতির পর ফোন নম্বর ও সরাসরি যোগাযোগ।</li>'+
+  '<li><b>ধাপ ৫ · চূড়ান্ত সিদ্ধান্ত:</b> সাক্ষাৎ, আলোচনা ও আকদ; প্রয়োজনে এলাকা অনুযায়ী কাজীর তালিকা।</li></ul>'+
+  '<p>কোনো ধাপই এক পক্ষ একা এগিয়ে নিতে পারবেন না — প্রতিটি ধাপে দুই পক্ষের (প্রযোজ্য ক্ষেত্রে পরিবারের) সম্মতি লাগবে।</p>'+
+  '<h4>৫. আচরণ ও যোগাযোগ</h4><p>যোগাযোগ হবে সম্মানজনক ও শালীনভাবে, নীতিমালার ধাপ অনুযায়ী। হয়রানি, প্রতারণা, টাকা-পয়সার অনুরোধ বা ধাপ এড়িয়ে সরাসরি যোগাযোগের চেষ্টা করলে account বন্ধ করা হতে পারে। সফল বিয়েতে ঘটকের commission প্রযোজ্য হতে পারে — তা ঘটক ও সংশ্লিষ্ট পক্ষের মধ্যে আলোচনায় ঠিক হবে।</p>'+
+  '<h4>৬. সার্ভিস</h4><p>Verification, Coordination/Mediation ও Event Management সার্ভিস নিলে সেই সার্ভিসের আলাদা ঘোষণা ও শর্ত প্রযোজ্য হবে। Package enquiry কোনো চুক্তি নয় — চূড়ান্ত খরচ আলোচনায় ঠিক হবে।</p>'+
+  '<h4>৭. সম্মতি প্রত্যাহার ও account বন্ধ</h4><p>সম্মতি যেকোনো সময় Settings থেকে প্রত্যাহার করা যাবে। প্রত্যাহার করলে profile search থেকে সরে যাবে এবং তথ্য ব্যবহার বন্ধ করা হবে। শর্ত ভঙ্গ হলে Dream Marriage profile লুকিয়ে ফেলা বা account বন্ধ করার অধিকার রাখে।</p>'},
+ privacy:{title:'গোপনীয়তা নীতি',sub:'কী তথ্য নেওয়া হয়, কে কী দেখতে পায়',html:
+  '<p>আপনার নাম, মোবাইল নম্বর ও ছবি কখনোই প্রকাশ্যে দেখানো হয় না। তথ্য খোলে ধাপে ধাপে, শুধু দুই পক্ষের সম্মতিতে।</p>'+
+  '<h4>১. কী কী তথ্য নেওয়া হয়</h4><ul>'+
+  '<li><b>Account-এর তথ্য:</b> ভূমিকা (Bride / Groom / Guardian / ঘটক), পূর্ণ নাম, email, mobile number; অভিভাবকের ক্ষেত্রে প্রার্থীর সঙ্গে সম্পর্ক, ঘটকের ক্ষেত্রে কাজের এলাকা।</li>'+
+  '<li><b>Biodata-র তথ্য:</b> বয়স, উচ্চতা, শিক্ষা, পেশা, পরিবার, দ্বীনদারী, প্রত্যাশা ইত্যাদি — ১১ ধাপের form-এ যা আপনি নিজে দেবেন।</li>'+
+  '<li><b>ছবি:</b> ছবি দেওয়া বাধ্যতামূলক, কিন্তু ছবি প্রকাশ্যে নয় (নিচের ধাপ দেখুন)।</li>'+
+  '<li><b>কার্যকলাপ:</b> আগ্রহ প্রকাশ, shortlist, message, সার্ভিসের অনুরোধ ও সম্মতির সময় (কখন কোন সম্মতি দিয়েছেন)।</li></ul>'+
+  '<h4>২. কে কী দেখতে পায় — ৫টি ধাপ</h4><ul>'+
+  '<li><b>ধাপ ১:</b> সবাই শুধু সাধারণ তথ্য (বয়স, শিক্ষা, পেশা, জেলা) দেখতে পারেন — নাম ও ছবি ছাড়া।</li>'+
+  '<li><b>ধাপ ২:</b> login করা verified user-রা বিস্তারিত biodata দেখতে পারেন — তখনো নাম, ছবি ও মোবাইল লুকানো।</li>'+
+  '<li><b>ধাপ ৩:</b> দুই পক্ষ আগ্রহ প্রকাশ ও সম্মতি দিলে শুধু সেই নির্দিষ্ট পক্ষ আপনার পূর্ণ নাম ও ছবি দেখতে পাবেন এবং chat খুলবে। মোবাইল নম্বর তখনো খুলবে না।</li>'+
+  '<li><b>ধাপ ৪:</b> পরিবারের সম্মতির পর অভিভাবকের ফোন নম্বর ও সরাসরি যোগাযোগ খুলবে।</li>'+
+  '<li><b>ধাপ ৫:</b> চূড়ান্ত সিদ্ধান্তের ধাপে সাক্ষাৎ ও আকদের সমন্বয়; কাজীর তালিকা এলাকা অনুযায়ী।</li></ul>'+
+  '<p>সম্পূর্ণ biodata দেখতে পারেন শুধু profile-এর মালিক, account holder, পরিচালনাকারী অভিভাবক/ঘটক এবং admin (approval ও যাচাইয়ের কাজে)।</p>'+
+  '<h4>৩. ছবির নীতি</h4><p>কারও মুখের ছবি প্রকাশ্যে দেওয়া হয় না। ছবি শুধু ধাপ ৩-তে, দুই পক্ষের সম্মতির পর, নির্দিষ্ট পক্ষের কাছেই যায়। ছবি না দিলে profile সম্পূর্ণ হবে না এবং search-এ আসবে না।</p>'+
+  '<h4>৪. Verification-এর তথ্য</h4><p>Verification সার্ভিসে সম্মতি দিলে প্রতিনিধি সরাসরি গিয়ে ঠিকানা, পরিবার ও কর্মস্থল যাচাই করতে পারবেন। যাচাইয়ের report শুধু সংশ্লিষ্ট পক্ষই দেখতে পাবেন, প্রকাশ্যে নয়। আপত্তি থাকলে যাচাই শুরু হবে না।</p>'+
+  '<h4>৫. তথ্য ভাগ করা হয় কি না</h4><p>আপনার তথ্য তৃতীয় পক্ষের কাছে বিক্রি করা হয় না। তথ্য ব্যবহার হয় শুধু matching, verification, admin approval ও আপনার নেওয়া সার্ভিসের কাজে।</p>'+
+  '<h4>৬. সম্মতি প্রত্যাহার</h4><p>যেকোনো সম্মতি Settings থেকে প্রত্যাহার করা যাবে। ছবি বা নাম প্রকাশের সম্মতি প্রত্যাহার করলে profile search থেকে লুকিয়ে যাবে; যোগাযোগের সম্মতি প্রত্যাহার করলে chat বন্ধ হয়ে যাবে। প্রত্যাহারের পর সেই তথ্য আর নতুন করে কারও কাছে প্রকাশ করা হবে না।</p>'},
+ datause:{title:'তথ্য ব্যবহারের অনুমতি',sub:'আপনার তথ্য কী কাজে, কীভাবে ব্যবহার হবে',html:
+  '<p>এই অনুমতির অর্থ: আপনি যে তথ্য দিচ্ছেন, তা নিচের কাজগুলোতেই ব্যবহার করা হবে — এর বাইরে নয়।</p>'+
+  '<h4>১. কোন তথ্য ব্যবহার হবে</h4><p>Account-এর তথ্য (ভূমিকা, নাম, email, mobile; অভিভাবকের সম্পর্ক / ঘটকের কাজের এলাকা), biodata-র তথ্য, ছবি, এবং আগ্রহ, shortlist, message ও সার্ভিসের অনুরোধের মতো কার্যকলাপের তথ্য।</p>'+
+  '<h4>২. কী কাজে ব্যবহার হবে</h4><ul>'+
+  '<li><b>Matching:</b> আপনার শর্ত ও biodata অনুযায়ী উপযুক্ত পাত্র/পাত্রীর profile খুঁজে দেখানো।</li>'+
+  '<li><b>Admin approval:</b> profile সম্পূর্ণ ও সঠিক কি না যাচাই করে search-এ প্রকাশের অনুমোদন দেওয়া।</li>'+
+  '<li><b>Verification:</b> আপনি সম্মতি দিলে ঠিকানা, পরিবার ও কর্মস্থল সরাসরি যাচাই করা।</li>'+
+  '<li><b>যোগাযোগ:</b> আগ্রহ, সম্মতির ধাপ, message ও notification পৌঁছে দেওয়া।</li>'+
+  '<li><b>সার্ভিস:</b> Verification, Coordination/Mediation, Event Management ও package enquiry-র উত্তর দেওয়া।</li></ul>'+
+  '<h4>৩. কে তথ্য দেখতে পাবেন</h4><p>ধাপ অনুযায়ী: ধাপ ১-এ সাধারণ তথ্য সবাই, ধাপ ২-তে বিস্তারিত biodata verified user-রা, ধাপ ৩-তে নাম ও ছবি শুধু সম্মত নির্দিষ্ট পক্ষ, ধাপ ৪-তে অভিভাবকের যোগাযোগ পরিবারের সম্মতির পর। সম্পূর্ণ biodata শুধু মালিক, account holder, পরিচালনাকারী অভিভাবক/ঘটক ও admin-এর কাছে থাকে। তথ্য তৃতীয় পক্ষের কাছে বিক্রি করা হবে না।</p>'+
+  '<h4>৪. কতদিন রাখা হবে</h4><p>Account সক্রিয় থাকা পর্যন্ত তথ্য রাখা হবে, যাতে profile, আগ্রহ ও সার্ভিসের ইতিহাস ঠিকমতো কাজ করে। সম্মতির রেকর্ড (কখন সম্মতি দিয়েছেন বা প্রত্যাহার করেছেন) প্রমাণ হিসেবে সংরক্ষিত থাকে।</p>'+
+  '<h4>৫. অনুমতি প্রত্যাহার</h4><p>এই অনুমতি যেকোনো সময় Settings থেকে প্রত্যাহার করা যাবে। প্রত্যাহার করলে তথ্য ব্যবহার বন্ধ করে profile search থেকে লুকিয়ে ফেলা হবে; তখন নতুন matching, আগ্রহ বা যোগাযোগ আর হবে না। আবার ব্যবহার করতে চাইলে নতুন করে সম্মতি দিতে হবে।</p>'}
+};
+function openRegDoc(key){
+  var d=REG_DOCS[key]; if(!d)return;
+  $('#docTitle').textContent=d.title;
+  $('#docSub').textContent=d.sub;
+  $('#docBody').innerHTML=d.html;
+  openSheet('#docSheet');
+  $('#docSheet').scrollTop=0;
+}
+$('#docClose').addEventListener('click',closeSheets);
+$('#docCloseX').addEventListener('click',closeSheets);
+
+/* ---------- registration: step form (desktop flow, phone layout) ----------
+   ধাপ ১ ভূমিকা → ধাপ ২ অ্যাকাউন্ট → ধাপ ৩ অভিভাবক/ঘটকের তথ্য
+   (শুধু Guardian/ঘটক) → শেষ ধাপ সম্মতি। Entered data is kept in
+   regDraft while moving Back/Next, so nothing is lost. */
+var regDraft={step:0,name:'',email:'',mobile:'',pass:'',pass2:'',relation:'',area:'',viaGoogle:false};
+var REG_ROLE_LABEL={bride:'Bride · পাত্রী',groom:'Groom · পাত্র',guardian:'Guardian · অভিভাবক',ghotok:'ঘটক · Matchmaker'};
+function regSteps(){
+  var steps=[{key:'role',t:'ভূমিকা'},{key:'account',t:'অ্যাকাউন্ট'}];
+  if(S.regRole==='guardian')steps.push({key:'details',t:'অভিভাবকের তথ্য'});
+  if(S.regRole==='ghotok')steps.push({key:'details',t:'ঘটকের তথ্য'});
+  steps.push({key:'agree',t:'সম্মতি'});
+  return steps;
+}
 function renderRegister(){
-  var scr=screen('register');
-  scr.innerHTML='<div class="backrow"><button class="backbtn" data-go="login" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>অ্যাকাউন্ট খুলুন · Registration</h3></div>'+
-  '<p style="color:#7a76a6;margin:0 0 14px;font-size:14.5px;line-height:1.5">আগে বলুন আপনি কে — Google দিয়ে ঢুকলেও এই পছন্দটা আগে নিতে হবে। কোনোটাই আগে থেকে বেছে দেওয়া নেই।</p>'+
-  '<div class="roles" id="regRoles">'+ROLES.map(function(r,i){
-    var key=['bride','groom','guardian','ghotok'][i];
-    return '<button type="button" class="role'+(S.regRole===key?' on':'')+'" data-regrole="'+key+'"><span class="medallion '+r.cls+'">'+ICONS[r.icon]+'</span><b>'+r.t+'</b><span>'+r.d+'</span></button>'}).join('')+'</div>'+
-  '<div id="regErr"></div>'+
-  '<div class="field"><label>পূর্ণ নাম <span class="req">*</span></label><input class="input" id="regName" placeholder="আপনার নাম" autocomplete="name"></div>'+
-  '<div class="field"><label>Email <span class="req">*</span></label><input class="input" id="regEmail" type="email" placeholder="you@example.com" autocomplete="email"></div>'+
-  '<div class="field"><label>Mobile number <span class="req">*</span></label><input class="input" id="regMobile" type="tel" placeholder="01XXX-XXXXXX" autocomplete="tel"></div>'+
-  '<div class="field"><label>Password <span class="req">*</span></label><input class="input" id="regPass" type="password" placeholder="কমপক্ষে ৬ অক্ষর" autocomplete="new-password"></div>'+
-  '<div class="field"><label>Password আবার দিন <span class="req">*</span></label><input class="input" id="regPass2" type="password" placeholder="আবার লিখুন" autocomplete="new-password"></div>'+
-  '<div id="regExtra"></div>'+
-  '<h3 class="sec" style="margin-top:16px">সম্মতি ও ঘোষণা</h3><div id="regAgrees"></div>'+
-  '<button class="btn" id="regSubmit" type="button">Account খুলুন</button>'+
-  '<div class="divider">অথবা</div>'+
-  '<button class="btn google" id="regGoogle" type="button">Google দিয়ে Registration (আগে ভূমিকা বাছুন)</button>'+
-  '<button class="btn ghost" data-go="login" style="margin-top:12px">আগে থেকেই account আছে? Login করুন</button>';
-  bindGo(scr);
-  function extra(){
-    var role=S.regRole,h='';
-    if(role==='guardian')h+='<div class="field"><label>প্রার্থীর সঙ্গে সম্পর্ক <span class="req">*</span></label><select class="select" id="regRelation"><option value="">বেছে নিন</option><option>পিতা</option><option>মাতা</option><option>ভাই</option><option>বোন</option><option>চাচা / মামা</option><option>অন্য নিকটাত্মীয়</option></select><p class="hint">শুধু নিকটাত্মীয়ের জন্য — যোগাযোগ ও দায়িত্ব আপনার email/mobile-এই থাকবে।</p></div>';
-    if(role==='ghotok')h+='<div class="field"><label>কাজের এলাকা</label><input class="input" id="regArea" placeholder="যেমন: ঢাকা, মিরপুর"></div>';
-    $('#regExtra').innerHTML=h;
+  var scr=screen('register'); if(!scr)return;
+  var steps=regSteps(),total=steps.length;
+  if(regDraft.step>=total)regDraft.step=total-1;
+  if(regDraft.step<0)regDraft.step=0;
+  var idx=regDraft.step,step=steps[idx],role=S.regRole;
+  var body='';
+  if(step.key==='role'){
+    body='<p style="color:#7a76a6;margin:0 0 14px;font-size:14.5px;line-height:1.5">আগে বলুন আপনি কে — Google দিয়ে ঢুকলেও এই পছন্দটা আগে নিতে হবে। কোনোটাই আগে থেকে বেছে দেওয়া নেই।</p>'+
+    '<div class="roles" id="regRoles">'+ROLES.map(function(r,i){
+      var key=['bride','groom','guardian','ghotok'][i];
+      return '<button type="button" class="role'+(role===key?' on':'')+'" data-regrole="'+key+'" aria-pressed="'+(role===key)+'"><span class="medallion '+r.cls+'">'+ICONS[r.icon]+'</span><b>'+r.t+'</b><span class="roledesc">'+r.d+'</span></button>';
+    }).join('')+'</div>'+
+    (role?'<div class="card"><p>'+ROLES[['bride','groom','guardian','ghotok'].indexOf(role)].note+'</p></div>'
+         :'<div class="card"><p>একটা ভূমিকা বেছে নিন, তারপর <b>পরের ধাপ</b>-এ যান।</p></div>');
+  }else if(step.key==='account'){
+    body='<p style="color:#7a76a6;margin:0 0 14px;font-size:14.5px;line-height:1.5"><b>'+REG_ROLE_LABEL[role]+'</b> হিসেবে account খুলছেন। '+(regDraft.viaGoogle?'Google দিয়ে এগোচ্ছেন — password লাগবে না।':'নিচের তথ্য দিন, অথবা Google দিয়ে এগিয়ে যান।')+'</p>'+
+    (regDraft.viaGoogle?'<div class="okbox">Google দিয়ে Registration বেছে নিয়েছেন। নাম, email ও mobile ঠিক আছে কি না দেখে <b>পরের ধাপ</b>-এ যান।</div>':'')+
+    '<div class="field"><label>পূর্ণ নাম <span class="req">*</span></label><input class="input" id="regName" placeholder="আপনার নাম" autocomplete="name" value="'+esc(regDraft.name)+'"></div>'+
+    '<div class="field"><label>Email <span class="req">*</span></label><input class="input" id="regEmail" type="email" placeholder="you@example.com" autocomplete="email" value="'+esc(regDraft.email)+'"></div>'+
+    '<div class="field"><label>Mobile number <span class="req">*</span></label><input class="input" id="regMobile" type="tel" placeholder="01XXX-XXXXXX" autocomplete="tel" value="'+esc(regDraft.mobile)+'"></div>'+
+    (regDraft.viaGoogle
+      ?'<button class="btn ghost" id="regUsePass" type="button">Password দিয়ে Registration করব</button>'
+      :'<div class="field"><label>Password <span class="req">*</span></label><input class="input" id="regPass" type="password" placeholder="কমপক্ষে ৬ অক্ষর" autocomplete="new-password" value="'+esc(regDraft.pass)+'"></div>'+
+       '<div class="field"><label>Password আবার দিন <span class="req">*</span></label><input class="input" id="regPass2" type="password" placeholder="আবার লিখুন" autocomplete="new-password" value="'+esc(regDraft.pass2)+'"></div>'+
+       '<div class="divider">অথবা</div>'+
+       '<button class="btn google" id="regGoogle" type="button">Google দিয়ে Registration</button>');
+  }else if(step.key==='details'&&role==='guardian'){
+    body='<p style="color:#7a76a6;margin:0 0 14px;font-size:14.5px;line-height:1.5">অভিভাবক হিসেবে শুধু নিকটাত্মীয়ের biodata পরিচালনা করা যাবে — নিজের email ও mobile দিয়েই, দায়িত্ব আপনারই থাকবে।</p>'+
+    '<div class="field"><label>প্রার্থীর সঙ্গে সম্পর্ক <span class="req">*</span></label><select class="select" id="regRelation"><option value="">বেছে নিন</option>'+
+    ['পিতা','মাতা','ভাই','বোন','চাচা / মামা','অন্য নিকটাত্মীয়'].map(function(o){
+      return '<option'+(regDraft.relation===o?' selected':'')+'>'+o+'</option>';
+    }).join('')+'</select><p class="hint">শুধু নিকটাত্মীয়ের জন্য — যোগাযোগ ও দায়িত্ব আপনার email/mobile-এই থাকবে।</p></div>'+
+    '<div class="card"><h4>অভিভাবকের দায়িত্ব</h4><p>'+AGREE_TEXT.guardian[1]+' শেষ ধাপে এই ঘোষণায় সম্মতি দিতে হবে।</p></div>';
+  }else if(step.key==='details'&&role==='ghotok'){
+    body='<p style="color:#7a76a6;margin:0 0 14px;font-size:14.5px;line-height:1.5">ঘটক আলাদা user type — কাজী নন। পরিচালিত profile-এরও সম্পূর্ণ biodata ও admin approval বাধ্যতামূলক।</p>'+
+    '<div class="field"><label>কাজের এলাকা</label><input class="input" id="regArea" placeholder="যেমন: ঢাকা, মিরপুর" value="'+esc(regDraft.area)+'"><p class="hint">কোন এলাকায় পাত্র-পাত্রী মেলানোর কাজ করেন।</p></div>'+
+    '<div class="card"><h4>ঘটকের দায়িত্ব</h4><p>'+AGREE_TEXT.ghotok[1]+' শেষ ধাপে এই ঘোষণায় সম্মতি দিতে হবে।</p></div>';
+  }else if(step.key==='agree'){
     var keys=['terms','privacy','datause'];
     if(role==='guardian')keys.push('guardian');
     if(role==='ghotok')keys.push('ghotok');
-    $('#regAgrees').innerHTML=keys.map(agreeHtml).join('');
-    bindAgrees(scr);
+    body='<div class="card"><h4>আপনার তথ্য এক নজরে</h4><div class="kv">'+
+      '<div><span>ভূমিকা</span><b>'+REG_ROLE_LABEL[role]+'</b></div>'+
+      '<div><span>পূর্ণ নাম</span><b>'+esc(regDraft.name||'—')+'</b></div>'+
+      '<div><span>Email</span><b>'+esc(regDraft.email||'—')+'</b></div>'+
+      '<div><span>Mobile</span><b>'+esc(regDraft.mobile||'—')+'</b></div>'+
+      (role==='guardian'?'<div><span>প্রার্থীর সঙ্গে সম্পর্ক</span><b>'+esc(regDraft.relation||'—')+'</b></div>':'')+
+      (role==='ghotok'?'<div><span>কাজের এলাকা</span><b>'+esc(regDraft.area||'—')+'</b></div>':'')+
+      '<div><span>Registration মাধ্যম</span><b>'+(regDraft.viaGoogle?'Google':'Email ও password')+'</b></div>'+
+      '</div><p style="margin-top:10px">ভুল থাকলে <b>পেছনে</b> গিয়ে ঠিক করুন — দেওয়া তথ্য হারাবে না।</p></div>'+
+    '<h3 class="sec" style="margin-top:16px">সম্মতি ও ঘোষণা</h3>'+
+    '<p style="color:#7a76a6;margin:0 0 12px;font-size:13.5px;line-height:1.5">প্রতিটি আইটেমের নিচের লিংকে পুরো ডকুমেন্ট পড়ে তারপর সম্মতি দিন। কোনোটাই আগে থেকে বেছে দেওয়া নেই।</p>'+
+    keys.map(function(k){
+      return agreeHtml(k)+(REG_DOCS[k]
+        ?'<button type="button" class="doclink" data-doc="'+k+'">'+REG_DOCS[k].title+' পুরোটা পড়ুন ›</button>'
+        :'');
+    }).join('')+
+    '<p style="color:#7a76a6;font-size:13.5px;line-height:1.55;margin:4px 0 0">'+
+    (role==='bride'||role==='groom'
+      ?'Account খোলার পর ১১ ধাপের পূর্ণ biodata form শুরু হবে। সম্পূর্ণ profile ও admin approval-এর পরই অন্যরা আপনাকে খুঁজে পাবেন।'
+      :'Account খোলার পর Dashboard থেকে পরিচালিত profile যোগ করা যাবে। সম্পূর্ণ profile ও admin approval ছাড়া কোনো profile search-এ আসবে না।')+'</p>';
   }
-  extra();
-  $$('#regRoles [data-regrole]').forEach(function(b){b.addEventListener('click',function(){
-    S.regRole=b.dataset.regrole;save();
-    $$('#regRoles .role').forEach(function(x){x.classList.toggle('on',x===b)});extra();
-  })});
-  function collect(viaGoogle){
-    var errs=[],role=S.regRole;
-    var name=$('#regName').value.trim(),email=$('#regEmail').value.trim(),mobile=$('#regMobile').value.trim();
-    var pass=$('#regPass').value,pass2=$('#regPass2').value;
-    if(!role)errs.push('আগে ভূমিকা বেছে নিন (Bride / Groom / Guardian / ঘটক)');
-    if(!name)errs.push('পূর্ণ নাম দিন');
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))errs.push('সঠিক email দিন');
-    if(!/^01[3-9]\d{8}$/.test(mobile.replace(/[-\s]/g,'')))errs.push('সঠিক mobile number দিন (01 দিয়ে শুরু, ১১ অঙ্ক)');
-    if(!viaGoogle){if(pass.length<6)errs.push('Password কমপক্ষে ৬ অক্ষর হতে হবে');if(pass!==pass2)errs.push('দুইবার দেওয়া password মিলছে না')}
-    if(role==='guardian'&&!$('#regRelation').value)errs.push('প্রার্থীর সঙ্গে সম্পর্ক বেছে নিন');
-    if(S.accounts.some(function(a){return a.email===email}))errs.push('এই email দিয়ে আগেই account আছে — Login করুন');
-    var keys=['terms','privacy','datause'];if(role==='guardian')keys.push('guardian');if(role==='ghotok')keys.push('ghotok');
-    keys.forEach(function(k){if(!(S.agreements[k]&&S.agreements[k].agree))errs.push('সম্মতি বাকি: '+AGREE_TEXT[k][0])});
-    if(errs.length){$('#regErr').innerHTML='<div class="errbox"><b>ঠিক করে আবার চেষ্টা করুন:</b><br>'+errs.map(esc).join('<br>')+'</div>';
-      screen('register').scrollTop=0;return null}
-    return {id:uid('AC'),role:role,name:name,email:email,mobile:mobile,pass:viaGoogle?'':pass,via:viaGoogle?'google':'email',
-      relation:role==='guardian'?$('#regRelation').value:'',area:role==='ghotok'?($('#regArea')?$('#regArea').value.trim():''):'',
-      createdAt:nowTs()};
+  scr.innerHTML=
+  '<div class="backrow"><button class="backbtn" id="regTopBack" type="button" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>'+
+  '<h3>অ্যাকাউন্ট খুলুন · Registration</h3><span class="tag">ধাপ '+bnNum(idx+1)+'/'+bnNum(total)+'</span></div>'+
+  '<div class="prog"><i style="width:'+Math.round((idx+1)/total*100)+'%"></i></div>'+
+  '<div class="stepchips">'+steps.map(function(s,i){
+    return '<button type="button" class="stepchip'+(i===idx?' on':i<idx?' done':'')+'" data-regstep="'+i+'"'+(i>idx?' disabled style="opacity:.55"':'')+'>'+bnNum(i+1)+'. '+s.t+'</button>';
+  }).join('')+'</div>'+
+  '<h3 class="sec">'+step.t+'</h3>'+
+  '<div id="regErr"></div>'+body+
+  '<div class="navrow regnav">'+
+    '<button class="btn ghost" id="regBack" type="button">পেছনে</button>'+
+    (step.key==='agree'
+      ?'<button class="btn" id="regSubmit" type="button">Account খুলুন</button>'
+      :'<button class="btn" id="regNext" type="button">পরের ধাপ</button>')+
+  '</div>'+
+  (idx===0?'<button class="btn ghost" data-go="login" style="margin-top:12px">আগে থেকেই account আছে? Login করুন</button>':'');
+  bindGo(scr);
+  bindAgrees(scr);
+  function capture(){
+    if($('#regName'))regDraft.name=$('#regName').value.trim();
+    if($('#regEmail'))regDraft.email=$('#regEmail').value.trim();
+    if($('#regMobile'))regDraft.mobile=$('#regMobile').value.trim();
+    if($('#regPass'))regDraft.pass=$('#regPass').value;
+    if($('#regPass2'))regDraft.pass2=$('#regPass2').value;
+    if($('#regRelation'))regDraft.relation=$('#regRelation').value;
+    if($('#regArea'))regDraft.area=$('#regArea').value.trim();
   }
-  function finish(acc){
-    S.accounts.push(acc);S.accountId=acc.id;save();
+  function showErr(errs){
+    $('#regErr').innerHTML='<div class="errbox"><b>ঠিক করে আবার চেষ্টা করুন:</b><br>'+errs.map(esc).join('<br>')+'</div>';
+    scr.scrollTop=0;
+  }
+  function validate(key){
+    var errs=[];
+    if(key==='role'&&!S.regRole)errs.push('আগে ভূমিকা বেছে নিন (Bride / Groom / Guardian / ঘটক)');
+    if(key==='account'){
+      if(!regDraft.name)errs.push('পূর্ণ নাম দিন');
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(regDraft.email))errs.push('সঠিক email দিন');
+      if(!/^01[3-9]\d{8}$/.test(regDraft.mobile.replace(/[-\s]/g,'')))errs.push('সঠিক mobile number দিন (01 দিয়ে শুরু, ১১ অঙ্ক)');
+      if(S.accounts.some(function(a){return a.email===regDraft.email}))errs.push('এই email দিয়ে আগেই account আছে — Login করুন');
+      if(!regDraft.viaGoogle){
+        if(regDraft.pass.length<6)errs.push('Password কমপক্ষে ৬ অক্ষর হতে হবে');
+        if(regDraft.pass!==regDraft.pass2)errs.push('দুইবার দেওয়া password মিলছে না');
+      }
+    }
+    if(key==='details'&&S.regRole==='guardian'&&!regDraft.relation)errs.push('প্রার্থীর সঙ্গে সম্পর্ক বেছে নিন');
+    if(key==='agree'){
+      var keys=['terms','privacy','datause'];
+      if(S.regRole==='guardian')keys.push('guardian');
+      if(S.regRole==='ghotok')keys.push('ghotok');
+      keys.forEach(function(k){if(!(S.agreements[k]&&S.agreements[k].agree))errs.push('সম্মতি বাকি: '+AGREE_TEXT[k][0])});
+    }
+    return errs;
+  }
+  function goStep(n){
+    capture();
+    regDraft.step=Math.max(0,Math.min(n,regSteps().length-1));
+    renderRegister();
+    scr.scrollTop=0;
+  }
+  $$('#regRoles [data-regrole]',scr).forEach(function(b){
+    b.addEventListener('click',function(){
+      S.regRole=b.dataset.regrole; save();
+      var top=scr.scrollTop; renderRegister(); scr.scrollTop=top;
+    });
+  });
+  $$('[data-regstep]',scr).forEach(function(b){
+    b.addEventListener('click',function(){ if(+b.dataset.regstep<idx)goStep(+b.dataset.regstep); });
+  });
+  $$('[data-doc]',scr).forEach(function(b){
+    b.addEventListener('click',function(){ capture(); openRegDoc(b.dataset.doc); });
+  });
+  function back(){
+    if(idx===0){go('login');return}
+    goStep(idx-1);
+  }
+  $('#regBack').addEventListener('click',back);
+  $('#regTopBack').addEventListener('click',back);
+  if($('#regNext'))$('#regNext').addEventListener('click',function(){
+    capture();
+    var errs=validate(step.key);
+    if(errs.length){showErr(errs);return}
+    goStep(idx+1);
+  });
+  if($('#regGoogle'))$('#regGoogle').addEventListener('click',function(){
+    capture(); regDraft.viaGoogle=true;
+    var errs=validate('account');
+    if(errs.length){regDraft.viaGoogle=false;showErr(errs.concat(['Google দিয়ে এগোতে উপরের তথ্যগুলো ঠিক করুন']));return}
+    toast('Google দিয়ে Registration — পরের ধাপে যান');
+    goStep(idx+1);
+  });
+  if($('#regUsePass'))$('#regUsePass').addEventListener('click',function(){
+    capture(); regDraft.viaGoogle=false; renderRegister();
+  });
+  if($('#regSubmit'))$('#regSubmit').addEventListener('click',function(){
+    capture();
+    var order=regSteps();
+    for(var i=0;i<order.length;i++){
+      var errs=validate(order[i].key);
+      if(errs.length){
+        if(i!==idx){regDraft.step=i;renderRegister()}
+        showErr(errs);return;
+      }
+    }
+    var acc={id:uid('AC'),role:S.regRole,name:regDraft.name,email:regDraft.email,mobile:regDraft.mobile,
+      pass:regDraft.viaGoogle?'':regDraft.pass,via:regDraft.viaGoogle?'google':'email',
+      relation:S.regRole==='guardian'?regDraft.relation:'',
+      area:S.regRole==='ghotok'?regDraft.area:'',createdAt:nowTs()};
+    S.accounts.push(acc);S.accountId=acc.id;
+    regDraft={step:0,name:'',email:'',mobile:'',pass:'',pass2:'',relation:'',area:'',viaGoogle:false};
+    S.regRole=null;save();
     currentUser={role:acc.role,no:1,name:acc.name,email:acc.email,accountId:acc.id};
-    applyUser();notify('Approval','Account খোলা হয়েছে','স্বাগতম '+acc.name+'। '+(acc.role==='bride'||acc.role==='groom'?'এবার ১১ ধাপের biodata form সম্পূর্ণ করুন।':'Dashboard থেকে পরিচালিত profile যোগ করুন।'),'profile');
+    applyUser();
+    notify('Approval','Account খোলা হয়েছে','স্বাগতম '+acc.name+'। '+(acc.role==='bride'||acc.role==='groom'?'এবার ১১ ধাপের biodata form সম্পূর্ণ করুন।':'Dashboard থেকে পরিচালিত profile যোগ করুন।'),'profile');
     toast('Account খোলা হয়েছে — '+acc.name);
     go(acc.role==='guardian'?'guardian':acc.role==='ghotok'?'ghotok':'form');
-  }
-  $('#regSubmit').addEventListener('click',function(){var a=collect(false);if(a)finish(a)});
-  $('#regGoogle').addEventListener('click',function(){
-    if(!S.regRole){toast('Google দিয়ে ঢোকার আগেও ভূমিকা বেছে নিতে হবে');return}
-    var a=collect(true);if(a)finish(a);
   });
 }
+
 /* real account login (demo login still works when fields empty) */
 document.addEventListener('click',function(e){
   if(e.target.closest('#loginBtn')){
