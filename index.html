@@ -245,6 +245,49 @@ th{font-size:12.5px;color:var(--muted);letter-spacing:.04em}
 td code{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--indigo)}
 @media(prefers-color-scheme:dark){td code{color:#c9c3f7}}
 footer{margin-top:30px;color:var(--muted);font-size:13.5px;text-align:center}
+/* ---------- login / user switcher ---------- */
+.switchbar{width:min(392px,94vw);background:var(--panel);border:1.5px solid var(--line);border-radius:18px;
+  padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 26px rgba(43,37,112,.10)}
+.switchbar .who{flex:1;min-width:0;line-height:1.3}
+.switchbar .who small{display:block;color:var(--muted);font-size:12px;font-weight:700}
+.switchbar .who b{font-size:15px}
+.switchbar button{flex:0 0 auto;border:0;border-radius:12px;padding:10px 14px;font-weight:800;font-size:13.5px;
+  background:linear-gradient(120deg,var(--indigo),var(--violet));color:#fff}
+.phone.nonav .bottomnav{display:none}
+.loginhero{text-align:center;padding:18px 6px 6px}
+.loginhero .logo{width:68px;height:68px;flex-basis:68px;border-radius:24px;margin:0 auto 12px}
+.loginhero h3{margin:0;font-size:26px;font-weight:800}
+.loginhero p{margin:4px 0 0;color:#7a76a6;font-size:14px;line-height:1.5}
+.pwwrap{position:relative}
+.pwwrap .input{padding-right:52px}
+.pweye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:var(--lav-soft);
+  color:var(--indigo-deep);border-radius:10px;padding:7px 10px;font-weight:800;font-size:12.5px;min-height:34px}
+.divider{display:flex;align-items:center;gap:12px;color:#a19cc4;font-size:12.5px;font-weight:700;margin:16px 0}
+.divider:before,.divider:after{content:"";flex:1;height:1px;background:#e4e0f7}
+.btn.google{background:#fff;color:var(--indigo-ink);border:1.5px solid #e4e0f7;box-shadow:0 6px 16px rgba(43,37,112,.07)}
+.switchcard{background:var(--lav-bg);border:1.5px dashed #b9b1ec;border-radius:20px;padding:15px;margin:18px 0 14px}
+.switchcard h4{margin:0 0 3px;font-size:15.5px;font-weight:800;color:var(--indigo-deep)}
+.switchcard p{margin:0 0 12px;color:#7a76a6;font-size:12.8px;line-height:1.45}
+.switchrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:stretch}
+.switchrow .select{min-height:50px;font-weight:700}
+.testbtn{border:0;border-radius:14px;padding:0 15px;font-weight:800;font-size:14px;color:#fff;min-height:50px;
+  background:linear-gradient(130deg,var(--violet),var(--rose));box-shadow:0 10px 20px rgba(124,108,240,.32);white-space:nowrap}
+.testbtn:active{transform:scale(.97)}
+.loginpreview{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #efeafd;border-radius:15px;
+  padding:10px 12px;margin-top:11px;line-height:1.3}
+.loginpreview b{font-size:14.5px;display:block}
+.loginpreview span{font-size:12.5px;color:#8a85b8}
+.usercard{display:flex;align-items:center;gap:13px}
+.usercard .avatar{width:52px;height:52px;flex-basis:52px;font-size:19px}
+.usercard h4{margin:0}
+.usercard p{margin:1px 0 0}
+.btn.danger{background:#fff;color:#c93a6b;border:1.5px solid #f6c3d4;box-shadow:none}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:13px}
+.statcard{background:#fff;border:1px solid #efeafd;border-radius:20px;padding:15px;box-shadow:0 8px 22px rgba(43,37,112,.06)}
+.statcard b{font-size:25px;font-weight:800;color:var(--indigo);display:block;line-height:1.1}
+.statcard span{font-size:13px;color:#7a76a6;font-weight:700}
+.greeting{margin:0 2px 13px;color:#6b6794;font-size:14px;font-weight:600}
+.greeting b{color:var(--indigo-deep)}
 </style>
 </head>
 <body>
@@ -254,8 +297,9 @@ footer{margin-top:30px;color:var(--muted);font-size:13.5px;text-align:center}
     <div>
       <h1>Dream Marriage <span class="grad">Mobile App</span> — Design</h1>
       <p>তোমার দেওয়া reference-এর layout sense ধরে, কিন্তু Dream Marriage-এর নিজের indigo / lavender রঙে।
-         নিচের ফোনটা live prototype — screen বদলাও, chip, Filters, নিচের navigation সব টিপে দেখো।
-         Flutter development পরে, এটা তার design blueprint।</p>
+         ফোনটা শুরু হবে <b>Login screen</b> দিয়ে — সেখানে role বেছে (Bride / Groom / Guardian / ঘটক / Admin)
+         <b>টেস্ট ডেটা</b> বোতামে ১, ২, ৩ বদলে Login করলেই সেই user হিসেবে app দেখা যাবে।
+         User বদলাতে Profile থেকে <b>Logout</b> করলেই আবার Login screen আসবে।</p>
     </div>
     <div class="badges">
       <span class="badge"><i></i>Flutter · Android + iOS</span>
@@ -269,13 +313,20 @@ footer{margin-top:30px;color:var(--muted);font-size:13.5px;text-align:center}
     <!-- screen picker -->
     <nav class="panel screenlist" aria-label="Screens">
       <h2>Screens</h2>
-      <p class="sub">একটা screen বেছে নাও — ফোনে সেটাই খুলবে। ফোনের ভেতরের button দিয়েও ঘোরা যায়।</p>
+      <p class="sub">একটা screen বেছে নাও — ফোনে সেটাই খুলবে। User বদলানোর জায়গা <b>Login</b> screen-এ; Admin বেছে Login করলে Admin Dashboard খুলবে।</p>
       <div id="screenBtns"></div>
     </nav>
 
     <!-- phone -->
     <div class="phonezone">
-      <div class="phone" id="phone">
+      <div class="switchbar" aria-label="Current demo user">
+        <div class="who">
+          <small>এখন ফোনে দেখছেন</small>
+          <b id="switchWho">Login করা নেই</b>
+        </div>
+        <button id="switchBtn" type="button">Login / User বদলান</button>
+      </div>
+      <div class="phone nonav" id="phone">
         <div class="notch"></div>
         <div class="statusbar">
           <span>9:41</span>
@@ -286,8 +337,60 @@ footer{margin-top:30px;color:var(--muted);font-size:13.5px;text-align:center}
           </span>
         </div>
 
+        <!-- ============ LOGIN ============ -->
+        <section class="screen on" data-screen="login">
+          <div class="loginhero">
+            <div class="logo" aria-hidden="true">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none"><path d="M6 3h8l4 4v14H6z" fill="#fff" opacity=".92"/><path d="M14 3v4h4" fill="#c9c3f7"/><path d="M12 17.6s-3.1-1.9-3.1-3.9c0-1.1.8-1.9 1.8-1.9.5 0 1 .3 1.3.7.3-.4.8-.7 1.3-.7 1 0 1.8.8 1.8 1.9 0 2-3.1 3.9-3.1 3.9Z" fill="#e5638c"/></svg>
+            </div>
+            <h3>আসসালামু আলাইকুম</h3>
+            <p>Dream Marriage-এ Login করুন<br>Halal · Trusted · Harmonious</p>
+          </div>
+
+          <div class="switchcard">
+            <h4>Demo user বদলান</h4>
+            <p>কোন user type হিসেবে দেখতে চান বেছে নিন। <b>টেস্ট ডেটা</b> বোতাম টিপলেই ১ → ২ → ৩ বদলাবে। Admin বেছে Login করলে Admin Dashboard খুলবে।</p>
+            <div class="switchrow">
+              <select class="select" id="roleSelect" aria-label="User type বেছে নিন">
+                <option value="bride">Bride · পাত্রী</option>
+                <option value="groom" selected>Groom · পাত্র</option>
+                <option value="guardian">Guardian · অভিভাবক</option>
+                <option value="ghotok">ঘটক · Matchmaker</option>
+                <option value="admin">Admin · অ্যাডমিন</option>
+              </select>
+              <button class="testbtn" id="testDataBtn" type="button">টেস্ট ডেটা ১</button>
+            </div>
+            <div class="loginpreview">
+              <span class="avatar" id="previewAvatar">পা</span>
+              <span><b id="previewName">পাত্র · টেস্ট ডেটা ১</b><span id="previewMeta">ঢাকা · Verified</span></span>
+              <span class="tag" id="previewTag" style="margin-left:auto">Groom</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="loginEmail">Email / Mobile number</label>
+            <input class="input" id="loginEmail" type="text" placeholder="আপনার email বা mobile number" autocomplete="username">
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <div class="pwwrap">
+              <input class="input" id="loginPassword" type="password" placeholder="Password দিন" autocomplete="current-password">
+              <button class="pweye" id="pwEye" type="button">দেখুন</button>
+            </div>
+          </div>
+          <button class="btn" id="loginBtn" type="button">এই user হিসেবে Login করুন</button>
+          <p style="text-align:center;color:#a19cc4;font-size:12.5px;font-weight:700;margin:9px 0 0">Design prototype — email/password না দিলেও Login টিপলেই ঢুকবে।</p>
+          <div class="divider">অথবা</div>
+          <button class="btn google" id="googleBtn" type="button">
+            <svg width="19" height="19" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5.1 5.1 0 0 1-2.2 3.3v2.8h3.6c2.1-2 3.3-4.9 3.3-8.1Z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.6l-3.6-2.8c-1 .7-2.3 1.1-3.7 1.1-2.8 0-5.2-1.9-6.1-4.5H2.2v2.9A11 11 0 0 0 12 23Z"/><path fill="#FBBC05" d="M5.9 14.2a6.6 6.6 0 0 1 0-4.4V6.9H2.2a11 11 0 0 0 0 10.2l3.7-2.9Z"/><path fill="#EA4335" d="M12 5.3c1.7 0 3.2.6 4.4 1.7l3.3-3.3A11 11 0 0 0 2.2 6.9l3.7 2.9C6.8 7.2 9.2 5.3 12 5.3Z"/></svg>
+            Google দিয়ে Login
+          </button>
+          <p style="text-align:center;color:#7a76a6;font-size:13.5px;margin:16px 0 0">Google দিয়ে ঢুকলেও উপরে আগে user type বেছে নিতে হবে।</p>
+          <button class="btn ghost" data-go="register" style="margin-top:12px">নতুন account খুলুন · Registration</button>
+        </section>
+
         <!-- ============ HOME ============ -->
-        <section class="screen on" data-screen="home">
+        <section class="screen" data-screen="home">
           <div class="apphead">
             <div class="logo" aria-hidden="true">
               <svg width="27" height="27" viewBox="0 0 24 24" fill="none"><path d="M6 3h8l4 4v14H6z" fill="#fff" opacity=".92"/><path d="M14 3v4h4" fill="#c9c3f7"/><path d="M12 17.6s-3.1-1.9-3.1-3.9c0-1.1.8-1.9 1.8-1.9.5 0 1 .3 1.3.7.3-.4.8-.7 1.3-.7 1 0 1.8.8 1.8 1.9 0 2-3.1 3.9-3.1 3.9Z" fill="#e5638c"/></svg>
@@ -297,8 +400,9 @@ footer{margin-top:30px;color:var(--muted);font-size:13.5px;text-align:center}
               <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.2 0 2.2-1 2.2-2.2H9.8C9.8 21 10.8 22 12 22Zm6.3-5.5v-.9c0-3.9-1.6-6.3-4.4-7.4V6.6a1.9 1.9 0 1 0-3.8 0v1.6C7.3 9.3 5.7 11.7 5.7 15.6v.9L4 18.4v1.1h16v-1.1l-1.7-1.9Z"/></svg>
               <span class="nb">3</span>
             </button>
-            <button class="avatar" data-go="profile" aria-label="My profile" style="border:2px solid #fff">হা</button>
+            <button class="avatar" id="homeAvatar" data-go="profile" aria-label="My profile" style="border:2px solid #fff">পা</button>
           </div>
+          <p class="greeting" id="homeGreeting">আসসালামু আলাইকুম, <b>পাত্র · টেস্ট ডেটা ১</b></p>
 
           <div class="filterrow">
             <div class="rule"></div>
@@ -444,6 +548,14 @@ footer{margin-top:30px;color:var(--muted);font-size:13.5px;text-align:center}
             <button class="backbtn" data-go="home" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
             <h3 data-en="My profile" data-bn="আমার প্রোফাইল">My profile</h3>
           </div>
+          <div class="card usercard">
+            <span class="avatar" id="profileAvatar">পা</span>
+            <div style="flex:1;min-width:0">
+              <h4 id="profileName">পাত্র · টেস্ট ডেটা ১</h4>
+              <p id="profileMeta">Groom · ঢাকা · Verified</p>
+            </div>
+            <span class="tag" id="profileRoleTag">Groom</span>
+          </div>
           <div class="card ringwrap">
             <svg class="progress" viewBox="0 0 80 80">
               <circle cx="40" cy="40" r="34" fill="none" stroke="#e9e6fb" stroke-width="9"/>
@@ -453,12 +565,13 @@ footer{margin-top:30px;color:var(--muted);font-size:13.5px;text-align:center}
               <text x="40" y="46" text-anchor="middle" font-size="17" font-weight="800" fill="#211d52" font-family="Baloo Da 2">৮০%</text>
             </svg>
             <div>
-              <h4 style="margin:0">Biodata প্রায় সম্পূর্ণ</h4>
-              <p>ছবি বাকি আছে — ছবি না দিলে profile খুঁজে পাওয়া যাবে না, আর আগ্রহও প্রকাশ করা যাবে না।</p>
-              <button class="pill on" style="margin-top:9px" data-toast="Photo upload খুলবে (app-এ)">ছবি যোগ করুন</button>
+              <h4 style="margin:0" id="profileCardTitle">Biodata প্রায় সম্পূর্ণ</h4>
+              <p id="profileCardDesc">ছবি বাকি আছে — ছবি না দিলে profile খুঁজে পাওয়া যাবে না, আর আগ্রহও প্রকাশ করা যাবে না।</p>
+              <button class="pill on" id="profileCardBtn" style="margin-top:9px">ছবি যোগ করুন</button>
             </div>
           </div>
           <div class="card" style="padding:6px 17px">
+            <button class="menurow" id="adminEntry" data-go="admin" style="display:none">Admin Dashboard<small>Approval, user, notice ও service পরিচালনা</small><span class="tag" style="margin-left:auto">Admin</span></button>
             <button class="menurow" data-go="biodata">আমার biodata দেখুন<small>অন্যরা যেভাবে দেখে</small><span class="chev">›</span></button>
             <button class="menurow" data-toast="Admin approval: অপেক্ষমাণ">Approval status<small>সম্পূর্ণ profile + admin অনুমোদনের পরই দৃশ্যমান</small><span class="tag" style="margin-left:auto">Pending</span></button>
             <button class="menurow" data-go="search">Saved filters<small>নতুন match এলে notification</small><span class="chev">›</span></button>
@@ -466,6 +579,43 @@ footer{margin-top:30px;color:var(--muted);font-size:13.5px;text-align:center}
             <button class="menurow" id="langRow">ভাষা / Language<small id="langNow">এখন: English + বাংলা মিশ্র</small><span class="tag" style="margin-left:auto" id="langTag">বাংলা</span></button>
           </div>
           <button class="btn ghost" data-go="register">নতুন registration flow দেখুন</button>
+          <button class="btn ghost" id="switchUserBtn" type="button" style="margin-top:10px">User বদলান — অন্য role হিসেবে দেখুন</button>
+          <button class="btn danger" id="logoutBtn" type="button" style="margin-top:10px">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3M16 17l5-5-5-5M21 12H9"/></svg>
+            Logout করুন
+          </button>
+          <p style="text-align:center;color:#a19cc4;font-size:12.5px;font-weight:700;margin:9px 0 0">Logout করলেই Login screen আসবে — সেখান থেকে Admin বা অন্য user type বেছে আবার ঢুকুন।</p>
+        </section>
+
+        <!-- ============ ADMIN ============ -->
+        <section class="screen" data-screen="admin">
+          <div class="backrow">
+            <button class="backbtn" data-go="profile" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <h3>Admin Dashboard</h3>
+            <span class="tag">Admin</span>
+          </div>
+          <div class="card usercard" style="background:linear-gradient(140deg,var(--indigo-deep),var(--indigo));border:0;color:#fff">
+            <span class="avatar" id="adminAvatar">অ্যা</span>
+            <div style="flex:1;min-width:0">
+              <h4 id="adminName" style="color:#fff">অ্যাডমিন · টেস্ট ডেটা ১</h4>
+              <p id="adminMeta" style="color:#d8d3ff">সব user type পরিচালনার দায়িত্বে</p>
+            </div>
+          </div>
+          <div class="statgrid">
+            <div class="statcard"><b>১২</b><span>Approval অপেক্ষমাণ biodata</span></div>
+            <div class="statcard"><b>১,২৪০</b><span>মোট verified biodata</span></div>
+            <div class="statcard"><b>৩৮</b><span>আজকের নতুন registration</span></div>
+            <div class="statcard"><b>৭</b><span>Special service booking</span></div>
+          </div>
+          <div class="card" style="padding:6px 17px">
+            <button class="menurow" data-toast="Approval queue app-এ খুলবে">Biodata approval queue<small>সম্পূর্ণ profile যাচাই করে অনুমোদন</small><span class="tag rose" style="margin-left:auto">১২</span></button>
+            <button class="menurow" data-toast="User তালিকা app-এ খুলবে">User পরিচালনা<small>Bride · Groom · Guardian · ঘটক</small><span class="chev">›</span></button>
+            <button class="menurow" data-toast="Notice লেখার screen app-এ খুলবে">Notice পাঠান<small>সবার Home feed-এ দেখা যাবে</small><span class="chev">›</span></button>
+            <button class="menurow" data-go="services">Special services<small>Verification · Coordination · Event</small><span class="chev">›</span></button>
+            <button class="menurow" data-toast="Report app-এ খুলবে">Reports<small>Registration, match ও service হিসাব</small><span class="chev">›</span></button>
+          </div>
+          <button class="btn ghost" data-go="home">User-দের Home যেভাবে দেখায় দেখুন</button>
+          <button class="btn danger" id="adminLogoutBtn" type="button" style="margin-top:10px">Logout করে অন্য user হিসেবে দেখুন</button>
         </section>
 
         <!-- ============ REGISTER ============ -->
@@ -480,6 +630,7 @@ footer{margin-top:30px;color:var(--muted);font-size:13.5px;text-align:center}
           <button class="btn" data-toast="ধাপ ১: ব্যক্তিগত তথ্য (app-এ)">পরের ধাপ</button>
           <div class="stepdots"><i class="on"></i><i></i><i></i><i></i></div>
           <p style="text-align:center;color:#a19cc4;font-size:12.5px;font-weight:700;margin:8px 0 0">Biodata মাত্র ৪টি ছোট ধাপে</p>
+          <button class="btn ghost" data-go="login" style="margin-top:14px">আগে থেকেই account আছে? Login করুন</button>
         </section>
 
         <!-- ============ POLICY ============ -->
@@ -542,12 +693,12 @@ footer{margin-top:30px;color:var(--muted);font-size:13.5px;text-align:center}
             <button class="menurow" data-go="register">Biodata তৈরি / সম্পূর্ণ করুন<span class="chev">›</span></button>
             <button class="menurow" data-go="search">নতুন করে খুঁজুন<span class="chev">›</span></button>
             <button class="menurow" data-go="services">সার্ভিস বুক করুন<span class="chev">›</span></button>
-            <button class="menurow" data-toast="Notice পোস্ট শুধু admin-এর জন্য">Notice দিন (admin)<span class="chev">›</span></button>
+            <button class="menurow" id="noticeRow">Notice দিন (admin)<span class="chev">›</span></button>
           </div>
         </div>
         <div class="toast" id="toast"></div>
       </div>
-      <p class="caption" id="caption"><b>Home</b> — reference layout-ই, শুধু sage/gold বদলে আমাদের indigo/lavender।</p>
+      <p class="caption" id="caption"><b>Login</b> — role বেছে টেস্ট ডেটা ১, ২, ৩ বদলে সেই user হিসেবে ঢুকুন; Admin বাছলে Admin Dashboard খুলবে।</p>
     </div>
 
     <!-- design notes -->
@@ -565,6 +716,7 @@ footer{margin-top:30px;color:var(--muted);font-size:13.5px;text-align:center}
       <div class="note"><b>Typography — Baloo Da 2</b><span>Website-এর মতোই পুরো app-এ একটাই font; বাংলা ও English দুটোই সুন্দর বসে।</span></div>
       <div class="note"><b>Shape language</b><span>বড় rounded card (22–26px), pill chip, নরম lavender shadow — reference-এর মতোই শান্ত, বিশ্বাসযোগ্য ভাব।</span></div>
       <div class="note"><b>ছবির নীতি</b><span>মুখের ছবি নয় — faceless illustration ও icon medallion। ছবি শুধু নীতিমালার সম্মতির ধাপে।</span></div>
+      <div class="note"><b>Login ও user বদলানো</b><span>Login screen-এ role dropdown (Bride/Groom/Guardian/ঘটক/Admin) + টেস্ট ডেটা ১,২,৩ বোতাম। Profile থেকে Logout করলেই Login screen ফিরে আসে; Admin হিসেবে ঢুকলে Admin Dashboard খোলে, বাকিদের Home/Profile তাদের role অনুযায়ী বদলায়।</span></div>
       <div class="note"><b>Navigation</b><span>নিচে ৫টি: Home · Services · মাঝখানে বড় + · Messages · Profile (badge সহ) — reference অনুযায়ী।</span></div>
       <div class="note"><b>Android + iOS</b><span>একই Flutter codebase; iOS-এ safe-area ও home indicator, Android-এ Material ripple ও back gesture — design এক, আচরণ platform অনুযায়ী।</span></div>
     </aside>
@@ -606,7 +758,7 @@ footer{margin-top:30px;color:var(--muted);font-size:13.5px;text-align:center}
     </div>
   </section>
 
-  <footer>Dream Marriage mobile design · Flutter development পরে শুরু হবে — আগে এই design-টা তোমার চোখে ঠিক আছে কিনা দেখে নাও।</footer>
+  <footer>Dream Marriage mobile design · User বদলাতে: Profile → Logout → Login screen-এ role ও টেস্ট ডেটা বেছে আবার Login। Flutter development পরে শুরু হবে।</footer>
 </div>
 
 <script>
@@ -615,14 +767,16 @@ var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelect
 
 /* ---------- data ---------- */
 var SCREENS=[
- {id:'home',n:'1',t:'Home',d:'Feed, services strip, chips',cap:'<b>Home</b> — reference layout-ই, শুধু sage/gold বদলে আমাদের indigo/lavender।'},
- {id:'search',n:'2',t:'Search / Filters',d:'পাত্র-পাত্রী খোঁজ, saved filter',cap:'<b>Search</b> — website-এর filter flow-ই mobile-এ সহজ করে; pill আর slider দিয়ে দ্রুত বাছাই।'},
- {id:'biodata',n:'3',t:'Biodata detail',d:'Stage lock, verified badge',cap:'<b>Biodata</b> — মুখের ছবি ছাড়া, নীতিমালার ধাপ অনুযায়ী তথ্য lock/unlock।'},
- {id:'services',n:'4',t:'Special services',d:'Verification, coordination, events',cap:'<b>Services</b> — তোমার PDF-এর তিনটি বিশেষ সার্ভিসই app-এর ভেতরে booking flow সহ।'},
- {id:'messages',n:'5',t:'Messages',d:'সম্মতির পর chat',cap:'<b>Messages</b> — chat খোলে দুই পক্ষের আগ্রহ ও অভিভাবকের সম্মতির পরেই।'},
- {id:'profile',n:'6',t:'My profile',d:'Completion, approval, ভাষা',cap:'<b>Profile</b> — biodata কতটা সম্পূর্ণ, approval কোথায়, ভাষা বদল — সব এক জায়গায়।'},
- {id:'register',n:'7',t:'Registration',d:'Bride / Groom / Guardian / ঘটক',cap:'<b>Registration</b> — আগে ভূমিকা, তারপর ৪টি ছোট ধাপে biodata। Google দিয়েও একই নিয়ম।'},
- {id:'policy',n:'8',t:'নীতিমালা',d:'তথ্য প্রকাশের ৫ ধাপ',cap:'<b>নীতিমালা</b> — কোন ধাপে কী তথ্য খোলে, timeline আকারে পরিষ্কার করে।'}
+ {id:'login',n:'1',t:'Login / User বদলান',d:'Role dropdown + টেস্ট ডেটা ১,২,৩',cap:'<b>Login</b> — role বেছে টেস্ট ডেটা ১, ২, ৩ বদলে সেই user হিসেবে ঢুকুন; Admin বাছলে Admin Dashboard খুলবে।'},
+ {id:'home',n:'2',t:'Home',d:'Feed, services strip, chips',cap:'<b>Home</b> — reference layout-ই, শুধু sage/gold বদলে আমাদের indigo/lavender। উপরে দেখা যাবে এখন কোন user হিসেবে আছেন।'},
+ {id:'search',n:'3',t:'Search / Filters',d:'পাত্র-পাত্রী খোঁজ, saved filter',cap:'<b>Search</b> — website-এর filter flow-ই mobile-এ সহজ করে; pill আর slider দিয়ে দ্রুত বাছাই।'},
+ {id:'biodata',n:'4',t:'Biodata detail',d:'Stage lock, verified badge',cap:'<b>Biodata</b> — মুখের ছবি ছাড়া, নীতিমালার ধাপ অনুযায়ী তথ্য lock/unlock।'},
+ {id:'services',n:'5',t:'Special services',d:'Verification, coordination, events',cap:'<b>Services</b> — তোমার PDF-এর তিনটি বিশেষ সার্ভিসই app-এর ভেতরে booking flow সহ।'},
+ {id:'messages',n:'6',t:'Messages',d:'সম্মতির পর chat',cap:'<b>Messages</b> — chat খোলে দুই পক্ষের আগ্রহ ও অভিভাবকের সম্মতির পরেই।'},
+ {id:'profile',n:'7',t:'My profile + Logout',d:'Completion, approval, user বদলানো',cap:'<b>Profile</b> — এখন কোন user আছেন, biodata কতটা সম্পূর্ণ, আর নিচে <b>Logout</b> — Logout করলেই Login screen থেকে অন্য role বেছে ঢোকা যাবে।'},
+ {id:'admin',n:'8',t:'Admin Dashboard',d:'শুধু Admin হিসেবে Login করলে',cap:'<b>Admin Dashboard</b> — Login screen-এ Admin বেছে ঢুকলেই এই view; approval queue, user পরিচালনা, notice এখান থেকে।'},
+ {id:'register',n:'9',t:'Registration',d:'Bride / Groom / Guardian / ঘটক',cap:'<b>Registration</b> — আগে ভূমিকা, তারপর ৪টি ছোট ধাপে biodata। Google দিয়েও একই নিয়ম।'},
+ {id:'policy',n:'10',t:'নীতিমালা',d:'তথ্য প্রকাশের ৫ ধাপ',cap:'<b>নীতিমালা</b> — কোন ধাপে কী তথ্য খোলে, timeline আকারে পরিষ্কার করে।'}
 ];
 var CHECK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4338ca" stroke-width="3.2" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
 var SERVICES_STRIP=['Verification','Biodata Writing','Profile Matching','Media','Counselling','Courses'];
@@ -666,7 +820,7 @@ var POLICY=[
 
 /* ---------- build dynamic bits ---------- */
 $('#screenBtns').innerHTML=SCREENS.map(function(s){
-  return '<button class="sbtn'+(s.id==='home'?' on':'')+'" data-go="'+s.id+'"><span class="n">'+s.n+'</span><span>'+s.t+'<small>'+s.d+'</small></span></button>';
+  return '<button class="sbtn'+(s.id==='login'?' on':'')+'" data-go="'+s.id+'"><span class="n">'+s.n+'</span><span>'+s.t+'<small>'+s.d+'</small></span></button>';
 }).join('');
 $('#svcStrip').innerHTML=SERVICES_STRIP.map(function(s){return '<span>'+CHECK+s+'</span>'}).join('');
 $('#feedChips').innerHTML=CHIPS.map(function(c,i){
@@ -702,11 +856,20 @@ $('#policyTl').innerHTML=POLICY.map(function(p,i){
 
 /* ---------- navigation ---------- */
 var BNAV={home:'home',services:'services',messages:'messages',profile:'profile',
-  search:'home',biodata:'home',register:'profile',policy:'profile'};
+  search:'home',biodata:'home',register:'profile',policy:'profile',admin:'profile',login:null};
 function go(id){
+  if(id==='admin'&&(!currentUser||currentUser.role!=='admin')){
+    $('#roleSelect').value='admin'; updateLoginPreview();
+    toast('Admin দেখতে আগে Admin বেছে Login করুন');
+    id='login';
+  }else if(id==='profile'&&!currentUser){
+    toast('Profile দেখতে আগে Login করুন');
+    id='login';
+  }
   $$('.screen').forEach(function(s){s.classList.toggle('on',s.dataset.screen===id);if(s.dataset.screen===id)s.scrollTop=0});
   $$('.sbtn').forEach(function(b){b.classList.toggle('on',b.dataset.go===id)});
   $$('.bnav').forEach(function(b){b.classList.toggle('on',b.dataset.go===BNAV[id])});
+  $('#phone').classList.toggle('nonav',id==='login');
   var sc=SCREENS.filter(function(s){return s.id===id})[0];
   if(sc)$('#caption').innerHTML=sc.cap;
   closeSheets();
@@ -762,6 +925,106 @@ $('#roles').addEventListener('click',function(e){
   $$('.role').forEach(function(x){x.classList.remove('on')}); r.classList.add('on');
   $('#roleNote').innerHTML='<p>'+ROLES[+r.dataset.role].note+'</p>';
 });
+
+/* ---------- login / demo user switcher ---------- */
+var BN=['০','১','২','৩'];
+var DEMO_ROLES={
+  bride:{label:'Bride',short:'পাত্রী',initial:'পা',
+    cardTitle:'Biodata প্রায় সম্পূর্ণ',
+    cardDesc:'ছবি বাকি আছে — ছবি না দিলে profile খুঁজে পাওয়া যাবে না, আর আগ্রহও প্রকাশ করা যাবে না।',
+    cardBtn:'ছবি যোগ করুন'},
+  groom:{label:'Groom',short:'পাত্র',initial:'পা',
+    cardTitle:'Biodata প্রায় সম্পূর্ণ',
+    cardDesc:'ছবি বাকি আছে — ছবি না দিলে profile খুঁজে পাওয়া যাবে না, আর আগ্রহও প্রকাশ করা যাবে না।',
+    cardBtn:'ছবি যোগ করুন'},
+  guardian:{label:'Guardian',short:'অভিভাবক',initial:'অ',
+    cardTitle:'পরিচালিত biodata',
+    cardDesc:'আপনি নিকটাত্মীয়ের biodata পরিচালনা করছেন — দায়িত্ব ও যোগাযোগ আপনার email-এই আসবে।',
+    cardBtn:'Biodata সম্পূর্ণ করুন'},
+  ghotok:{label:'ঘটক',short:'ঘটক',initial:'ঘ',
+    cardTitle:'আপনার পরিচালিত প্রস্তাব',
+    cardDesc:'আপনি দুই পক্ষকে মেলানোর কাজ করছেন — প্রস্তাবের অগ্রগতি এখান থেকে দেখুন।',
+    cardBtn:'প্রস্তাব দেখুন'},
+  admin:{label:'Admin',short:'অ্যাডমিন',initial:'অ্যা',
+    cardTitle:'Admin দায়িত্ব',
+    cardDesc:'Approval queue, user পরিচালনা আর notice — সব Admin Dashboard থেকে।',
+    cardBtn:'Dashboard খুলুন'}
+};
+var TEST_META={1:'ঢাকা · Verified',2:'চট্টগ্রাম · Approval অপেক্ষমাণ',3:'খুলনা · Verified'};
+var currentUser=null, testNo=1;
+function selectedRole(){return $('#roleSelect').value}
+function demoName(role,no){return DEMO_ROLES[role].short+' · টেস্ট ডেটা '+BN[no]}
+function updateLoginPreview(){
+  var role=selectedRole(),meta=DEMO_ROLES[role];
+  $('#testDataBtn').textContent='টেস্ট ডেটা '+BN[testNo];
+  $('#previewAvatar').textContent=meta.initial;
+  $('#previewName').textContent=demoName(role,testNo);
+  $('#previewMeta').textContent=(role==='admin'?'সব user type পরিচালনা':TEST_META[testNo]);
+  $('#previewTag').textContent=meta.label;
+}
+function applyUser(){
+  if(!currentUser){
+    $('#switchWho').textContent='Login করা নেই';
+    $('#switchBtn').textContent='Login / User বদলান';
+    return;
+  }
+  var meta=DEMO_ROLES[currentUser.role],name=demoName(currentUser.role,currentUser.no);
+  $('#switchWho').textContent=name+' ('+meta.label+')';
+  $('#switchBtn').textContent='Logout করে User বদলান';
+  $('#homeAvatar').textContent=meta.initial;
+  $('#homeGreeting').innerHTML='আসসালামু আলাইকুম, <b>'+name+'</b>';
+  $('#profileAvatar').textContent=meta.initial;
+  $('#profileName').textContent=name;
+  $('#profileMeta').textContent=meta.label+' · '+(currentUser.role==='admin'?'সব user type পরিচালনা':TEST_META[currentUser.no]);
+  $('#profileRoleTag').textContent=meta.label;
+  $('#profileCardTitle').textContent=meta.cardTitle;
+  $('#profileCardDesc').textContent=meta.cardDesc;
+  $('#profileCardBtn').textContent=meta.cardBtn;
+  $('#adminEntry').style.display=(currentUser.role==='admin')?'flex':'none';
+  $('#adminAvatar').textContent=meta.initial;
+  $('#adminName').textContent=name;
+}
+function loginAsSelected(via){
+  currentUser={role:selectedRole(),no:testNo};
+  applyUser();
+  toast((via==='google'?'Google দিয়ে ':'')+demoName(currentUser.role,currentUser.no)+' হিসেবে Login হয়েছে');
+  go(currentUser.role==='admin'?'admin':'home');
+}
+function logout(){
+  currentUser=null;
+  applyUser();
+  go('login');
+  toast('Logout হয়েছে — এখন অন্য role বেছে Login করুন');
+}
+$('#roleSelect').addEventListener('change',updateLoginPreview);
+$('#testDataBtn').addEventListener('click',function(){
+  testNo=(testNo%3)+1;
+  updateLoginPreview();
+  toast('টেস্ট ডেটা '+BN[testNo]+' বেছে নেওয়া হয়েছে');
+});
+$('#loginBtn').addEventListener('click',function(){loginAsSelected('email')});
+$('#googleBtn').addEventListener('click',function(){loginAsSelected('google')});
+$('#pwEye').addEventListener('click',function(){
+  var pw=$('#loginPassword'),show=pw.type==='password';
+  pw.type=show?'text':'password';
+  this.textContent=show?'লুকান':'দেখুন';
+});
+$('#logoutBtn').addEventListener('click',logout);
+$('#adminLogoutBtn').addEventListener('click',logout);
+$('#switchUserBtn').addEventListener('click',logout);
+$('#switchBtn').addEventListener('click',function(){
+  if(currentUser)logout();else go('login');
+});
+$('#profileCardBtn').addEventListener('click',function(){
+  if(currentUser&&currentUser.role==='admin')go('admin');
+  else toast('Photo upload খুলবে (app-এ)');
+});
+$('#noticeRow').addEventListener('click',function(){
+  if(currentUser&&currentUser.role==='admin')go('admin');
+  else toast('Notice পোস্ট শুধু admin-এর জন্য — Logout করে Admin হিসেবে Login করুন');
+});
+updateLoginPreview();
+applyUser();
 
 /* ---------- language toggle ---------- */
 var lang='en';
