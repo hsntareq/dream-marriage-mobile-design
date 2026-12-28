@@ -191,6 +191,37 @@ input[type=range]{width:100%;accent-color:var(--indigo);height:36px}
 .msgrow .side{margin-left:auto;text-align:right;flex:0 0 auto}
 .unread{background:var(--indigo);color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;
   border-radius:999px;display:inline-grid;place-items:center;padding:0 5px;margin-top:4px}
+.msgrow:active{transform:scale(.99)}
+/* chat thread (inside the phone) */
+.chat-screen.on{display:flex;flex-direction:column;padding-bottom:12px}
+.chatwho{flex:1;min-width:0;line-height:1.25}
+.chatwho h3{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chatwho span{font-size:12px;color:#8a85b8;font-weight:700}
+.chatlock{display:flex;gap:9px;align-items:flex-start;background:var(--lav-bg);border:1.5px dashed #cfc9ef;
+  border-radius:15px;padding:10px 13px;font-size:12.5px;line-height:1.5;color:#6b6794;margin-bottom:6px}
+.chatlock svg{flex:0 0 auto;margin-top:2px;color:var(--indigo)}
+.chatlock b{color:var(--indigo-deep)}
+.chatlog{flex:1;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:9px;
+  padding:8px 2px 12px;scrollbar-width:none;min-height:0}
+.chatlog::-webkit-scrollbar{display:none}
+.chatday{align-self:center;background:var(--lav-soft);color:var(--indigo-deep);font-size:11.5px;
+  font-weight:800;border-radius:999px;padding:3px 12px;margin:2px 0}
+.bubble{max-width:82%;padding:10px 13px;border-radius:18px;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
+.bubble.them{align-self:flex-start;background:#fff;border:1px solid #efeafd;border-bottom-left-radius:6px;
+  box-shadow:0 5px 14px rgba(43,37,112,.05)}
+.bubble.me{align-self:flex-end;background:linear-gradient(130deg,var(--indigo),var(--violet));color:#fff;
+  border-bottom-right-radius:6px;box-shadow:0 8px 18px rgba(67,56,202,.28)}
+.bubble time{display:block;font-size:11px;margin-top:3px;text-align:right;font-weight:600}
+.bubble.them time{color:#a19cc4}
+.bubble.me time{color:#d8d3ff}
+.chatbar{display:flex;gap:9px;align-items:center;background:#fff;border:1.5px solid #e4e0f7;
+  border-radius:999px;padding:6px 6px 6px 16px;box-shadow:0 10px 24px rgba(43,37,112,.10)}
+.chatbar input{flex:1;min-width:0;border:0;outline:0;font-family:inherit;font-size:15px;
+  background:transparent;color:var(--indigo-ink);min-height:40px}
+.chatbar input::placeholder{color:#a19cc4}
+.sendbtn{flex:0 0 44px;height:44px;border-radius:50%;border:0;color:#fff;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--indigo),var(--violet));box-shadow:0 8px 18px rgba(67,56,202,.35)}
+.sendbtn:active{transform:scale(.93)}
 /* profile */
 .ringwrap{display:flex;align-items:center;gap:16px}
 .progress{width:76px;height:76px;flex:0 0 76px}
@@ -611,6 +642,31 @@ textarea.input{resize:vertical;min-height:74px}
             <p><b style="color:var(--indigo-deep)">সম্মানজনক যোগাযোগ:</b> chat খোলে দুই পক্ষের আগ্রহ ও অভিভাবকের সম্মতির পর — নীতিমালার ধাপ অনুযায়ী।</p>
           </div>
           <div id="msgList"></div>
+          <p style="text-align:center;color:#a19cc4;font-size:12.5px;font-weight:700;margin:4px 0 0">যেকোনো কথোপকথনে ট্যাপ করলেই চ্যাট এখানেই খুলবে।</p>
+        </section>
+
+        <!-- ============ CHAT THREAD ============ -->
+        <section class="screen chat-screen" data-screen="chat">
+          <div class="backrow" style="padding-bottom:10px">
+            <button class="backbtn" data-go="messages" aria-label="মেসেজ তালিকায় ফিরুন"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <span class="medallion m-bride" id="chatAvatar" style="flex-basis:46px;height:46px"></span>
+            <div class="chatwho">
+              <h3 id="chatName">পাত্রীর অভিভাবক</h3>
+              <span id="chatMeta">ধাপ ৩ · সম্মতিতে খোলা</span>
+            </div>
+            <span class="tag" id="chatTag">ধাপ ৩</span>
+          </div>
+          <div class="chatlock">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>
+            <span id="chatLockNote"><b>নীতিমালা:</b> এই chat খুলেছে দুই পক্ষের আগ্রহ ও অভিভাবকের সম্মতির পর। ফোন নম্বর ধাপ ৪-এ, পরিবারের সম্মতির পরেই প্রকাশ পাবে।</span>
+          </div>
+          <div class="chatlog" id="chatLog" aria-live="polite"></div>
+          <form class="chatbar" id="chatForm">
+            <input id="chatInput" type="text" placeholder="মেসেজ লিখুন…" aria-label="মেসেজ লিখুন" autocomplete="off">
+            <button class="sendbtn" type="submit" aria-label="মেসেজ পাঠান">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87l.01 6.53Z"/></svg>
+            </button>
+          </form>
         </section>
 
         <!-- ============ PROFILE ============ -->
@@ -1012,7 +1068,8 @@ var SCREENS=[
  {id:'search',n:'3',t:'Search / Filters',d:'পাত্র-পাত্রী খোঁজ, saved filter',cap:'<b>Search</b> — website-এর filter flow-ই mobile-এ সহজ করে; pill আর slider দিয়ে দ্রুত বাছাই।'},
  {id:'biodata',n:'4',t:'Biodata detail',d:'Stage lock, verified badge',cap:'<b>Biodata</b> — মুখের ছবি ছাড়া, নীতিমালার ধাপ অনুযায়ী তথ্য lock/unlock।'},
  {id:'services',n:'5',t:'Special services',d:'Verification, coordination, events',cap:'<b>Services</b> — তোমার PDF-এর তিনটি বিশেষ সার্ভিসই app-এর ভেতরে booking flow সহ।'},
- {id:'messages',n:'6',t:'Messages',d:'সম্মতির পর chat',cap:'<b>Messages</b> — chat খোলে দুই পক্ষের আগ্রহ ও অভিভাবকের সম্মতির পরেই।'},
+ {id:'messages',n:'6',t:'Messages',d:'তালিকা থেকে চ্যাট খুলুন',cap:'<b>Messages</b> — যেকোনো কথোপকথনে ট্যাপ করলেই পুরো চ্যাট এই ফোনের ভেতরেই খুলবে; chat খোলে দুই পক্ষের আগ্রহ ও অভিভাবকের সম্মতির পরেই।'},
+ {id:'chat',n:'21',t:'Chat thread',d:'মেসেজের ভেতরেই কথোপকথন',cap:'<b>Chat</b> — মেসেজ তালিকা থেকে খোলা কথোপকথন; নিচে লিখে পাঠালেই bubble যোগ হবে, উপরের তীরে তালিকায় ফেরা যাবে।'},
  {id:'profile',n:'7',t:'My profile + Logout',d:'Completion, approval, user বদলানো',cap:'<b>Profile</b> — এখন কোন user আছেন, biodata কতটা সম্পূর্ণ, আর নিচে <b>Logout</b> — Logout করলেই Login screen থেকে অন্য role বেছে ঢোকা যাবে।'},
  {id:'admin',n:'8',t:'Admin Dashboard',d:'শুধু Admin হিসেবে Login করলে',cap:'<b>Admin Dashboard</b> — Login screen-এ Admin বেছে ঢুকলেই এই view; approval queue, user পরিচালনা, notice এখান থেকে।'},
  {id:'register',n:'9',t:'Registration',d:'Bride / Groom / Guardian / ঘটক',cap:'<b>Registration</b> — আগে ভূমিকা, তারপর ১১ ধাপের পূর্ণ biodata form। Google দিয়েও একই নিয়ম।'},
@@ -1050,9 +1107,30 @@ var SVC_LIST=[
  {icon:'tip',cls:'m-tip',t:'০৩ · Event Management',d:'প্রথম সাক্ষাৎ, পারিবারিক আলোচনা, আকদ ব্যবস্থাপনা ও বিশেষ সমন্বয় — পেশাদার ও নিরপেক্ষভাবে।',steps:['First Meeting','Family Discussion','Akd']}
 ];
 var MSGS=[
- {icon:'bride',cls:'m-bride',t:'পাত্রীর অভিভাবক',p:'আসসালামু আলাইকুম, biodata দেখে ভালো লেগেছে…',time:'10:24',unread:2,tag:'ধাপ ৩'},
- {icon:'groom',cls:'m-groom',t:'Dream Marriage Coordination',p:'পরিবারিক আলোচনার সময় ঠিক করা হয়েছে শুক্রবার…',time:'গতকাল',unread:1,tag:'সার্ভিস'},
- {icon:'note',cls:'m-note',t:'Verification Team',p:'যাচাই সম্পন্ন — report আপনার profile-এ যোগ হয়েছে।',time:'সোমবার',unread:0,tag:'Verified'}
+ {icon:'bride',cls:'m-bride',t:'পাত্রীর অভিভাবক',p:'আসসালামু আলাইকুম, biodata দেখে ভালো লেগেছে…',time:'10:24',unread:2,tag:'ধাপ ৩',
+  meta:'ধাপ ৩ · সম্মতিতে খোলা',
+  lock:'<b>নীতিমালা:</b> এই chat খুলেছে দুই পক্ষের আগ্রহ ও অভিভাবকের সম্মতির পর। ফোন নম্বর ধাপ ৪-এ, পরিবারের সম্মতির পরেই প্রকাশ পাবে।',
+  thread:[
+   {from:'them',text:'আসসালামু আলাইকুম। আপনার biodata দেখে আমাদের পরিবারের ভালো লেগেছে।',time:'10:18'},
+   {from:'me',text:'ওয়ালাইকুমুস সালাম। জাযাকাল্লাহু খাইরান — আপনাদের biodata-ও আমরা দেখেছি, আলহামদুলিল্লাহ ভালো লেগেছে।',time:'10:21'},
+   {from:'them',text:'আলহামদুলিল্লাহ। তাহলে পরের ধাপে পরিবারিক আলোচনার জন্য সময় ঠিক করা যায় কি?',time:'10:24'}
+  ]},
+ {icon:'groom',cls:'m-groom',t:'Dream Marriage Coordination',p:'পরিবারিক আলোচনার সময় ঠিক করা হয়েছে শুক্রবার…',time:'গতকাল',unread:1,tag:'সার্ভিস',
+  meta:'Coordination / Mediation সার্ভিস',
+  lock:'<b>নীতিমালা:</b> সমন্বয় সার্ভিসের মাধ্যমে যোগাযোগ হচ্ছে। সরাসরি ফোন নম্বর ধাপ ৪-এ, দুই পরিবারের সম্মতির পরেই দেওয়া হবে।',
+  thread:[
+   {from:'them',text:'আসসালামু আলাইকুম। দুই পক্ষের আগ্রহ নিশ্চিত হয়েছে, আলহামদুলিল্লাহ।',time:'গতকাল 16:02'},
+   {from:'me',text:'ওয়ালাইকুমুস সালাম। পরের ধাপ কী হবে জানাবেন প্লিজ।',time:'গতকাল 16:10'},
+   {from:'them',text:'পরিবারিক আলোচনার সময় ঠিক করা হয়েছে শুক্রবার বিকেল ৪টায়। দুই পরিবারই সম্মতি দিয়েছে।',time:'গতকাল 16:14'}
+  ]},
+ {icon:'note',cls:'m-note',t:'Verification Team',p:'যাচাই সম্পন্ন — report আপনার profile-এ যোগ হয়েছে।',time:'সোমবার',unread:0,tag:'Verified',
+  meta:'Verification সার্ভিস',
+  lock:'<b>নীতিমালা:</b> যাচাইয়ের report শুধু সংশ্লিষ্ট পক্ষই দেখতে পায়; ব্যক্তিগত তথ্য সম্মতির ধাপ ছাড়া প্রকাশ পায় না।',
+  thread:[
+   {from:'them',text:'আসসালামু আলাইকুম। আপনার ঠিকানা ও পরিবারের যাচাই শুরু হয়েছে।',time:'সোমবার 11:05'},
+   {from:'me',text:'ওয়ালাইকুমুস সালাম, ধন্যবাদ। কোনো কাগজপত্র লাগলে জানাবেন।',time:'সোমবার 11:12'},
+   {from:'them',text:'যাচাই সম্পন্ন — report আপনার profile-এ যোগ হয়েছে। এখন biodata-তে Verified badge দেখা যাবে।',time:'সোমবার 15:40'}
+  ]}
 ];
 var ROLES=[
  {icon:'bride',cls:'m-bride',t:'Bride · পাত্রী',d:'নিজের biodata নিজে',note:'<b>পাত্রী:</b> নিজের biodata নিজেই তৈরি করবেন। সম্পূর্ণ profile + admin approval-এর পরই অন্যরা খুঁজে পাবে।'},
@@ -1091,11 +1169,69 @@ $('#svcList').innerHTML=SVC_LIST.map(function(s){
     (s.steps?'<div class="steps3">'+s.steps.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>':'')+
     '<button class="pill on" style="margin-top:11px" data-toast="Booking flow app-এ খুলবে">সার্ভিস নিন</button></div></div>';
 }).join('');
-$('#msgList').innerHTML=MSGS.map(function(m){
-  return '<button class="msgrow" data-toast="Chat app-এ খুলবে"><span class="medallion '+m.cls+'" style="flex-basis:52px;height:52px">'+ICONS[m.icon]+'</span>'+
-    '<span style="min-width:0"><h4>'+m.t+'</h4><p>'+m.p+'</p><span class="tag" style="margin-top:5px;display:inline-block">'+m.tag+'</span></span>'+
-    '<span class="side"><span class="time">'+m.time+'</span>'+(m.unread?'<br><span class="unread">'+m.unread+'</span>':'')+'</span></button>';
-}).join('');
+/* ---------- messages list + in-phone chat thread ---------- */
+var currentChat=0;
+function escHtml(s){return String(s).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+})}
+function renderMsgs(){
+  $('#msgList').innerHTML=MSGS.map(function(m,i){
+    return '<button class="msgrow" data-chat="'+i+'" aria-label="'+escHtml(m.t)+'-এর সাথে চ্যাট খুলুন"><span class="medallion '+m.cls+'" style="flex-basis:52px;height:52px">'+ICONS[m.icon]+'</span>'+
+      '<span style="min-width:0"><h4>'+escHtml(m.t)+'</h4><p>'+escHtml(m.p)+'</p><span class="tag" style="margin-top:5px;display:inline-block">'+escHtml(m.tag)+'</span></span>'+
+      '<span class="side"><span class="time">'+escHtml(m.time)+'</span>'+(m.unread?'<br><span class="unread">'+m.unread+'</span>':'')+'</span></button>';
+  }).join('');
+  $$('#msgList [data-chat]').forEach(function(row){
+    row.addEventListener('click',function(){openChat(+row.dataset.chat)});
+  });
+}
+function bubbleEl(msg){
+  var b=document.createElement('div');
+  b.className='bubble '+(msg.from==='me'?'me':'them');
+  b.appendChild(document.createTextNode(msg.text));
+  var t=document.createElement('time'); t.textContent=msg.time; b.appendChild(t);
+  return b;
+}
+function renderChat(i){
+  var m=MSGS[i];
+  $('#chatAvatar').className='medallion '+m.cls;
+  $('#chatAvatar').style.cssText='flex-basis:46px;height:46px';
+  $('#chatAvatar').innerHTML=ICONS[m.icon];
+  $('#chatName').textContent=m.t;
+  $('#chatMeta').textContent=m.meta;
+  $('#chatTag').textContent=m.tag;
+  $('#chatLockNote').innerHTML=m.lock;
+  var log=$('#chatLog'); log.innerHTML='';
+  var day=document.createElement('span'); day.className='chatday'; day.textContent='কথোপকথন'; log.appendChild(day);
+  m.thread.forEach(function(msg){log.appendChild(bubbleEl(msg))});
+}
+function scrollChat(){
+  var log=$('#chatLog');
+  requestAnimationFrame(function(){log.scrollTop=log.scrollHeight});
+}
+function openChat(i){
+  currentChat=i;
+  MSGS[i].unread=0;
+  renderMsgs();
+  renderChat(i);
+  go('chat');
+  scrollChat();
+}
+renderMsgs();
+renderChat(0);
+$('#chatForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var input=$('#chatInput'),text=input.value.trim();
+  if(!text)return;
+  var msg={from:'me',text:text,time:'এখন'};
+  MSGS[currentChat].thread.push(msg);
+  MSGS[currentChat].p=text;
+  MSGS[currentChat].time='এখন';
+  $('#chatLog').appendChild(bubbleEl(msg));
+  input.value='';
+  renderMsgs();
+  scrollChat();
+  input.focus();
+});
 $('#roles').innerHTML=ROLES.map(function(r,i){
   return '<button class="role'+(i===0?' on':'')+'" data-role="'+i+'"><span class="medallion '+r.cls+'">'+ICONS[r.icon]+'</span><b>'+r.t+'</b><span>'+r.d+'</span></button>';
 }).join('');
@@ -1108,7 +1244,7 @@ $('#policyTl').innerHTML=POLICY.map(function(p,i){
 var BNAV={home:'home',services:'services',messages:'messages',profile:'profile',
   search:'home',biodata:'home',register:'profile',policy:'profile',admin:'profile',login:null,
   form:'profile',filter20:'home',packages:'services',quiz:'home',shortlist:'profile',
-  print:'profile',stories:'home',kazi:'messages',guardian:'profile',ghotok:'profile'};
+  print:'profile',stories:'home',kazi:'messages',guardian:'profile',ghotok:'profile',chat:'messages'};
 function go(id){
   if(id==='admin'&&(!currentUser||currentUser.role!=='admin')){
     $('#roleSelect').value='admin'; updateLoginPreview();
