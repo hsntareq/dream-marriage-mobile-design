@@ -28,7 +28,7 @@ button{font-family:inherit;cursor:pointer;min-height:36px}
 a{color:var(--indigo)}
 .wrap{max-width:1280px;margin:0 auto;padding:28px 20px 64px}
 /* ---------- header ---------- */
-.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 28px;margin-bottom:22px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px 28px;margin-bottom:22px}
 .top h1{font-size:clamp(27px,4vw,38px);line-height:1.12;margin:0;font-weight:700}
 .top h1 .grad{color:var(--indigo)}
 .top p{margin:6px 0 0;color:var(--muted);font-size:16.5px;max-width:640px;line-height:1.45}
@@ -439,18 +439,48 @@ textarea.input{resize:vertical;min-height:74px}
 .gearbtn{width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:1px solid #eceaf3;background:#fff;display:grid;place-items:center;
   color:var(--indigo-deep);box-shadow:0 1px 3px rgba(30,27,75,.06)}
 .resetlink{border:0;background:none;color:var(--indigo);font-weight:700;font-size:13.5px;padding:6px 2px;white-space:nowrap}
+
+/* parity layer */
+.errbox{background:#fdf0f4;border:1px dashed #e5638c;color:#8c2347;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.55;margin-bottom:12px}
+.okbox{background:#eef7ee;border:1px dashed #7db87d;color:#285c28;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.55;margin-bottom:12px}
+.field.invalid .input,.field.invalid .select{border-color:#e5638c;background:#fff7fa}
+.field .req{color:#c93a6b;font-weight:800}
+.field .hint{font-size:12.5px;color:#8b88a3;margin-top:5px;line-height:1.45}
+.agree{display:flex;gap:12px;width:100%;text-align:left;background:#f7f6fb;border:1px solid #ddd8f5;border-radius:14px;padding:13px 14px;margin-bottom:10px;color:inherit}
+.agree .box{flex:0 0 26px;height:26px;border-radius:8px;border:2px solid #cfc9ef;display:grid;place-items:center;color:#fff;font-weight:700;background:#fff}
+.agree.on{border-color:var(--indigo);background:#f4f2fc}
+.agree.on .box{background:var(--indigo);border-color:var(--indigo)}
+.agree b{font-size:14.5px;display:block;color:#2c2947}
+.agree span{font-size:12.8px;color:#6f6c85;line-height:1.55;display:block}
+.agree .ts{color:var(--indigo);font-weight:700}
+.statuspill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;background:var(--lav-soft);color:var(--indigo-deep)}
+.statuspill.approved{background:#e2f2e2;color:#27632a}.statuspill.pending{background:#fdf3d7;color:#8a6100}
+.statuspill.rejected{background:#fdf0f4;color:#a12a52}.statuspill.incomplete{background:#eee;color:#666}
+.minirow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.minirow .pill{padding:7px 12px}
+.repitem{border:1px dashed #d8d2f2;border-radius:14px;padding:12px;margin-bottom:10px;background:#fbfafe}
+.lockcard{background:#f7f6fb;border:1px dashed #d8d2f2;border-radius:16px;padding:18px;text-align:center;margin-bottom:12px}
+.lockcard h4{margin:0 0 6px}.lockcard p{color:#6f6c85;font-size:13.5px;line-height:1.55;margin:0}
+.photobox{border:1.5px dashed #cfc9ef;border-radius:16px;padding:16px;text-align:center;background:#fbfafe;margin-bottom:12px}
+.photobox img{max-width:140px;max-height:140px;border-radius:14px;display:block;margin:0 auto 10px}
+.segyn{display:flex;gap:8px;margin:8px 0 12px}
+.segyn button{flex:1;border:1px solid #e0dcf0;background:#fff;border-radius:12px;padding:10px;font-weight:700;color:#6f6c85}
+.segyn button.on{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.queueitem{border-bottom:1px solid #f0eef6;padding:13px 0}.queueitem:last-child{border-bottom:0}
+input[type=file].input{padding:10px}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header class="top">
-    <div>
+    <div style="flex:0 0 auto"><svg width="72" height="72" viewBox="0 0 100 100" role="img" aria-label="Dream Marriage logo" style="border-radius:22%;display:block"><rect width="100" height="100" rx="18" fill="#F7F4FD"/><path d="M50 84 C34 68 16 56 16 37 C16 24 25 15 36 15 C43 15 48 19 50 24 L50 84 Z" fill="#23227E"/><path d="M20 58 L14 82 L34 72 C28 68 23 63 20 58 Z" fill="#23227E"/><path d="M50 84 C66 68 84 56 84 37 C84 24 75 15 64 15 C57 15 52 19 50 24 L50 84 Z" fill="#D4C0FF"/><path d="M50 74 C40 63 27 54 27 40 C27 31 33 25 40 25 C45 25 49 28 50 31 C51 28 55 25 60 25 C67 25 73 31 73 40 C73 54 60 63 50 74 Z" fill="#FFFFFF"/><circle cx="40" cy="45" r="3.4" fill="#23227E"/><circle cx="50" cy="45" r="3.4" fill="#23227E"/><circle cx="60" cy="45" r="3.4" fill="#23227E"/></svg></div>
+    <div style="flex:1;min-width:260px">
       <h1>Dream Marriage <span class="grad">Mobile App</span> — Design</h1>
       <p>তোমার দেওয়া reference-এর layout sense ধরে, কিন্তু Dream Marriage-এর নিজের indigo / lavender রঙে।
          ফোনটা শুরু হবে <b>Login screen</b> দিয়ে — সেখানে role বেছে (Bride / Groom / Guardian / ঘটক / Admin)
          <b>টেস্ট ডেটা</b> বোতামে ১, ২, ৩ বদলে Login করলেই সেই user হিসেবে app দেখা যাবে।
-         User বদলাতে Profile থেকে <b>Logout</b> করলেই আবার Login screen আসবে। Search results-এ পাত্রী ও পাত্র মিলিয়ে <b>৫০টি টেস্ট ডেটা biodata</b> কার্ড স্ক্রল করে দেখা যাবে; filter বদলালেই সংখ্যা ও তালিকা সরাসরি বদলাবে, যেকোনো কার্ডে ট্যাপ করলেই সেই biodata খুলবে। HTML ভার্সনের সব ফিচারই এখন মোবাইলে আছে — <b>১১ ধাপের biodata form, ২০ ধাপের filter, packages ও custom package, কুফু quiz, shortlist, print/PDF, সফল গল্প ও পরিসংখ্যান, review, কাজী তালিকা, Guardian ও ঘটক dashboard</b> — বাঁয়ের Screens তালিকা থেকে যেকোনোটা খুলুন। <b>Settings</b> পাবেন Profile-এর উপরের ডানদিকের ⚙ gear আইকন থেকে — ভাষা, notification, privacy সব ওখানেই।</p>
+         User বদলাতে Profile থেকে <b>Logout</b> করলেই আবার Login screen আসবে। Search results-এ পাত্রী ও পাত্র মিলিয়ে <b>৫০টি টেস্ট ডেটা biodata</b> কার্ড স্ক্রল করে দেখা যাবে; filter বদলালেই সংখ্যা ও তালিকা সরাসরি বদলাবে, যেকোনো কার্ডে ট্যাপ করলেই সেই biodata খুলবে। HTML ভার্সনের সব ফিচারই এখন মোবাইলে আছে — <b>১১ ধাপের biodata form, ২০ ধাপের filter, packages ও custom package, কুফু quiz, shortlist, print/PDF, সফল গল্প ও পরিসংখ্যান, review, কাজী তালিকা, Guardian ও ঘটক dashboard</b> — বাঁয়ের Screens তালিকা থেকে যেকোনোটা খুলুন। <b>Settings</b> পাবেন Profile-এর উপরের ডানদিকের ⚙ gear আইকন থেকে — ভাষা, notification, privacy সব ওখানেই। <b>সব কাজ এখন এই prototype-এর ভেতরেই কার্যকর</b> — registration, validation, photo/declaration gate, admin approval, ধাপ অনুযায়ী interest/chat/কাজী, special service ও package enquiry, quiz হিসাব — অবস্থা এই browser-এই (localStorage) সংরক্ষিত থাকে, reload করলেও থাকে। <b>তবে এখনো backend নেই, তাই desktop-এর সঙ্গে sync হয় না</b> — একই profile দুই জায়গায় মিলবে backend যুক্ত হলেই।</p>
     </div>
     <div class="badges">
       <span class="badge"><i></i>Flutter · Android + iOS</span>
@@ -492,7 +522,7 @@ textarea.input{resize:vertical;min-height:74px}
         <section class="screen on" data-screen="login">
           <div class="loginhero">
             <div class="logo" aria-hidden="true">
-              <svg width="42" height="42" viewBox="0 0 24 24" fill="none"><path d="M6 3h8l4 4v14H6z" fill="#4338ca"/><path d="M14 3v4h4" fill="#c9c3f7"/><path d="M12 17.6s-3.1-1.9-3.1-3.9c0-1.1.8-1.9 1.8-1.9.5 0 1 .3 1.3.7.3-.4.8-.7 1.3-.7 1 0 1.8.8 1.8 1.9 0 2-3.1 3.9-3.1 3.9Z" fill="#e5638c"/></svg>
+              <svg width="56" height="56" viewBox="0 0 100 100" role="img" aria-label="Dream Marriage logo" style="border-radius:22%;display:block"><rect width="100" height="100" rx="18" fill="#F7F4FD"/><path d="M50 84 C34 68 16 56 16 37 C16 24 25 15 36 15 C43 15 48 19 50 24 L50 84 Z" fill="#23227E"/><path d="M20 58 L14 82 L34 72 C28 68 23 63 20 58 Z" fill="#23227E"/><path d="M50 84 C66 68 84 56 84 37 C84 24 75 15 64 15 C57 15 52 19 50 24 L50 84 Z" fill="#D4C0FF"/><path d="M50 74 C40 63 27 54 27 40 C27 31 33 25 40 25 C45 25 49 28 50 31 C51 28 55 25 60 25 C67 25 73 31 73 40 C73 54 60 63 50 74 Z" fill="#FFFFFF"/><circle cx="40" cy="45" r="3.4" fill="#23227E"/><circle cx="50" cy="45" r="3.4" fill="#23227E"/><circle cx="60" cy="45" r="3.4" fill="#23227E"/></svg>
             </div>
             <h3>আসসালামু আলাইকুম</h3>
             <p>Dream Marriage-এ Login করুন<br>Halal · Trusted · Harmonious</p>
@@ -544,7 +574,7 @@ textarea.input{resize:vertical;min-height:74px}
         <section class="screen" data-screen="home">
           <div class="apphead">
             <div class="logo" aria-hidden="true">
-              <svg width="27" height="27" viewBox="0 0 24 24" fill="none"><path d="M6 3h8l4 4v14H6z" fill="#4338ca"/><path d="M14 3v4h4" fill="#c9c3f7"/><path d="M12 17.6s-3.1-1.9-3.1-3.9c0-1.1.8-1.9 1.8-1.9.5 0 1 .3 1.3.7.3-.4.8-.7 1.3-.7 1 0 1.8.8 1.8 1.9 0 2-3.1 3.9-3.1 3.9Z" fill="#e5638c"/></svg>
+              <svg width="42" height="42" viewBox="0 0 100 100" role="img" aria-label="Dream Marriage logo" style="border-radius:22%;display:block"><rect width="100" height="100" rx="18" fill="#F7F4FD"/><path d="M50 84 C34 68 16 56 16 37 C16 24 25 15 36 15 C43 15 48 19 50 24 L50 84 Z" fill="#23227E"/><path d="M20 58 L14 82 L34 72 C28 68 23 63 20 58 Z" fill="#23227E"/><path d="M50 84 C66 68 84 56 84 37 C84 24 75 15 64 15 C57 15 52 19 50 24 L50 84 Z" fill="#D4C0FF"/><path d="M50 74 C40 63 27 54 27 40 C27 31 33 25 40 25 C45 25 49 28 50 31 C51 28 55 25 60 25 C67 25 73 31 73 40 C73 54 60 63 50 74 Z" fill="#FFFFFF"/><circle cx="40" cy="45" r="3.4" fill="#23227E"/><circle cx="50" cy="45" r="3.4" fill="#23227E"/><circle cx="60" cy="45" r="3.4" fill="#23227E"/></svg>
             </div>
             <div class="brand"><b>Dream <em>Marriage</em></b><span>Halal · Trusted · Harmonious</span></div>
             <button class="iconbtn" id="bellBtn" data-go="notifications" aria-label="Notifications খুলুন">
@@ -719,7 +749,7 @@ textarea.input{resize:vertical;min-height:74px}
             <h3 data-en="Messages" data-bn="মেসেজ">Messages</h3>
           </div>
           <div class="card" style="background:var(--lav-bg);border-style:dashed">
-            <p><b style="color:var(--indigo-deep)">সম্মানজনক যোগাযোগ:</b> chat খোলে দুই পক্ষের আগ্রহ ও অভিভাবকের সম্মতির পর — নীতিমালার ধাপ অনুযায়ী।</p>
+            <p><b style="color:var(--indigo-deep)">সম্মানজনক যোগাযোগ:</b> chat খোলে দুই পক্ষের আগ্রহ ও অভিভাবকের সম্মতির পর (ধাপ ৩) — নীতিমালার ধাপ অনুযায়ী। নিচের প্রথম কথোপকথনটি আগে থেকে ধাপ ৩-এ পৌঁছানো একটি আলাদা টেস্ট ডেটা উদাহরণ; নতুন biodata-র chat ধাপ ৩-এর আগে lock থাকবে।</p>
           </div>
           <div id="msgList"></div>
           <p style="text-align:center;color:#a19cc4;font-size:12.5px;font-weight:700;margin:4px 0 0">যেকোনো কথোপকথনে ট্যাপ করলেই চ্যাট এখানেই খুলবে।</p>
@@ -1286,7 +1316,7 @@ var SVC_LIST=[
  {icon:'tip',cls:'m-tip',t:'০৩ · Event Management',d:'প্রথম সাক্ষাৎ, পারিবারিক আলোচনা, আকদ ব্যবস্থাপনা ও বিশেষ সমন্বয় — পেশাদার ও নিরপেক্ষভাবে।',steps:['First Meeting','Family Discussion','Akd']}
 ];
 var MSGS=[
- {icon:'bride',cls:'m-bride',t:'পাত্রীর অভিভাবক',p:'আসসালামু আলাইকুম, biodata দেখে ভালো লেগেছে…',time:'10:24',unread:2,tag:'ধাপ ৩',
+ {icon:'bride',cls:'m-bride',t:'পাত্রীর অভিভাবক (ধাপ ৩ · টেস্ট ডেটা)',p:'আসসালামু আলাইকুম, biodata দেখে ভালো লেগেছে…',time:'10:24',unread:2,tag:'ধাপ ৩',
   meta:'ধাপ ৩ · সম্মতিতে খোলা',
   lock:'<b>নীতিমালা:</b> এই chat খুলেছে দুই পক্ষের আগ্রহ ও অভিভাবকের সম্মতির পর। ফোন নম্বর ধাপ ৪-এ, পরিবারের সম্মতির পরেই প্রকাশ পাবে।',
   thread:[
@@ -2273,5 +2303,1234 @@ $('#langSeg').addEventListener('click',function(e){
   var b=e.target.closest('[data-lang]'); if(b&&b.dataset.lang!==lang)setLang(b.dataset.lang);
 });
 </script>
+<script>
+/* ================= PARITY LAYER: working prototype state =================
+   All state lives in this browser (localStorage). No backend yet, so
+   nothing syncs with desktop until a backend is connected. */
+(function(){
+var LS='dm-parity-v1';
+function defState(){return {
+  accounts:[],accountId:null,
+  form:{step:0,values:{},repeaters:{education:[{}],siblings:[{}],profession:[{}]},
+        photo:{has:false,name:'',test:false},errors:[]},
+  own:{status:'incomplete',complete:false,submittedAt:null,decidedAt:null,reason:'',profileId:null},
+  profileStatus:{},interests:{'DM-1077':{state:'received',stage:2,at:null}},
+  managed:[
+    {id:'MG-1',owner:'guardian-1',role:'guardian',name:'পরিচালিত পাত্রী · টেস্ট ডেটা ১',gender:'bride',relation:'মেয়ে',contact:'profile1@test.local',status:'approved',profileId:'DM-1042'},
+    {id:'MG-2',owner:'guardian-1',role:'guardian',name:'পরিচালিত পাত্র · টেস্ট ডেটা ২',gender:'groom',relation:'ছেলে',contact:'profile2@test.local',status:'incomplete'},
+    {id:'MG-3',owner:'ghotok-1',role:'ghotok',name:'ঘটকের পাত্রী · টেস্ট ডেটা ১',gender:'bride',relation:'ঘটকের মাধ্যমে',contact:'profile3@test.local',status:'pending'},
+    {id:'MG-4',owner:'ghotok-1',role:'ghotok',name:'ঘটকের পাত্র · টেস্ট ডেটা ২',gender:'groom',relation:'ঘটকের মাধ্যমে',contact:'profile4@test.local',status:'approved',profileId:'DM-2031'},
+    {id:'MG-5',owner:'ghotok-1',role:'ghotok',name:'ঘটকের পাত্রী · টেস্ট ডেটা ৩',gender:'bride',relation:'ঘটকের মাধ্যমে',contact:'profile5@test.local',status:'incomplete'}
+  ],
+  services:[],enquiries:[],reviews:[],quiz:{answers:{},min:50,result:null},
+  shortlist:null,settings:{lang:'en',toggles:{},vis:null},
+  notifs:null,msgs:null,agreements:{},kazi:null,savedFilter:null,regRole:null
+}}
+var S;
+try{S=JSON.parse(localStorage.getItem(LS))||defState()}catch(e){S=defState()}
+var D=defState();Object.keys(D).forEach(function(k){if(S[k]===undefined)S[k]=D[k]});
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function nowTs(){return new Date().toLocaleString('bn-BD',{dateStyle:'medium',timeStyle:'short'})}
+function uid(p){return p+'-'+Math.random().toString(36).slice(2,8).toUpperCase()}
+function esc(s){return escHtml(s==null?'':s)}
+function screen(id){return document.querySelector('[data-screen="'+id+'"]')}
+function el(html){var d=document.createElement('div');d.innerHTML=html;return d.firstElementChild}
+
+/* ---------- agreements ---------- */
+var AGREE_TEXT={
+ terms:['শর্তাবলীতে সম্মতি','আমি Dream Marriage-এর শর্তাবলী পড়েছি ও মানতে সম্মত। আমার দেওয়া তথ্য শুধু পাত্র/পাত্রী খোঁজার উদ্দেশ্যে ব্যবহৃত হবে। সম্মতি যেকোনো সময় Settings থেকে প্রত্যাহার করা যাবে — তখন profile search থেকে সরে যাবে।'],
+ privacy:['গোপনীয়তা নীতিতে সম্মতি','নাম, মোবাইল ও ছবি প্রকাশ্যে দেখানো হবে না। ধাপ ১–২তে শুধু সাধারণ তথ্য, ধাপ ৩তে (দুই পক্ষের সম্মতিতে) নাম ও ছবি, ধাপ ৪তে (পরিবারের সম্মতিতে) অভিভাবকের যোগাযোগ খুলবে। কে কোন ধাপে কী দেখবে তা নীতিমালায় দেওয়া আছে।'],
+ datause:['তথ্য ব্যবহারের অনুমতি','আমার তথ্য matching, verification ও admin approval-এর কাজে ব্যবহৃত হবে; তৃতীয় পক্ষের কাছে বিক্রি করা হবে না। প্রত্যাহার করলে তথ্য ব্যবহার বন্ধ করে profile লুকিয়ে ফেলা হবে।'],
+ guardian:['অভিভাবকের দায়িত্বের ঘোষণা','আমি শুধু নিকটাত্মীয়ের biodata পরিচালনা করছি, নিজের email/mobile দিয়ে। তথ্যের সত্যতা ও যোগাযোগের দায়িত্ব আমারই থাকবে।'],
+ ghotok:['ঘটকের দায়িত্বের ঘোষণা','পরিচালিত profile-গুলোর তথ্যের সত্যতার দায়িত্ব আমারই থাকবে; সফল বিয়েতে commission প্রযোজ্য হতে পারে। আমি কাজী নই।'],
+ photo:['ছবি ব্যবহারের অনুমতি','আমার ছবি প্রকাশ্যে নয় — শুধু ধাপ ৩তে দুই পক্ষের সম্মতির পর নির্দিষ্ট পক্ষ দেখতে পাবেন। ছবি বাধ্যতামূলক; অনুমতি প্রত্যাহার করলে profile search থেকে লুকিয়ে যাবে।'],
+ truth:['তথ্যের সত্যতার ঘোষণা','ঘোষণা করছি প্রদত্ত তথ্য আমার জানা মতে সঠিক। ভুল তথ্য দিলে admin profile বাতিল করতে পারবেন। জমা দেওয়ার পর profile admin approval-এর জন্য pending থাকবে; অনুমোদনের আগে search-এ আসবে না।'],
+ stage3:['ধাপ ৩ — নাম ও ছবি প্রকাশে সম্মতি','সম্মতি দিলে অপর পক্ষ আমার পূর্ণ নাম ও ছবি দেখতে পাবেন এবং chat খুলবে। মোবাইল নম্বর এখনো খুলবে না (ধাপ ৪)। যেকোনো সময় প্রত্যাহার করা যাবে।'],
+ stage4:['ধাপ ৪ — অভিভাবকের যোগাযোগ প্রকাশে সম্মতি','পরিবারের সম্মতিতে অপর পক্ষ অভিভাবকের মোবাইল নম্বর পাবেন এবং কাজীর তালিকা খুলবে। প্রত্যাহার করলে নম্বর আর দেখানো হবে না।'],
+ verification:['সরাসরি যাচাইয়ে সম্মতি','প্রতিনিধি সরাসরি গিয়ে ঠিকানা/পরিবার/কর্মস্থল যাচাই করতে পারবেন। যাচাইয়ের তথ্য শুধু সংশ্লিষ্ট পক্ষের report-এ যাবে, প্রকাশ্যে নয়। আপত্তি থাকলে নিচে জানান — আপত্তি থাকলে যাচাই শুরু হবে না।'],
+ service:['সার্ভিসের ঘোষণা','আমি ঘোষণা করছি দেওয়া তথ্য সঠিক এবং সার্ভিসের নিয়ম মানতে সম্মত। অনুরোধ সংরক্ষিত হবে; Dream Marriage যোগাযোগ করে পরের ধাপ জানাবে। যেকোনো সময় অনুরোধ প্রত্যাহার করা যাবে।'],
+ package:['Package enquiry-র শর্তে সম্মতি','আমার বেছে নেওয়া সেবা ও মোট ন্যূনতম খরচসহ জিজ্ঞাসা পাঠানো হবে। এটি চুক্তি নয় — চূড়ান্ত খরচ আলোচনায় ঠিক হবে। আমার নাম ও যোগাযোগ শুধু এই জিজ্ঞাসার উত্তরেই ব্যবহৃত হবে।'],
+ contact:['যোগাযোগের তথ্য ভাগে সম্মতি','chat/কাজীর মাধ্যমে যোগাযোগের সময় আমার নাম ও বার্তা অপর পক্ষ/কাজী দেখতে পাবেন। মোবাইল নম্বর ধাপ ৪-এর আগে ভাগ হবে না। প্রত্যাহার করলে chat বন্ধ হয়ে যাবে।']
+};
+function agreeHtml(key){
+  var a=S.agreements[key],t=AGREE_TEXT[key];
+  return '<button type="button" class="agree'+(a&&a.agree?' on':'')+'" data-agree="'+key+'" aria-pressed="'+!!(a&&a.agree)+'">'+
+   '<span class="box">'+(a&&a.agree?'✓':'')+'</span><span><b>'+t[0]+' *</b><span>'+t[1]+'</span>'+
+   (a&&a.agree?'<span class="ts">সম্মতি দেওয়া হয়েছে · '+esc(a.ts)+'</span>':'<span>সম্মত হলে এখানে ট্যাপ করুন — আগে থেকে বেছে দেওয়া নেই।</span>')+
+   '</span></button>';
+}
+function bindAgrees(scope){
+  $$('[data-agree]',scope||document).forEach(function(b){
+    if(b.dataset.ab)return;b.dataset.ab=1;
+    b.addEventListener('click',function(){
+      var k=b.dataset.agree,on=!(S.agreements[k]&&S.agreements[k].agree);
+      S.agreements[k]={agree:on,ts:on?nowTs():null,withdrawnAt:on?null:nowTs()};
+      save();
+      var wrap=b.parentNode,tmp=el(agreeHtml(k));wrap.replaceChild(tmp,b);bindAgrees(wrap);
+      toast(on?'সম্মতি সংরক্ষিত হয়েছে':'সম্মতি প্রত্যাহার করা হয়েছে');
+      if(k==='photo'&&!on){S.own.status=S.own.status==='approved'?'incomplete':S.own.status;save();renderProfileState()}
+    });
+  });
+}
+function requireAgrees(keys){
+  var missing=keys.filter(function(k){return !(S.agreements[k]&&S.agreements[k].agree)});
+  if(missing.length){toast('আগে সম্মতি দিন: '+missing.map(function(k){return AGREE_TEXT[k][0]}).join(', '));return false}
+  return true;
+}
+
+/* ---------- profile status: incomplete/pending excluded from search ---------- */
+PROFILES.forEach(function(pr){pr.status=S.profileStatus[pr.id]||'approved'});
+function addExtraProfile(id,gender,status){
+  if(profileById(id).id===id&&PROFILES.some(function(p){return p.id===id}))return;
+  var pr=makeProfile(gender,gender==='bride'?7:9,{});pr.id=id;pr.testNo=2;pr.status=S.profileStatus[id]||status;
+  pr.verified=false;PROFILES.push(pr);
+}
+addExtraProfile('DM-1099','bride','pending');
+addExtraProfile('DM-2099','groom','incomplete');
+var _applyMatch=applyMatchFilter;
+applyMatchFilter=function(){return _applyMatch().filter(function(pr){return (S.profileStatus[pr.id]||pr.status||'approved')==='approved'})};
+function approvedCount(){return PROFILES.filter(function(pr){return (S.profileStatus[pr.id]||pr.status||'approved')==='approved'}).length}
+resetFilter=function(){matchFilter=defaultFilter();refreshResults();renderFilter();
+  toast('সব শর্ত মুছে ফেলা হয়েছে — অনুমোদিত '+bnNum(approvedCount())+'টি biodata দেখাচ্ছে (pending/incomplete search-এ আসে না)')};
+function statusPill(st){
+  var map={approved:'Approved · search-এ আছে',pending:'Pending · admin approval বাকি',incomplete:'Incomplete · অসম্পূর্ণ',rejected:'Rejected · ফেরত পাঠানো'};
+  return '<span class="statuspill '+st+'">'+(map[st]||st)+'</span>';
+}
+
+/* ---------- notifications: persist + respect toggles + badge fix ---------- */
+if(S.notifs&&S.notifs.length){NOTIFS.splice.apply(NOTIFS,[0,NOTIFS.length].concat(S.notifs))}
+var _renderNotifs=renderNotifs;
+renderNotifs=function(){
+  _renderNotifs();S.notifs=NOTIFS;save();
+  var u=unreadCount(),b=$('.bnav[data-go="profile"] .nb');
+  if(b){b.textContent=u;b.style.display=u?'grid':'none'}
+};
+function notify(cat,title,body,goTo,profile){
+  var toggleKey={'আগ্রহ':'নতুন আগ্রহের notification','Message':'Message notification','Approval':'Approval ও verification notification','Verification':'Approval ও verification notification','Notice':'Notice ও নতুন biodata notification'}[cat];
+  if(toggleKey&&S.settings.toggles[toggleKey]===false)return;
+  NOTIFS.unshift({icon:'note',cls:'m-note',t:title,p:body,time:'এখন',tag:cat,unread:true,go:goTo||'profile',profile:profile||undefined});
+  renderNotifs();
+}
+
+/* ---------- shortlist / settings / language persistence ---------- */
+if(S.shortlist)shortIds=S.shortlist.slice();
+var _toggleShort=toggleShort;
+toggleShort=function(id){_toggleShort(id);S.shortlist=shortIds.slice();save()};
+$$('[data-toggle]').forEach(function(sw){
+  var k=sw.dataset.toggle;
+  if(S.settings.toggles[k]!==undefined){sw.classList.toggle('on',!!S.settings.toggles[k]);sw.setAttribute('aria-checked',S.settings.toggles[k]?'true':'false')}
+  sw.addEventListener('click',function(){S.settings.toggles[k]=sw.classList.contains('on');save()});
+});
+if(S.settings.vis){
+  $$('#visSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.vis===S.settings.vis)});
+  $('#visNote').textContent=S.settings.vis;
+}
+$('#visSeg').addEventListener('click',function(e){var b=e.target.closest('[data-vis]');if(b){S.settings.vis=b.dataset.vis;save()}});
+
+/* full relabel dictionary (static + dynamic text) */
+var I18N={
+ 'সার্চ রেজাল্ট':'Search results','সব পড়া হয়েছে':'Mark all read','আমার প্রোফাইল':'My profile',
+ 'নতুন account খুলুন · Registration':'Create new account · Registration','এই user হিসেবে Login করুন':'Log in as this user',
+ 'Google দিয়ে Login':'Log in with Google','অথবা':'or','Logout করুন':'Log out','User বদলান — অন্য role হিসেবে দেখুন':'Switch user — view as another role',
+ 'আগ্রহ প্রকাশ করুন':'Express interest','নীতিমালার ৫টি ধাপ দেখুন':'See the 5 policy stages','সব রেজাল্টে ফিরুন':'Back to results',
+ 'সার্ভিস নিন':'Take this service','আরও সার্ভিস':'More services','Packages ও Custom Package দেখুন':'See packages & custom package',
+ 'পরের ধাপ':'Next step','পেছনে':'Back','সামনে যান':'Continue','এখনই Results দেখুন':'See results now',
+ 'কুফু মিল দেখুন':'See kufu match','আরও খুঁজুন — ২০ ধাপের filter':'Search more — 20-step filter',
+ 'Biodata Sheet Download করুন':'Download biodata sheet','ছাপানোর জন্য Sheet খুলুন':'Open sheet for printing',
+ 'আপনার মতামত দিন':'Give your review','Review পাঠান':'Send review','এলাকা খুঁজুন':'Search area',
+ 'সাজান':'Sort','Filter বদলান':'Change filter','শর্ত মুছুন':'Clear conditions','জিজ্ঞাসা পাঠান':'Send enquiry',
+ 'এই package নিন':'Take this package','Custom Package বানান':'Build a custom package',
+ 'নীতিমালা — ৫ ধাপ':'Policy — 5 stages','কাজী তালিকা':'Kazi list','Shortlist / Saved':'Shortlist / Saved',
+ 'সফল গল্প ও পরিসংখ্যান':'Success stories & statistics','বিশেষ সার্ভিসসমূহ':'Special services',
+ 'পাত্র / পাত্রী খুঁজুন':'Find bride / groom','ফিল্টার':'Filters','সার্ভিসসমূহ:':'Services:','হোম':'Home','সার্ভিস':'Services','মেসেজ':'Messages','প্রোফাইল':'Profile'
+};
+var origText=new Map(),applyingLang=false;
+function applyLang(){
+  if(applyingLang)return;applyingLang=true;
+  var root=$('#phone');
+  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    if(!origText.has(n))origText.set(n,n.nodeValue);
+    var orig=origText.get(n),trim=orig.trim();
+    if(S.settings.lang==='en'&&I18N[trim])n.nodeValue=orig.replace(trim,I18N[trim]);
+    else if(S.settings.lang==='bn'){
+      var rev=Object.keys(I18N).filter(function(k){return I18N[k]===trim})[0];
+      n.nodeValue=rev?orig.replace(trim,rev):orig;
+    } else n.nodeValue=orig;
+  });
+  $$('[data-en]').forEach(function(elm){elm.textContent=elm.dataset[S.settings.lang==='bn'?'bn':'en']});
+  applyingLang=false;
+}
+var _setLang=setLang;
+setLang=function(l){S.settings.lang=l;save();_setLang(l);applyLang()};
+var langObs=new MutationObserver(function(){if(!applyingLang)setTimeout(applyLang,60)});
+langObs.observe($('#phone'),{childList:true,subtree:true});
+
+/* ---------- accounts / registration ---------- */
+var _applyUser=applyUser;
+applyUser=function(){
+  _applyUser();
+  if(currentUser&&currentUser.name){
+    $('#switchWho').textContent=currentUser.name+' ('+DEMO_ROLES[currentUser.role].label+')';
+    $('#profileName').textContent=currentUser.name;
+    $('#homeGreeting').innerHTML='আসসালামু আলাইকুম, <b>'+esc(currentUser.name)+'</b>';
+    $('#profileMeta').textContent=DEMO_ROLES[currentUser.role].label+' · '+(currentUser.email||'');
+  }
+  renderProfileState();
+};
+function ownerKey(){return currentUser?currentUser.role+'-'+(currentUser.no||1):'guest'}
+function renderRegister(){
+  var scr=screen('register');
+  scr.innerHTML='<div class="backrow"><button class="backbtn" data-go="login" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>অ্যাকাউন্ট খুলুন · Registration</h3></div>'+
+  '<p style="color:#7a76a6;margin:0 0 14px;font-size:14.5px;line-height:1.5">আগে বলুন আপনি কে — Google দিয়ে ঢুকলেও এই পছন্দটা আগে নিতে হবে। কোনোটাই আগে থেকে বেছে দেওয়া নেই।</p>'+
+  '<div class="roles" id="regRoles">'+ROLES.map(function(r,i){
+    var key=['bride','groom','guardian','ghotok'][i];
+    return '<button type="button" class="role'+(S.regRole===key?' on':'')+'" data-regrole="'+key+'"><span class="medallion '+r.cls+'">'+ICONS[r.icon]+'</span><b>'+r.t+'</b><span>'+r.d+'</span></button>'}).join('')+'</div>'+
+  '<div id="regErr"></div>'+
+  '<div class="field"><label>পূর্ণ নাম <span class="req">*</span></label><input class="input" id="regName" placeholder="আপনার নাম" autocomplete="name"></div>'+
+  '<div class="field"><label>Email <span class="req">*</span></label><input class="input" id="regEmail" type="email" placeholder="you@example.com" autocomplete="email"></div>'+
+  '<div class="field"><label>Mobile number <span class="req">*</span></label><input class="input" id="regMobile" type="tel" placeholder="01XXX-XXXXXX" autocomplete="tel"></div>'+
+  '<div class="field"><label>Password <span class="req">*</span></label><input class="input" id="regPass" type="password" placeholder="কমপক্ষে ৬ অক্ষর" autocomplete="new-password"></div>'+
+  '<div class="field"><label>Password আবার দিন <span class="req">*</span></label><input class="input" id="regPass2" type="password" placeholder="আবার লিখুন" autocomplete="new-password"></div>'+
+  '<div id="regExtra"></div>'+
+  '<h3 class="sec" style="margin-top:16px">সম্মতি ও ঘোষণা</h3><div id="regAgrees"></div>'+
+  '<button class="btn" id="regSubmit" type="button">Account খুলুন</button>'+
+  '<div class="divider">অথবা</div>'+
+  '<button class="btn google" id="regGoogle" type="button">Google দিয়ে Registration (আগে ভূমিকা বাছুন)</button>'+
+  '<button class="btn ghost" data-go="login" style="margin-top:12px">আগে থেকেই account আছে? Login করুন</button>';
+  bindGo(scr);
+  function extra(){
+    var role=S.regRole,h='';
+    if(role==='guardian')h+='<div class="field"><label>প্রার্থীর সঙ্গে সম্পর্ক <span class="req">*</span></label><select class="select" id="regRelation"><option value="">বেছে নিন</option><option>পিতা</option><option>মাতা</option><option>ভাই</option><option>বোন</option><option>চাচা / মামা</option><option>অন্য নিকটাত্মীয়</option></select><p class="hint">শুধু নিকটাত্মীয়ের জন্য — যোগাযোগ ও দায়িত্ব আপনার email/mobile-এই থাকবে।</p></div>';
+    if(role==='ghotok')h+='<div class="field"><label>কাজের এলাকা</label><input class="input" id="regArea" placeholder="যেমন: ঢাকা, মিরপুর"></div>';
+    $('#regExtra').innerHTML=h;
+    var keys=['terms','privacy','datause'];
+    if(role==='guardian')keys.push('guardian');
+    if(role==='ghotok')keys.push('ghotok');
+    $('#regAgrees').innerHTML=keys.map(agreeHtml).join('');
+    bindAgrees(scr);
+  }
+  extra();
+  $$('#regRoles [data-regrole]').forEach(function(b){b.addEventListener('click',function(){
+    S.regRole=b.dataset.regrole;save();
+    $$('#regRoles .role').forEach(function(x){x.classList.toggle('on',x===b)});extra();
+  })});
+  function collect(viaGoogle){
+    var errs=[],role=S.regRole;
+    var name=$('#regName').value.trim(),email=$('#regEmail').value.trim(),mobile=$('#regMobile').value.trim();
+    var pass=$('#regPass').value,pass2=$('#regPass2').value;
+    if(!role)errs.push('আগে ভূমিকা বেছে নিন (Bride / Groom / Guardian / ঘটক)');
+    if(!name)errs.push('পূর্ণ নাম দিন');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))errs.push('সঠিক email দিন');
+    if(!/^01[3-9]\d{8}$/.test(mobile.replace(/[-\s]/g,'')))errs.push('সঠিক mobile number দিন (01 দিয়ে শুরু, ১১ অঙ্ক)');
+    if(!viaGoogle){if(pass.length<6)errs.push('Password কমপক্ষে ৬ অক্ষর হতে হবে');if(pass!==pass2)errs.push('দুইবার দেওয়া password মিলছে না')}
+    if(role==='guardian'&&!$('#regRelation').value)errs.push('প্রার্থীর সঙ্গে সম্পর্ক বেছে নিন');
+    if(S.accounts.some(function(a){return a.email===email}))errs.push('এই email দিয়ে আগেই account আছে — Login করুন');
+    var keys=['terms','privacy','datause'];if(role==='guardian')keys.push('guardian');if(role==='ghotok')keys.push('ghotok');
+    keys.forEach(function(k){if(!(S.agreements[k]&&S.agreements[k].agree))errs.push('সম্মতি বাকি: '+AGREE_TEXT[k][0])});
+    if(errs.length){$('#regErr').innerHTML='<div class="errbox"><b>ঠিক করে আবার চেষ্টা করুন:</b><br>'+errs.map(esc).join('<br>')+'</div>';
+      screen('register').scrollTop=0;return null}
+    return {id:uid('AC'),role:role,name:name,email:email,mobile:mobile,pass:viaGoogle?'':pass,via:viaGoogle?'google':'email',
+      relation:role==='guardian'?$('#regRelation').value:'',area:role==='ghotok'?($('#regArea')?$('#regArea').value.trim():''):'',
+      createdAt:nowTs()};
+  }
+  function finish(acc){
+    S.accounts.push(acc);S.accountId=acc.id;save();
+    currentUser={role:acc.role,no:1,name:acc.name,email:acc.email,accountId:acc.id};
+    applyUser();notify('Approval','Account খোলা হয়েছে','স্বাগতম '+acc.name+'। '+(acc.role==='bride'||acc.role==='groom'?'এবার ১১ ধাপের biodata form সম্পূর্ণ করুন।':'Dashboard থেকে পরিচালিত profile যোগ করুন।'),'profile');
+    toast('Account খোলা হয়েছে — '+acc.name);
+    go(acc.role==='guardian'?'guardian':acc.role==='ghotok'?'ghotok':'form');
+  }
+  $('#regSubmit').addEventListener('click',function(){var a=collect(false);if(a)finish(a)});
+  $('#regGoogle').addEventListener('click',function(){
+    if(!S.regRole){toast('Google দিয়ে ঢোকার আগেও ভূমিকা বেছে নিতে হবে');return}
+    var a=collect(true);if(a)finish(a);
+  });
+}
+/* real account login (demo login still works when fields empty) */
+document.addEventListener('click',function(e){
+  if(e.target.closest('#loginBtn')){
+    var email=$('#loginEmail').value.trim(),pass=$('#loginPassword').value;
+    var acc=S.accounts.filter(function(a){return a.email===email})[0];
+    if(email&&acc){
+      e.stopPropagation();e.preventDefault();
+      if(acc.pass&&acc.pass!==pass){toast('Password মিলছে না — আবার চেষ্টা করুন');return}
+      S.accountId=acc.id;save();
+      currentUser={role:acc.role,no:1,name:acc.name,email:acc.email,accountId:acc.id};
+      applyUser();toast(acc.name+' হিসেবে Login হয়েছে');go(acc.role==='guardian'?'guardian':acc.role==='ghotok'?'ghotok':'home');
+    }else if(email&&email.indexOf('@')>-1&&pass){
+      e.stopPropagation();e.preventDefault();
+      toast('এই email-এ account পাওয়া যায়নি — Registration করুন, অথবা email খালি রেখে টেস্ট ডেটা দিয়ে ঢুকুন');
+    }
+  }
+  if(e.target.closest('#googleBtn')&&!selectedRole()){
+    e.stopPropagation();toast('Google দিয়ে ঢোকার আগে user type বেছে নিন');
+  }
+},true);
+
+/* ---------- guardian / ghotok managed profiles ---------- */
+function managedFor(role){
+  var key=role+'-'+(currentUser&&currentUser.role===role?(currentUser.no||1):1);
+  return {key:key,list:S.managed.filter(function(m){return m.owner===key})};
+}
+function renderManaged(role){
+  var scr=screen(role);if(!scr)return;
+  var box=$('#managedBox-'+role,scr);
+  if(!box){box=el('<div id="managedBox-'+role+'"></div>');scr.appendChild(box)}
+  var mf=managedFor(role),mine=currentUser&&(currentUser.role===role||currentUser.role==='admin');
+  var stats=$$('.statcard b',scr);
+  if(stats[0])stats[0].textContent=bnNum(mf.list.length);
+  if(stats[1])stats[1].textContent=bnNum(mf.list.filter(function(m){return m.status==='pending'}).length);
+  box.innerHTML='<h3 class="sec" style="margin-top:16px">পরিচালিত profile তালিকা</h3>'+
+   '<p style="color:#7a76a6;font-size:13px;margin:0 0 12px">মালিক: '+(role==='guardian'?'অভিভাবক':'ঘটক')+' · টেস্ট ডেটা '+bnNum(mf.key.split('-')[1])+
+   (mine?'':' — বদলাতে এই role হিসেবে Login করুন')+'। সম্পূর্ণ profile + admin approval ছাড়া search-এ আসবে না।</p>'+
+   (mf.list.length?mf.list.map(function(m){
+     return '<div class="card"><h4>'+esc(m.name)+' <span class="testtag">টেস্ট ডেটা</span></h4>'+
+     '<p>'+(m.gender==='bride'?'পাত্রী':'পাত্র')+' · সম্পর্ক: '+esc(m.relation||'—')+' · '+esc(m.contact||'')+'</p>'+
+     '<p style="margin-top:7px">'+statusPill(m.status)+(m.profileId?' <span class="tag">'+m.profileId+'</span>':'')+'</p>'+
+     (mine?'<div class="minirow">'+
+       (m.status==='incomplete'||m.status==='rejected'?'<button class="pill on" data-msubmit="'+m.id+'">Approval-এর জন্য পাঠান</button>':'')+
+       '<button class="pill" data-medit="'+m.id+'">Edit</button>'+
+       '<button class="pill" data-mdel="'+m.id+'">Delete</button></div>':'')+'</div>';
+   }).join(''):'<div class="card"><p>এখনো কোনো পরিচালিত profile নেই — নিচে যোগ করুন।</p></div>')+
+   (mine?'<div class="card"><h4 id="mFormTitle-'+role+'">নতুন profile যোগ করুন</h4><div id="mErr-'+role+'"></div>'+
+     '<input type="hidden" id="mId-'+role+'">'+
+     '<div class="field"><label>প্রার্থীর নাম / পরিচয় <span class="req">*</span></label><input class="input" id="mName-'+role+'" placeholder="যেমন: পরিচালিত পাত্রী · টেস্ট ডেটা"></div>'+
+     '<div class="field"><label>কার biodata? <span class="req">*</span></label><div class="seg" id="mGender-'+role+'"><button type="button" data-g="bride">পাত্রী</button><button type="button" data-g="groom">পাত্র</button></div></div>'+
+     (role==='guardian'?'<div class="field"><label>সম্পর্ক <span class="req">*</span></label><select class="select" id="mRel-'+role+'"><option value="">বেছে নিন</option><option>মেয়ে</option><option>ছেলে</option><option>বোন</option><option>ভাই</option><option>অন্য নিকটাত্মীয়</option></select></div>'
+                      :'<div class="field"><label>সম্পর্ক</label><input class="input" id="mRel-'+role+'" value="ঘটকের মাধ্যমে"></div>')+
+     '<div class="field"><label>যোগাযোগ (email / mobile) <span class="req">*</span></label><input class="input" id="mContact-'+role+'" placeholder="email বা 01XXX-XXXXXX"></div>'+
+     agreeHtml(role==='guardian'?'guardian':'ghotok')+
+     '<button class="btn" id="mSave-'+role+'" type="button">Profile সংরক্ষণ করুন</button></div>':'');
+  bindAgrees(box);
+  if(!mine)return;
+  var gender=null;
+  $$('#mGender-'+role+' button',box).forEach(function(b){b.addEventListener('click',function(){
+    gender=b.dataset.g;$$('#mGender-'+role+' button',box).forEach(function(x){x.classList.toggle('on',x===b)})})});
+  $('#mSave-'+role,box).addEventListener('click',function(){
+    var name=$('#mName-'+role,box).value.trim(),contact=$('#mContact-'+role,box).value.trim();
+    var rel=$('#mRel-'+role,box).value,errs=[];
+    if(!name)errs.push('নাম / পরিচয় দিন');
+    if(!gender)errs.push('পাত্রী নাকি পাত্র বেছে নিন');
+    if(role==='guardian'&&!rel)errs.push('সম্পর্ক বেছে নিন');
+    if(!contact)errs.push('যোগাযোগের email/mobile দিন');
+    if(!(S.agreements[role]&&S.agreements[role].agree))errs.push('দায়িত্বের ঘোষণায় সম্মতি দিন');
+    if(errs.length){$('#mErr-'+role,box).innerHTML='<div class="errbox">'+errs.map(esc).join('<br>')+'</div>';return}
+    var id=$('#mId-'+role,box).value;
+    if(id){var m=S.managed.filter(function(x){return x.id===id})[0];
+      Object.assign(m,{name:name,gender:gender,relation:rel,contact:contact});
+      if(m.status==='approved'){m.status='pending';if(m.profileId){S.profileStatus[m.profileId]='pending'}}
+      toast('Profile update হয়েছে — আবার approval লাগবে');
+    }else{
+      S.managed.push({id:uid('MG'),owner:mf.key,role:role,name:name,gender:gender,relation:rel,contact:contact,status:'incomplete'});
+      toast('Profile যোগ হয়েছে (Incomplete) — approval-এর জন্য পাঠান');
+    }
+    save();renderManaged(role);refreshResults();
+  });
+  $$('[data-medit]',box).forEach(function(b){b.addEventListener('click',function(){
+    var m=S.managed.filter(function(x){return x.id===b.dataset.medit})[0];if(!m)return;
+    $('#mId-'+role,box).value=m.id;$('#mName-'+role,box).value=m.name;$('#mContact-'+role,box).value=m.contact||'';
+    var relEl=$('#mRel-'+role,box);if(relEl)relEl.value=m.relation||'';
+    gender=m.gender;$$('#mGender-'+role+' button',box).forEach(function(x){x.classList.toggle('on',x.dataset.g===gender)});
+    $('#mFormTitle-'+role,box).textContent='Profile edit করুন — '+m.name;
+    $('#mSave-'+role,box).scrollIntoView({behavior:'smooth',block:'center'});
+  })});
+  $$('[data-mdel]',box).forEach(function(b){b.addEventListener('click',function(){
+    if(b.dataset.confirm!=='1'){b.dataset.confirm='1';b.textContent='নিশ্চিত? আবার ট্যাপ করুন';return}
+    var m=S.managed.filter(function(x){return x.id===b.dataset.mdel})[0];
+    if(m&&m.profileId)S.profileStatus[m.profileId]='incomplete';
+    S.managed=S.managed.filter(function(x){return x.id!==b.dataset.mdel});
+    save();toast('Profile মুছে ফেলা হয়েছে');renderManaged(role);refreshResults();
+  })});
+  $$('[data-msubmit]',box).forEach(function(b){b.addEventListener('click',function(){
+    if(!requireAgrees([role]))return;
+    var m=S.managed.filter(function(x){return x.id===b.dataset.msubmit})[0];
+    m.status='pending';m.submittedAt=nowTs();save();
+    notify('Approval','Profile approval-এর জন্য পাঠানো হয়েছে',m.name+' এখন pending — admin অনুমোদন দিলে search-এ আসবে।',role);
+    toast('Pending — admin approval-এর অপেক্ষায়');renderManaged(role);
+  })});
+}
+
+/* ---------- 11-step form: validation, conditionals, repeaters, cascade, draft ---------- */
+var MULTI_LABELS=['রাজনৈতিক','নিজের ব্যক্তিত্ব','প্রত্যাশিত ধর্মীয়','প্রত্যাশিত এলাকা'];
+var OPTIONAL_LABELS=['ঐচ্ছিক','বিকল্প নম্বর','ইমেইল','বিদেশ হলে','শখ','বৃহত্তর পরিবার','বিশেষ ব্যাকগ্রাউন্ড','সামাজিক অবস্থান','যে গুণের'];
+var GEO={'ঢাকা':['ঢাকা','গাজীপুর','নারায়ণগঞ্জ','মানিকগঞ্জ','মুন্সীগঞ্জ','নরসিংদী','কিশোরগঞ্জ','টাঙ্গাইল','ফরিদপুর','গোপালগঞ্জ','মাদারীপুর','রাজবাড়ী','শরীয়তপুর'],
+ 'চট্টগ্রাম':['চট্টগ্রাম','কুমিল্লা','কক্সবাজার','ব্রাহ্মণবাড়িয়া','চাঁদপুর','লক্ষ্মীপুর','নোয়াখালী','ফেনী','খাগড়াছড়ি','রাঙ্গামাটি','বান্দরবান'],
+ 'রাজশাহী':['রাজশাহী','বগুড়া','পাবনা','সিরাজগঞ্জ','নওগাঁ','নাটোর','চাঁপাইনবাবগঞ্জ','জয়পুরহাট'],
+ 'খুলনা':['খুলনা','বাগেরহাট','যশোর','সাতক্ষীরা','নড়াইল','ঝিনাইদহ','কুষ্টিয়া','চুয়াডাঙ্গা','মাগুরা','মেহেরপুর'],
+ 'বরিশাল':['বরিশাল','ভোলা','পটুয়াখালী','পিরোজপুর','বরগুনা','ঝালকাঠি'],
+ 'সিলেট':['সিলেট','সুনামগঞ্জ','হবিগঞ্জ','মৌলভীবাজার'],
+ 'রংপুর':['রংপুর','দিনাজপুর','কুড়িগ্রাম','গাইবান্ধা','নীলফামারী','লালমনিরহাট','পঞ্চগড়','ঠাকুরগাঁও'],
+ 'ময়মনসিংহ':['ময়মনসিংহ','জামালপুর','শেরপুর','নেত্রকোণা']};
+function upazilas(dist){
+  if(dist==='ঢাকা')return ['মিরপুর','উত্তরা','ধানমন্ডি','মোহাম্মদপুর','যাত্রাবাড়ী','সাভার'];
+  if(!dist)return [];
+  return [dist+' সদর',dist+' উত্তর',dist+' দক্ষিণ'];
+}
+function fieldId(si,fi){return 'f'+si+'_'+fi}
+function fieldType(f){
+  if(f.t==='chips')return MULTI_LABELS.some(function(m){return f.l.indexOf(m)>-1})?'multi':'single';
+  return f.t||'text';
+}
+function fieldRequired(f){
+  if(f.l.indexOf('*')>-1)return true;
+  return !OPTIONAL_LABELS.some(function(o){return f.l.indexOf(o)>-1});
+}
+function formVal(id){return S.form.values[id]}
+function genderVal(){return formVal('f1_0')}
+function fieldVisible(si,f){
+  var v=S.form.values,g=genderVal(),label=f.l;
+  if(label.indexOf('সন্তান আছে')>-1)return v['f1_4']&&v['f1_4']!=='অবিবাহিত';
+  if(label.indexOf('জামায়াতে নামাজ')>-1)return g==='পাত্র';
+  if(label.indexOf('পুশ-আপ')>-1||label.indexOf('ওজন বহন')>-1)return g==='পাত্র';
+  if(label==='হাঁটা')return g==='পাত্র';
+  if(label.indexOf('সরকারি চাকরির বিবরণ')>-1)return v['f3_0']==='সরকারি চাকরি';
+  if(label.indexOf('মাসিক আয়')>-1)return v['f3_0']!=='গৃহিণী';
+  if(label.indexOf('বিভাগ')===0||label.indexOf('জেলা / থানা')>-1)return v['f6_0']==='বাংলাদেশ';
+  if(label.indexOf('বিদেশ হলে')>-1)return v['f6_0']==='বিদেশ';
+  return true;
+}
+function chipsHtml(id,f,multi){
+  var cur=formVal(id);
+  return '<div class="pillrow" data-fchips="'+id+'" data-multi="'+(multi?1:0)+'">'+f.o.map(function(o){
+    var on=multi?(Array.isArray(cur)&&cur.indexOf(o)>-1):cur===o;
+    return '<button type="button" class="pill'+(on?' on':'')+'" data-val="'+esc(o)+'">'+esc(o)+'</button>'}).join('')+'</div>'+
+   '<p class="hint">'+(multi?'একাধিক বাছা যাবে':'একটাই বাছুন')+' — আগে থেকে বেছে দেওয়া নেই।</p>';
+}
+function formFieldHtml(si,fi,f){
+  var id=fieldId(si,fi),req=fieldRequired(f),type=fieldType(f),cur=formVal(id)||'';
+  var lab='<label>'+esc(f.l)+(req?' <span class="req">*</span>':'')+'</label>';
+  if(f.l.indexOf('ছবি (বাধ্যতামূলক)')>-1)return photoHtml();
+  if(f.l.indexOf('ঘোষণা:')>-1)return '<div class="field" data-fid="'+id+'">'+lab+agreeHtml('truth')+'</div>';
+  if(si===6&&f.l==='বিভাগ')return cascadeHtml();
+  if(si===6&&f.l.indexOf('জেলা')>-1)return '';
+  var inner='';
+  if(type==='single'||type==='multi')inner=chipsHtml(id,f,type==='multi');
+  else if(type==='select')inner='<select class="select" data-finput="'+id+'"><option value="">বেছে নিন</option>'+
+    f.o.map(function(o){return '<option'+(cur===o?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>';
+  else if(type==='area')inner='<textarea class="input" data-finput="'+id+'" placeholder="লিখুন…">'+esc(cur)+'</textarea>';
+  else if(type==='range')inner='<select class="select" data-finput="'+id+'"><option value="">স্কোর বেছে নিন</option>'+
+    ['৪০–৫০','৫০–৬০','৬০–৭০','৭০–৮০','৮০–৯০','৯০+'].map(function(o){return '<option'+(cur===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select>';
+  else inner='<input class="input" type="'+type+'" data-finput="'+id+'" value="'+esc(cur)+'" placeholder="'+esc(f.p||'')+'">';
+  var extra='';
+  if(id==='f1_5'&&formVal('f1_5')==='হ্যাঁ')
+    extra='<div class="field" data-fid="childrenInfo"><label>সন্তানের সংখ্যা ও বয়স <span class="req">*</span></label>'+
+      '<input class="input" data-finput="childrenInfo" value="'+esc(formVal('childrenInfo')||'')+'" placeholder="যেমন: ১ জন, বয়স ৫ বছর"></div>';
+  if(id==='f3_0'&&formVal('f3_0')==='প্রবাসী')
+    extra='<div class="field" data-fid="abroadCountry"><label>কোন দেশে আছেন? <span class="req">*</span></label>'+
+      '<input class="input" data-finput="abroadCountry" value="'+esc(formVal('abroadCountry')||'')+'" placeholder="দেশের নাম"></div>';
+  return '<div class="field" data-fid="'+id+'">'+lab+inner+'</div>'+extra;
+}
+function photoHtml(){
+  var ph=S.form.photo;
+  return '<div class="field" data-fid="photo"><label>ছবি (বাধ্যতামূলক) <span class="req">*</span></label>'+
+   '<div class="photobox">'+(ph.has?'<p style="margin:0 0 8px"><b style="color:var(--indigo-deep)">✓ ছবি যোগ হয়েছে</b><br><span style="color:#8b88a3;font-size:13px">'+esc(ph.name)+'</span></p>'
+      :'<p style="margin:0 0 8px;color:#8c2347"><b>ছবি বাকি আছে</b> — ছবি ছাড়া biodata জমা দেওয়া যাবে না, profile search-এও আসবে না।</p>')+
+   '<input class="input" type="file" id="photoInput" accept="image/*" aria-label="ছবি আপলোড করুন">'+
+   '<button type="button" class="pill" id="photoTest" style="margin-top:10px">টেস্ট ছবি ব্যবহার করুন (faceless illustration)</button>'+
+   '<p class="hint">মুখের ছবি প্রকাশ্যে নয় — শুধু ধাপ ৩তে সম্মতির পর নির্দিষ্ট পক্ষ দেখবেন।</p></div>'+
+   agreeHtml('photo')+'</div>';
+}
+function cascadeHtml(){
+  var div=formVal('addr_div')||'',dist=formVal('addr_dist')||'',upa=formVal('addr_upa')||'';
+  function opts(list,cur,ph){return '<option value="">'+ph+'</option>'+list.map(function(o){
+    return '<option'+(cur===o?' selected':'')+'>'+esc(o)+'</option>'}).join('')}
+  return '<div class="field" data-fid="addr_div"><label>বিভাগ <span class="req">*</span></label>'+
+    '<select class="select" data-cascade="addr_div">'+opts(Object.keys(GEO),div,'বিভাগ বেছে নিন')+'</select></div>'+
+   '<div class="field" data-fid="addr_dist"><label>জেলা <span class="req">*</span></label>'+
+    '<select class="select" data-cascade="addr_dist"'+(div?'':' disabled')+'>'+opts(GEO[div]||[],dist,'আগে বিভাগ বাছুন')+'</select></div>'+
+   '<div class="field" data-fid="addr_upa"><label>উপজেলা / থানা <span class="req">*</span></label>'+
+    '<select class="select" data-cascade="addr_upa"'+(dist?'':' disabled')+'>'+opts(upazilas(dist),upa,'আগে জেলা বাছুন')+'</select></div>';
+}
+var REP_DEFS={
+ education:{step:2,title:'শিক্ষার বিবরণ (একাধিক যোগ করা যাবে)',fields:[['degree','ডিগ্রি'],['inst','প্রতিষ্ঠান'],['year','সাল / ফলাফল']]},
+ profession:{step:3,title:'পেশার বিবরণ (একাধিক যোগ করা যাবে)',fields:[['title','পদবী'],['org','প্রতিষ্ঠান'],['since','শুরুর সাল']]},
+ siblings:{step:4,title:'ভাই-বোনের বিবরণ (একাধিক যোগ করা যাবে)',fields:[['rel','সম্পর্ক'],['edu','শিক্ষা'],['job','পেশা / বৈবাহিক অবস্থা']]}
+};
+function repeaterHtml(key){
+  var def=REP_DEFS[key],rows=S.form.repeaters[key]||[{}];
+  return '<div class="field"><label>'+def.title+'</label>'+rows.map(function(r,i){
+    return '<div class="repitem">'+def.fields.map(function(fd){
+      return '<div class="field" style="margin-bottom:9px"><label>'+fd[1]+(i===0?' <span class="req">*</span>':'')+'</label>'+
+       '<input class="input" data-rep="'+key+'" data-row="'+i+'" data-key="'+fd[0]+'" value="'+esc(r[fd[0]]||'')+'"></div>'}).join('')+
+     (rows.length>1?'<button type="button" class="pill" data-repdel="'+key+'" data-row="'+i+'">এই সারি মুছুন</button>':'')+'</div>';
+  }).join('')+'<button type="button" class="pill on" data-repadd="'+key+'">+ আরেকটি যোগ করুন</button></div>';
+}
+function validateStep(si){
+  var errs=[];
+  FORM_STEPS[si].f.forEach(function(f,fi){
+    if(!fieldVisible(si,f))return;
+    var id=fieldId(si,fi);
+    if(f.l.indexOf('ছবি (বাধ্যতামূলক)')>-1){
+      if(!S.form.photo.has)errs.push('ছবি যোগ করুন (বাধ্যতামূলক)');
+      if(!(S.agreements.photo&&S.agreements.photo.agree))errs.push('ছবি ব্যবহারের অনুমতিতে সম্মতি দিন');
+      return;
+    }
+    if(f.l.indexOf('ঘোষণা:')>-1){
+      if(!(S.agreements.truth&&S.agreements.truth.agree))errs.push('তথ্যের সত্যতার ঘোষণায় সম্মতি দিন');
+      return;
+    }
+    if(si===6&&f.l==='বিভাগ'){
+      if(formVal('f6_0')==='বাংলাদেশ'){
+        if(!formVal('addr_div'))errs.push('বিভাগ বেছে নিন');
+        if(!formVal('addr_dist'))errs.push('জেলা বেছে নিন');
+        if(!formVal('addr_upa'))errs.push('উপজেলা / থানা বেছে নিন');
+      }
+      return;
+    }
+    if(si===6&&f.l.indexOf('জেলা')>-1)return;
+    if(!fieldRequired(f))return;
+    var v=formVal(id);
+    if(Array.isArray(v)?!v.length:!String(v||'').trim())errs.push(f.l.replace(/\s*\*$/,'')+' — পূরণ করুন');
+  });
+  if(si===1&&formVal('f1_5')==='হ্যাঁ'&&!String(formVal('childrenInfo')||'').trim())errs.push('সন্তানের সংখ্যা ও বয়স দিন');
+  if(si===3&&formVal('f3_0')==='প্রবাসী'&&!String(formVal('abroadCountry')||'').trim())errs.push('কোন দেশে আছেন লিখুন');
+  Object.keys(REP_DEFS).forEach(function(key){
+    if(REP_DEFS[key].step!==si)return;
+    if(key==='profession'&&(formVal('f3_0')==='গৃহিণী'||formVal('f3_0')==='ছাত্র/ছাত্রী'))return;
+    var first=(S.form.repeaters[key]||[{}])[0]||{};
+    REP_DEFS[key].fields.forEach(function(fd){if(!String(first[fd[0]]||'').trim())errs.push(REP_DEFS[key].title.split(' (')[0]+': '+fd[1]+' দিন')});
+  });
+  return errs;
+}
+function formCompletion(){
+  var total=0,done=0;
+  for(var si=0;si<11;si++){var e=validateStep(si);total+=FORM_STEPS[si].f.length;done+=Math.max(0,FORM_STEPS[si].f.length-e.length)}
+  return Math.min(100,Math.round(done/total*100));
+}
+function renderFormParity(){
+  var si=S.form.step;formStep=si;
+  $('#formStepTag').textContent='ধাপ '+bnNum(si+1)+'/১১';
+  $('#formProg').style.width=((si+1)/11*100)+'%';
+  $('#formChips').innerHTML=FORM_STEPS.map(function(s,i){
+    return '<button class="stepchip'+(i===si?' on':validateStep(i).length===0?' done':'')+'" data-fstep="'+i+'">'+bnNum(i+1)+'. '+s.t+'</button>'}).join('');
+  var reps=Object.keys(REP_DEFS).filter(function(k){return REP_DEFS[k].step===si}).map(repeaterHtml).join('');
+  $('#formBody').innerHTML=
+    '<div class="card" style="background:var(--lav-bg)"><p><b style="color:var(--indigo-deep)">খসড়া এই browser-এ সংরক্ষিত হচ্ছে</b> — ধাপ বদলালে বা reload করলেও লেখা থাকবে। Backend না থাকায় desktop-এ sync হবে না। সম্পূর্ণতা: <b>'+bnNum(formCompletion())+'%</b></p>'+
+    '<div class="minirow"><button type="button" class="pill" id="formAutofill">টেস্ট ডেটা দিয়ে ভরুন</button>'+
+    '<button type="button" class="pill" id="formClear">খসড়া মুছুন</button></div></div>'+
+    (S.form.errors.length?'<div class="errbox"><b>এই ধাপে বাকি আছে:</b><br>'+S.form.errors.map(esc).join('<br>')+'</div>':'')+
+    '<div class="card"><h4>'+FORM_STEPS[si].t+'</h4>'+
+    FORM_STEPS[si].f.filter(function(f){return fieldVisible(si,f)}).map(function(f){
+      return formFieldHtml(si,FORM_STEPS[si].f.indexOf(f),f)}).join('')+reps+'</div>';
+  bindAgrees($('#formBody'));
+  $('#formPrev').style.display=si===0?'none':'';
+  $('#formNext').textContent=si===10?'Admin অনুমোদনের জন্য পাঠান':'সামনে যান';
+  $$('#formChips [data-fstep]').forEach(function(b){b.addEventListener('click',function(){
+    S.form.step=+b.dataset.fstep;S.form.errors=[];save();renderFormParity();
+    screen('form').scrollTop=0;
+  })});
+  $$('[data-fchips]',$('#formBody')).forEach(function(row){
+    row.addEventListener('click',function(e){
+      var p=e.target.closest('.pill');if(!p)return;
+      var id=row.dataset.fchips,multi=row.dataset.multi==='1',val=p.dataset.val;
+      if(multi){var arr=Array.isArray(S.form.values[id])?S.form.values[id].slice():[];
+        var i=arr.indexOf(val);if(i>=0)arr.splice(i,1);else arr.push(val);
+        S.form.values[id]=arr;
+      }else S.form.values[id]=(S.form.values[id]===val?'':val);
+      save();renderFormParity();
+    });
+  });
+  $$('[data-finput]',$('#formBody')).forEach(function(inp){
+    inp.addEventListener('input',function(){S.form.values[inp.dataset.finput]=inp.value;save()});
+    inp.addEventListener('change',function(){S.form.values[inp.dataset.finput]=inp.value;save()});
+  });
+  $$('[data-cascade]',$('#formBody')).forEach(function(sel){
+    sel.addEventListener('change',function(){
+      S.form.values[sel.dataset.cascade]=sel.value;
+      if(sel.dataset.cascade==='addr_div'){S.form.values.addr_dist='';S.form.values.addr_upa=''}
+      if(sel.dataset.cascade==='addr_dist')S.form.values.addr_upa='';
+      save();renderFormParity();
+    });
+  });
+  $$('[data-rep]',$('#formBody')).forEach(function(inp){
+    inp.addEventListener('input',function(){
+      var rows=S.form.repeaters[inp.dataset.rep];
+      rows[+inp.dataset.row][inp.dataset.key]=inp.value;save();
+    });
+  });
+  $$('[data-repadd]',$('#formBody')).forEach(function(b){b.addEventListener('click',function(){
+    S.form.repeaters[b.dataset.repadd].push({});save();renderFormParity()})});
+  $$('[data-repdel]',$('#formBody')).forEach(function(b){b.addEventListener('click',function(){
+    S.form.repeaters[b.dataset.repdel].splice(+b.dataset.row,1);save();renderFormParity()})});
+  var pi=$('#photoInput');
+  if(pi)pi.addEventListener('change',function(){
+    if(pi.files&&pi.files[0]){
+      S.form.photo={has:true,name:pi.files[0].name,test:false};save();
+      toast('ছবি যোগ হয়েছে');renderFormParity();
+    }
+  });
+  var pt=$('#photoTest');
+  if(pt)pt.addEventListener('click',function(){
+    S.form.photo={has:true,name:'টেস্ট ছবি (faceless illustration)',test:true};save();
+    toast('টেস্ট ছবি যোগ হয়েছে');renderFormParity();
+  });
+  $('#formAutofill').addEventListener('click',autofillForm);
+  $('#formClear').addEventListener('click',function(){
+    if(this.dataset.confirm!=='1'){this.dataset.confirm='1';this.textContent='নিশ্চিত? আবার ট্যাপ করুন';return}
+    S.form=defState().form;save();renderFormParity();toast('খসড়া মুছে ফেলা হয়েছে');
+  });
+}
+function autofillForm(){
+  var v=S.form.values;
+  FORM_STEPS.forEach(function(step,si){step.f.forEach(function(f,fi){
+    var id=fieldId(si,fi),type=fieldType(f);
+    if(f.l.indexOf('ছবি')>-1||f.l.indexOf('ঘোষণা')>-1)return;
+    if(type==='multi')v[id]=[f.o[0]];
+    else if(type==='single')v[id]=f.o[0];
+    else if(type==='select')v[id]=f.o[Math.min(1,f.o.length-1)];
+    else if(type==='range')v[id]='৭০–৮০';
+    else if(type==='tel')v[id]='01XXX-XXXXXX';
+    else if(type==='email')v[id]='test@example.com';
+    else v[id]='টেস্ট ডেটা';
+  })});
+  v['f1_0']=(currentUser&&currentUser.role==='bride')?'পাত্রী':'পাত্র';
+  v['f1_4']='অবিবাহিত';v['f3_0']='বেসরকারি চাকরি';v['f6_0']='বাংলাদেশ';
+  v.addr_div='ঢাকা';v.addr_dist='ঢাকা';v.addr_upa='মিরপুর';
+  S.form.repeaters={education:[{degree:'B.Sc',inst:'টেস্ট বিশ্ববিদ্যালয়',year:'২০২২'}],
+    profession:[{title:'টেস্ট পদবী',org:'টেস্ট প্রতিষ্ঠান',since:'২০২০'}],
+    siblings:[{rel:'বোন',edu:'স্নাতক',job:'শিক্ষিকা · বিবাহিত'}]};
+  S.form.errors=[];save();renderFormParity();
+  toast('টেস্ট ডেটা বসানো হয়েছে — ছবি ও ঘোষণার সম্মতি নিজে দিতে হবে');
+}
+renderForm=renderFormParity;
+document.addEventListener('click',function(e){
+  if(e.target.closest('#formNext')){
+    e.stopPropagation();e.preventDefault();
+    var si=S.form.step,errs=validateStep(si);
+    if(errs.length){S.form.errors=errs;save();renderFormParity();screen('form').scrollTop=0;
+      toast('এই ধাপের বাধ্যতামূলক ঘরগুলো পূরণ করুন');return}
+    S.form.errors=[];
+    if(si<10){S.form.step=si+1;save();renderFormParity();screen('form').scrollTop=0;toast('খসড়া সংরক্ষিত হয়েছে')}
+    else submitForm();
+  }
+  if(e.target.closest('#formPrev')){
+    e.stopPropagation();e.preventDefault();
+    if(S.form.step>0){S.form.step--;S.form.errors=[];save();renderFormParity();screen('form').scrollTop=0}
+  }
+},true);
+function submitForm(){
+  for(var si=0;si<11;si++){
+    var errs=validateStep(si);
+    if(errs.length){S.form.step=si;S.form.errors=errs;save();renderFormParity();go('form');
+      toast('ধাপ '+bnNum(si+1)+' অসম্পূর্ণ — আগে সেটা শেষ করুন');return}
+  }
+  if(!requireAgrees(['photo','truth']))return;
+  S.own={status:'pending',complete:true,submittedAt:nowTs(),decidedAt:null,reason:'',profileId:S.own.profileId};
+  save();renderProfileState();
+  notify('Approval','Biodata জমা হয়েছে — Pending','Admin approval-এর আগে আপনার profile search-এ আসবে না, আগ্রহও প্রকাশ করা যাবে না। Admin হিসেবে Login করে approval queue থেকে অনুমোদন দেওয়া যাবে।','profile');
+  toast('Biodata admin অনুমোদনের জন্য পাঠানো হয়েছে (Pending)');
+  go('profile');
+}
+function ownGate(){
+  if(!currentUser)return{ok:false,msg:'আগে Login করুন'};
+  if(currentUser.role==='admin')return{ok:false,msg:'Admin আগ্রহ প্রকাশ করতে পারেন না'};
+  if(!S.own.complete||S.own.status==='incomplete')return{ok:false,msg:'আগে নিজের biodata সম্পূর্ণ করুন (ছবিসহ) — অসম্পূর্ণ profile দিয়ে আগ্রহ প্রকাশ করা যায় না',go:'form'};
+  if(S.own.status==='pending')return{ok:false,msg:'আপনার profile এখনো admin approval-এর অপেক্ষায় (Pending) — অনুমোদনের পর আগ্রহ প্রকাশ করা যাবে',go:'profile'};
+  if(S.own.status==='rejected')return{ok:false,msg:'আপনার profile ফেরত পাঠানো হয়েছে — ঠিক করে আবার জমা দিন',go:'form'};
+  return{ok:true};
+}
+function renderProfileState(){
+  var pct=formCompletion();
+  var txt=$('.progress text');if(txt)txt.textContent=bnNum(pct)+'%';
+  var ring=$$('.progress circle')[1];
+  if(ring)ring.setAttribute('stroke-dashoffset',String(213.6*(1-pct/100)));
+  var st=S.own.status;
+  var titles={incomplete:'Biodata অসম্পূর্ণ',pending:'Approval-এর অপেক্ষায় (Pending)',approved:'Biodata অনুমোদিত ✓',rejected:'Profile ফেরত পাঠানো হয়েছে'};
+  var descs={incomplete:'ছবিসহ ১১ ধাপ সম্পূর্ণ না হলে profile search-এ আসবে না, আগ্রহও প্রকাশ করা যাবে না।',
+    pending:'জমা হয়েছে '+(S.own.submittedAt||'')+' — admin অনুমোদন দিলে search-এ আসবে ও আগ্রহ প্রকাশ করা যাবে।',
+    approved:'আলহামদুলিল্লাহ — profile search-এ আছে, এখন আগ্রহ প্রকাশ করা যাবে।',
+    rejected:'কারণ: '+(S.own.reason||'তথ্য ঠিক করে আবার জমা দিন')};
+  if(currentUser&&(currentUser.role==='bride'||currentUser.role==='groom')){
+    $('#profileCardTitle').textContent=titles[st];
+    $('#profileCardDesc').textContent=descs[st];
+    $('#profileCardBtn').textContent=st==='approved'?'Biodata দেখুন':'Form সম্পূর্ণ করুন';
+  }
+  $$('#phone .menurow').forEach(function(r){
+    if(r.textContent.indexOf('Approval status')>-1){
+      var tag=r.querySelector('.tag');if(tag)tag.textContent=st.charAt(0).toUpperCase()+st.slice(1);
+      r.onclick=function(){toast('Approval status: '+titles[st])};
+    }
+  });
+  var warn=$('.warn',screen('print'));
+  if(warn)warn.innerHTML=S.form.photo.has?'<b>ছবি যোগ হয়েছে:</b> '+esc(S.form.photo.name)+' — ধাপ ৩-এর আগে প্রকাশ পাবে না।'
+    :'<b>ছবি বাকি আছে:</b> ছবি বাধ্যতামূলক — ছবি ছাড়া biodata জমা দেওয়া যাবে না। Form-এর ধাপ ২ থেকে ছবি যোগ করুন।';
+}
+document.addEventListener('click',function(e){
+  if(e.target.closest('#profileCardBtn')&&currentUser&&(currentUser.role==='bride'||currentUser.role==='groom')){
+    e.stopPropagation();e.preventDefault();
+    if(S.own.status==='approved')openProfile(S.own.profileId||'DM-1042','profile');else go('form');
+  }
+},true);
+
+/* ---------- admin approval queue ---------- */
+function ensureSearchProfile(id,gender,name){
+  var existing=PROFILES.filter(function(p){return p.id===id})[0];
+  if(existing)return existing;
+  var pr=makeProfile(gender,gender==='bride'?3:5,{});pr.id=id;pr.testNo=1;pr.verified=true;pr.status='approved';
+  PROFILES.unshift(pr);return pr;
+}
+function renderAdmin(){
+  var scr=screen('admin');if(!scr)return;
+  var box=$('#adminQueue',scr);
+  if(!box){box=el('<div id="adminQueue"></div>');scr.appendChild(box)}
+  var queue=[];
+  if(S.own.status==='pending')queue.push({kind:'own',id:'own',title:'নিজের biodata · '+(currentUser&&currentUser.name?currentUser.name:'টেস্ট ডেটা'),sub:'জমা: '+(S.own.submittedAt||'')+' · ছবি: '+(S.form.photo.has?'আছে':'নেই')});
+  S.managed.filter(function(m){return m.status==='pending'}).forEach(function(m){
+    queue.push({kind:'managed',id:m.id,title:m.name,sub:(m.role==='guardian'?'অভিভাবক':'ঘটক')+' পরিচালিত · '+(m.gender==='bride'?'পাত্রী':'পাত্র')+' · জমা: '+(m.submittedAt||'টেস্ট ডেটা')})});
+  PROFILES.filter(function(pr){return (S.profileStatus[pr.id]||pr.status)==='pending'||(S.profileStatus[pr.id]||pr.status)==='incomplete'})
+    .forEach(function(pr){queue.push({kind:'profile',id:pr.id,title:(pr.gender==='bride'?'পাত্রী':'পাত্র')+' · ID '+pr.id+' · টেস্ট ডেটা '+bnNum(pr.testNo),
+      sub:statusPill(S.profileStatus[pr.id]||pr.status)+' '+esc(pr.edu)+' · '+esc(pr.district)})});
+  var stats=$$('.statcard b',scr);
+  if(stats[0])stats[0].textContent=bnNum(queue.length);
+  $$('.menurow',scr).forEach(function(r){if(r.textContent.indexOf('approval queue')>-1){var t=r.querySelector('.tag');if(t)t.textContent=bnNum(queue.length)}});
+  if(stats[1])stats[1].textContent=bnNum(approvedCount());
+  if(stats[2])stats[2].textContent=bnNum(S.accounts.length);
+  if(stats[3])stats[3].textContent=bnNum(S.services.length+S.enquiries.length);
+  box.innerHTML='<h3 class="sec" style="margin-top:16px">Biodata approval queue</h3>'+
+   '<p style="color:#7a76a6;font-size:13px;margin:0 0 12px">Pending/incomplete profile search-এ আসে না। Approve করলেই search-এ যাবে ও মালিক notification পাবেন; Reject করলে কারণসহ ফেরত যাবে।</p>'+
+   '<div class="card">'+(queue.length?queue.map(function(q){
+     return '<div class="queueitem"><h4 style="margin:0 0 3px">'+esc(q.title)+'</h4><p>'+q.sub+'</p>'+
+      '<div class="field" style="margin:10px 0 0"><input class="input" placeholder="Reject-এর কারণ (reject করলে লিখুন)" data-reason="'+q.kind+':'+q.id+'"></div>'+
+      '<div class="minirow"><button class="pill on" data-approve="'+q.kind+':'+q.id+'">Approve করুন</button>'+
+      '<button class="pill" data-reject="'+q.kind+':'+q.id+'">Reject করুন</button></div></div>';
+   }).join(''):'<p>Queue খালি — কোনো pending biodata নেই।</p>')+'</div>'+
+   '<h3 class="sec">Service ও package অনুরোধ</h3><div class="card">'+
+   (S.services.length||S.enquiries.length?
+     S.services.map(function(r){return '<div class="queueitem"><h4 style="margin:0">'+esc(r.service)+'</h4><p>'+esc(r.summary)+' · '+esc(r.at)+'</p></div>'}).join('')+
+     S.enquiries.map(function(r){return '<div class="queueitem"><h4 style="margin:0">'+esc(r.title)+'</h4><p>'+esc(r.items.join(', '))+' · মোট ৳'+bnNum(r.total.toLocaleString('en-IN'))+' · '+esc(r.at)+'</p></div>'}).join('')
+     :'<p>এখনো কোনো service/package অনুরোধ আসেনি।</p>')+'</div>';
+  function decide(kind,id,approve,reason){
+    if(kind==='own'){
+      S.own.status=approve?'approved':'rejected';S.own.decidedAt=nowTs();S.own.reason=reason||'';
+      if(approve){
+        var gid=S.own.profileId||'DM-OWN1';S.own.profileId=gid;
+        ensureSearchProfile(gid,genderVal()==='পাত্রী'?'bride':'groom');
+        S.profileStatus[gid]='approved';
+      }else if(S.own.profileId)S.profileStatus[S.own.profileId]='incomplete';
+      notify('Approval',approve?'Profile approved হয়েছে':'Profile ফেরত পাঠানো হয়েছে',
+        approve?'আলহামদুলিল্লাহ — আপনার biodata এখন search-এ আছে, আগ্রহ প্রকাশ করা যাবে।':'কারণ: '+(reason||'তথ্য ঠিক করে আবার জমা দিন'),'profile');
+    }else if(kind==='managed'){
+      var m=S.managed.filter(function(x){return x.id===id})[0];if(!m)return;
+      m.status=approve?'approved':'rejected';m.decidedAt=nowTs();m.reason=reason||'';
+      if(approve){m.profileId=m.profileId||uid('DM');ensureSearchProfile(m.profileId,m.gender);S.profileStatus[m.profileId]='approved'}
+      else if(m.profileId)S.profileStatus[m.profileId]='incomplete';
+      notify('Approval',approve?'পরিচালিত profile approved':'পরিচালিত profile ফেরত পাঠানো হয়েছে',
+        m.name+(approve?' এখন search-এ আছে।':' — কারণ: '+(reason||'তথ্য ঠিক করুন')),m.role);
+    }else{
+      S.profileStatus[id]=approve?'approved':'rejected';
+      var pr=profileById(id);pr.status=S.profileStatus[id];if(approve)pr.verified=true;
+      notify('Approval',approve?'Biodata approved: '+id:'Biodata rejected: '+id,
+        approve?'এই biodata এখন search results-এ দেখা যাবে।':'এই biodata search-এ আসবে না। কারণ: '+(reason||'—'),'results');
+    }
+    save();refreshResults();renderProfileState();renderAdmin();renderManaged('guardian');renderManaged('ghotok');
+    toast(approve?'Approved — এখন search-এ আছে':'Rejected — search থেকে বাইরে থাকবে');
+  }
+  $$('[data-approve]',box).forEach(function(b){b.addEventListener('click',function(){
+    var p=b.dataset.approve.split(':');decide(p[0],p[1],true,'')})});
+  $$('[data-reject]',box).forEach(function(b){b.addEventListener('click',function(){
+    var p=b.dataset.reject.split(':');
+    var reason=($('[data-reason="'+b.dataset.reject+'"]',box)||{}).value||'';
+    decide(p[0],p[1],false,reason.trim())})});
+}
+
+/* ---------- interest + staged disclosure + chat/kazi gates ---------- */
+function interestOf(id){return S.interests[id]||{state:'none',stage:2}}
+function maxStage(){var m=2;Object.keys(S.interests).forEach(function(k){m=Math.max(m,S.interests[k].stage||2)});return m}
+function renderInterest(){
+  var pr=currentProfile,scr=screen('biodata');
+  var box=$('#interestBox',scr);
+  if(!box){box=el('<div id="interestBox" style="margin-top:12px"></div>');
+    $('#interestBtn').parentNode.insertBefore(box,$('#interestBtn').nextSibling)}
+  var it=interestOf(pr.id),stage=it.stage||2;
+  $$('#bioStageBar i').forEach(function(bar,i){bar.classList.toggle('done',i<stage)});
+  $('#bioStageNote').textContent='নীতিমালা: ধাপ '+bnNum(stage)+' পর্যন্ত খোলা — '+
+    (stage>=5?'ম্যাচ নিশ্চিত, কাজী বাছাই করা যাবে।':stage>=4?'অভিভাবকের যোগাযোগ ও কাজীর তালিকা খোলা।':
+     stage>=3?'নাম, ছবি ও chat খোলা; মোবাইল ধাপ ৪-এ।':'আগ্রহ ও সম্মতির পর ধাপ ৩ (নাম/ছবি/chat), পরিবারের সম্মতিতে ধাপ ৪ (যোগাযোগ/কাজী) খুলবে।');
+  var locks=$$('.lockrow',scr);
+  if(locks[0])locks[0].innerHTML=stage>=3
+    ?'<div><b>পূর্ণ নাম ও ছবি খোলা ✓</b><span>'+(pr.gender==='bride'?'পাত্রী':'পাত্র')+' · টেস্ট ডেটা '+bnNum(pr.testNo)+' (পূর্ণ নাম টেস্ট ডেটায় দেওয়া নেই) · ছবি সম্মতিতে দেখানো হচ্ছে</span></div>'
+    :'<div><b>ছবি ও পূর্ণ নাম</b><span>ধাপ ৩ · দুই পক্ষের সম্মতির পর</span></div>';
+  if(locks[1])locks[1].innerHTML=stage>=4
+    ?'<div><b>অভিভাবকের যোগাযোগ খোলা ✓</b><span>মোবাইল: 01XXX-XXXX'+bnNum(pr.testNo)+' (টেস্ট ডেটা)</span></div>'
+    :'<div><b>অভিভাবকের যোগাযোগ</b><span>ধাপ ৪ · পরিবারের সম্মতির পর</span></div>';
+  var gate=ownGate(),h='';
+  if(it.state==='none'){
+    h='<div class="card"><h4>আগ্রহ প্রকাশ</h4><p>'+(gate.ok?'আপনার profile সম্পূর্ণ ও approved — আগ্রহ পাঠানো যাবে। অপর পক্ষ সম্মতি দিলে ধাপ ৩ খুলবে।'
+      :esc(gate.msg))+'</p>'+(gate.ok?'':'<button class="pill on" data-gogate="'+(gate.go||'profile')+'" style="margin-top:10px">সেখানে যান</button>')+'</div>';
+    $('#interestBtn').textContent='আগ্রহ প্রকাশ করুন';
+  }else if(it.state==='received'){
+    h='<div class="card"><h4>আপনার কাছে আগ্রহ এসেছে</h4><p>সম্মতি দিলে ধাপ ৩ খুলবে — নাম, ছবি ও chat। না দিলে কিছুই খুলবে না।</p>'+
+      agreeHtml('stage3')+'<div class="minirow"><button class="pill on" id="intAccept">সম্মতি দিই (ধাপ ৩)</button>'+
+      '<button class="pill" id="intDecline">সম্মতি দিই না</button></div></div>';
+    $('#interestBtn').textContent='আগ্রহের সিদ্ধান্ত নিচে দিন';
+  }else if(it.state==='sent'){
+    h='<div class="card"><h4>আগ্রহ পাঠানো হয়েছে — অপেক্ষমাণ</h4><p>অপর পক্ষ সম্মতি দিলে ধাপ ৩ খুলবে। টেস্টের জন্য অপর পক্ষের সিদ্ধান্ত এখান থেকে দেওয়া যাবে:</p>'+
+      '<div class="minirow"><button class="pill on" id="intAccept">অপর পক্ষ সম্মতি দিলেন (টেস্ট)</button>'+
+      '<button class="pill" id="intDecline">অপর পক্ষ সম্মতি দিলেন না (টেস্ট)</button></div></div>';
+    $('#interestBtn').textContent='আগ্রহ পাঠানো হয়েছে ✓';
+  }else if(it.state==='declined'){
+    h='<div class="card"><h4>সম্মতি পাওয়া যায়নি</h4><p>নীতিমালা অনুযায়ী নাম, ছবি, chat — কিছুই খুলবে না। অন্য biodata দেখুন।</p></div>';
+    $('#interestBtn').textContent='সম্মতি পাওয়া যায়নি';
+  }else if(it.state==='accepted'){
+    h='<div class="card"><h4>ধাপ ৩ খোলা ✓</h4><p>নাম, ছবি ও chat খোলা। পরিবারের সম্মতি হলে ধাপ ৪তে অভিভাবকের যোগাযোগ ও কাজীর তালিকা খুলবে।</p>'+
+      agreeHtml('contact')+'<div class="minirow"><button class="pill on" id="intChat">Chat করুন</button></div>'+
+      agreeHtml('stage4')+'<div class="minirow"><button class="pill on" id="intFamily">পরিবারের সম্মতি হয়েছে (ধাপ ৪)</button></div></div>';
+    $('#interestBtn').textContent='ধাপ ৩ চলছে ✓';
+  }else if(it.state==='family'){
+    h='<div class="card"><h4>ধাপ ৪ খোলা ✓</h4><p>অভিভাবকের যোগাযোগ ও কাজীর তালিকা খোলা। ম্যাচ নিশ্চিত হলে ধাপ ৫।</p>'+
+      agreeHtml('contact')+'<div class="minirow"><button class="pill on" id="intChat">Chat করুন</button>'+
+      '<button class="pill on" id="intKazi">কাজী বাছাই করুন</button>'+
+      '<button class="pill" id="intMatch">ম্যাচ নিশ্চিত (ধাপ ৫)</button></div></div>';
+    $('#interestBtn').textContent='ধাপ ৪ চলছে ✓';
+  }else if(it.state==='matched'){
+    h='<div class="card"><h4>ম্যাচ নিশ্চিত ✓ (ধাপ ৫)</h4><p>আলহামদুলিল্লাহ। এখন এলাকা অনুযায়ী কাজী বাছাই করুন।</p>'+
+      agreeHtml('contact')+'<div class="minirow"><button class="pill on" id="intChat">Chat করুন</button>'+
+      '<button class="pill on" id="intKazi">কাজী বাছাই করুন</button></div></div>';
+    $('#interestBtn').textContent='ম্যাচ নিশ্চিত ✓';
+  }
+  box.innerHTML=h;bindAgrees(box);bindGo(box);
+  var gg=$('[data-gogate]',box);if(gg)gg.addEventListener('click',function(){go(gg.dataset.gogate)});
+  function setInterest(state,stage){
+    S.interests[pr.id]={state:state,stage:stage,at:nowTs()};save();renderInterest();
+  }
+  var acc=$('#intAccept',box);if(acc)acc.addEventListener('click',function(){
+    if(it.state==='received'&&!requireAgrees(['stage3']))return;
+    setInterest('accepted',3);
+    notify('আগ্রহ','ধাপ ৩ খুলেছে',pr.id+'-এর সঙ্গে নাম, ছবি ও chat খুলেছে। মোবাইল ধাপ ৪-এ।','biodata',pr.id);
+    toast('ধাপ ৩ খুলেছে — chat করা যাবে');
+  });
+  var dec=$('#intDecline',box);if(dec)dec.addEventListener('click',function(){
+    setInterest('declined',2);toast('সম্মতি দেওয়া হয়নি — তথ্য lock থাকবে')});
+  var fam=$('#intFamily',box);if(fam)fam.addEventListener('click',function(){
+    if(!requireAgrees(['stage4']))return;
+    setInterest('family',4);
+    notify('আগ্রহ','ধাপ ৪ খুলেছে','অভিভাবকের যোগাযোগ ও কাজীর তালিকা এখন খোলা।','kazi');
+    toast('ধাপ ৪ খুলেছে — কাজীর তালিকা খোলা');
+  });
+  var mat=$('#intMatch',box);if(mat)mat.addEventListener('click',function(){
+    setInterest('matched',5);toast('ম্যাচ নিশ্চিত — ধাপ ৫')});
+  var chat=$('#intChat',box);if(chat)chat.addEventListener('click',function(){
+    if(!requireAgrees(['contact']))return;openProfileChat(pr)});
+  var kz=$('#intKazi',box);if(kz)kz.addEventListener('click',function(){
+    if(!requireAgrees(['contact']))return;go('kazi')});
+}
+document.addEventListener('click',function(e){
+  if(e.target.closest('#interestBtn')){
+    e.stopPropagation();e.preventDefault();
+    var pr=currentProfile,it=interestOf(pr.id);
+    if(it.state!=='none'){toast('এই biodata-র অবস্থা নিচে দেখুন');return}
+    var gate=ownGate();
+    if(!gate.ok){toast(gate.msg);if(gate.go)go(gate.go);return}
+    S.interests[pr.id]={state:'sent',stage:2,at:nowTs()};save();renderInterest();
+    notify('আগ্রহ','আগ্রহ পাঠানো হয়েছে',pr.id+'-তে আগ্রহ পাঠানো হয়েছে — সম্মতি এলে ধাপ ৩ খুলবে।','biodata',pr.id);
+    toast(pr.id+'-তে আগ্রহ পাঠানো হয়েছে');
+  }
+},true);
+var _setCurrent=setCurrentProfile;
+setCurrentProfile=function(id){_setCurrent(id);renderInterest()};
+function openProfileChat(pr){
+  var it=interestOf(pr.id);
+  if((it.stage||2)<3){toast('Chat ধাপ ৩-এর আগে খুলবে না');return}
+  var idx=MSGS.findIndex(function(m){return m.profileId===pr.id});
+  if(idx<0){
+    MSGS.unshift({icon:pr.gender,cls:pr.gender==='bride'?'m-bride':'m-groom',
+      t:(pr.gender==='bride'?'পাত্রী':'পাত্র')+' · '+pr.id,p:'ধাপ ৩ খুলেছে — আসসালামু আলাইকুম বলে শুরু করুন',
+      time:'এখন',unread:0,tag:'ধাপ '+bnNum(it.stage),profileId:pr.id,
+      meta:'ধাপ '+bnNum(it.stage)+' · সম্মতিতে খোলা',
+      lock:'<b>নীতিমালা:</b> chat খুলেছে দুই পক্ষের সম্মতিতে (ধাপ ৩)। ফোন নম্বর ধাপ ৪-এ, পরিবারের সম্মতির পরেই প্রকাশ পাবে।',
+      thread:[{from:'them',text:'আসসালামু আলাইকুম। ধাপ ৩-তে সম্মতি দেওয়ার জন্য জাযাকাল্লাহু খাইরান।',time:'এখন'}]});
+    idx=0;
+  }
+  renderMsgs();openChat(idx);
+}
+if(S.msgs&&S.msgs.length){MSGS.splice.apply(MSGS,[0,MSGS.length].concat(S.msgs));renderMsgs()}
+$('#chatForm').addEventListener('submit',function(){setTimeout(function(){S.msgs=MSGS;save()},50)});
+
+/* kazi: stage-4 gate + division/district/area cascade */
+var KAZI_GEO={'ধানমন্ডি':['ঢাকা','ঢাকা'],'উত্তরা':['ঢাকা','ঢাকা'],'মিরপুর':['ঢাকা','ঢাকা'],'গাজীপুর':['ঢাকা','গাজীপুর'],
+ 'নারায়ণগঞ্জ':['ঢাকা','নারায়ণগঞ্জ'],'চট্টগ্রাম':['চট্টগ্রাম','চট্টগ্রাম'],'কুমিল্লা':['চট্টগ্রাম','কুমিল্লা'],
+ 'সিলেট':['সিলেট','সিলেট'],'খুলনা':['খুলনা','খুলনা'],'যশোর':['খুলনা','যশোর'],'রাজশাহী':['রাজশাহী','রাজশাহী'],'বরিশাল':['বরিশাল','বরিশাল']};
+function renderKaziParity(){
+  var scr=screen('kazi');if(!scr)return;
+  var stage=maxStage();
+  var box=$('#kaziBox',scr);
+  if(!box){box=el('<div id="kaziBox"></div>');scr.appendChild(box)}
+  if(stage<4){
+    box.innerHTML='<div class="lockcard"><h4>🔒 কাজীর তালিকা এখনো lock</h4>'+
+     '<p>ম্যাচ ধাপ ৪-এ (পরিবারের সম্মতি) পৌঁছালে এলাকা অনুযায়ী কাজীর তালিকা খুলবে। এখন সর্বোচ্চ ধাপ '+bnNum(stage)+' চলছে। '+
+     'আগ্রহ → সম্মতি (ধাপ ৩) → পরিবারের সম্মতি (ধাপ ৪) — এই ক্রমেই খুলবে।</p>'+
+     '<button class="pill on" data-go="results" style="margin-top:12px">Biodata দেখুন</button></div>';
+    $('#kaziList').innerHTML='';bindGo(box);return;
+  }
+  var div=S.kaziDiv||'',dist=S.kaziDist||'';
+  function opts(list,cur,ph){return '<option value="">'+ph+'</option>'+list.map(function(o){
+    return '<option'+(cur===o?' selected':'')+'>'+esc(o)+'</option>'}).join('')}
+  box.innerHTML='<div class="okbox">ধাপ '+bnNum(stage)+' খোলা — এলাকা অনুযায়ী কাজী বাছাই করা যাবে। কাজী ঘটক থেকে আলাদা।'+
+    (S.kazi?'<br><b>বেছে নেওয়া কাজী:</b> '+esc(S.kazi):'')+'</div>'+
+   '<div class="field"><label>বিভাগ</label><select class="select" id="kaziDiv">'+opts(Object.keys(GEO),div,'সব বিভাগ')+'</select></div>'+
+   '<div class="field"><label>জেলা</label><select class="select" id="kaziDist">'+opts(GEO[div]||[],dist,'সব জেলা')+'</select></div>'+
+   agreeHtml('contact');
+  bindAgrees(box);
+  $('#kaziDiv',box).addEventListener('change',function(){S.kaziDiv=this.value;S.kaziDist='';save();renderKaziParity()});
+  $('#kaziDist',box).addEventListener('change',function(){S.kaziDist=this.value;save();renderKaziParity()});
+  var q=($('#kaziSearch').value||'').trim();
+  var items=KAZI.filter(function(k){
+    var area=k[1].split(',')[0].trim(),g=KAZI_GEO[area]||['',''];
+    if(div&&g[0]!==div)return false;
+    if(dist&&g[1]!==dist)return false;
+    return !q||(k[0]+k[1]).indexOf(q)>-1;
+  });
+  $('#kaziList').innerHTML=items.length?items.map(function(k){
+    return '<div class="card svcitem"><span class="medallion m-groom">'+ICONS.groom+'</span><div style="flex:1"><h4>'+esc(k[0])+
+     ' <span class="testtag">টেস্ট ডেটা</span></h4><p>'+esc(k[1])+' · '+esc(k[2])+'</p>'+
+     '<div class="minirow"><button class="pill on" data-kazipick="'+esc(k[0])+'">'+(S.kazi===k[0]?'বেছে নেওয়া হয়েছে ✓':'এই কাজী বাছাই করুন')+'</button>'+
+     '<button class="pill" data-toast="Call: '+esc(k[2])+'">Call</button></div></div></div>';
+  }).join(''):'<p class="empty" style="display:block">এই বিভাগ/জেলা/এলাকায় কাজী পাওয়া যায়নি।</p>';
+  bindGo($('#kaziList'));
+  $$('#kaziList [data-kazipick]').forEach(function(b){b.addEventListener('click',function(){
+    if(!requireAgrees(['contact']))return;
+    S.kazi=b.dataset.kazipick;save();renderKaziParity();
+    notify('Notice','কাজী বেছে নেওয়া হয়েছে',S.kazi+' ম্যাচের সঙ্গে সংরক্ষিত হয়েছে।','kazi');
+    toast(S.kazi+' সংরক্ষিত হয়েছে');
+  })});
+}
+renderKazi=function(){renderKaziParity()};
+
+/* ---------- special services: declaration + checklist forms ---------- */
+var SVC_FORMS=[
+ {key:'verification',topics:['ঠিকানা যাচাই','পরিবার যাচাই','দ্বীনদারী','হালাল উপার্জন','কর্মস্থল যাচাই','শিক্ষা যাচাই']},
+ {key:'coordination',topics:['প্রাথমিক যোগাযোগ','পারিবারিক আলোচনা','সাক্ষাতের ব্যবস্থা','সিদ্ধান্তে সহায়তা']},
+ {key:'event',topics:['প্রথম সাক্ষাৎ','পারিবারিক আলোচনা','আকদ ব্যবস্থাপনা','বিশেষ সমন্বয়']}
+];
+function renderServices(){
+  var scr=screen('services');
+  $('#svcList').innerHTML=SVC_LIST.map(function(s,i){
+    var f=SVC_FORMS[i];
+    return '<div class="card"><div class="svcitem"><span class="medallion '+s.cls+'">'+ICONS[s.icon]+'</span>'+
+     '<div style="flex:1"><h4>'+s.t+'</h4><p>'+s.d+'</p>'+
+     (s.steps?'<div class="steps3">'+s.steps.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>':'')+
+     '<button class="pill on" style="margin-top:11px" data-svcopen="'+i+'">সার্ভিস নিন — ফর্ম খুলুন</button></div></div>'+
+     '<div id="svcForm-'+i+'" style="display:none;margin-top:14px"></div></div>';
+  }).join('')+'<div id="svcSaved"></div>';
+  $$('#svcList [data-svcopen]').forEach(function(b){b.addEventListener('click',function(){
+    var i=+b.dataset.svcopen,box=$('#svcForm-'+i);
+    if(box.style.display!=='none'){box.style.display='none';return}
+    box.style.display='block';renderSvcForm(i,box);
+  })});
+  renderSvcSaved();
+}
+function renderSvcSaved(){
+  var box=$('#svcSaved');if(!box)return;
+  box.innerHTML=S.services.length?'<h3 class="sec" style="margin-top:16px">আমার service অনুরোধ</h3>'+
+    S.services.map(function(r,i){return '<div class="card"><h4>'+esc(r.service)+'</h4><p>'+esc(r.summary)+'</p>'+
+     '<p style="margin-top:6px"><span class="statuspill pending">অনুরোধ সংরক্ষিত</span> <span class="time">'+esc(r.at)+'</span></p>'+
+     '<div class="minirow"><button class="pill" data-svcwithdraw="'+i+'">অনুরোধ প্রত্যাহার করুন</button></div></div>'}).join(''):'';
+  $$('#svcSaved [data-svcwithdraw]').forEach(function(b){b.addEventListener('click',function(){
+    S.services.splice(+b.dataset.svcwithdraw,1);save();renderSvcSaved();toast('অনুরোধ প্রত্যাহার করা হয়েছে')})});
+}
+function renderSvcForm(i,box){
+  var f=SVC_FORMS[i],decl=null,topics=[];
+  var specific='';
+  if(f.key==='verification')specific=
+    '<div class="field"><label>কার যাচাই হবে? <span class="req">*</span></label><select class="select" id="svcWho"><option value="">বেছে নিন</option><option>নিজের</option><option>অপর পক্ষের</option><option>দুই পক্ষেরই</option></select></div>'+
+    '<div class="field"><label>যাচাইয়ের ঠিকানা <span class="req">*</span></label><textarea class="input" id="svcAddr" placeholder="বাসা/এলাকার ঠিকানা"></textarea></div>'+
+    '<div id="svcWork"></div>'+
+    '<div class="field"><label>আপত্তি থাকলে জানান (ঐচ্ছিক)</label><textarea class="input" id="svcObject" placeholder="যেমন: কর্মস্থলে যাওয়া যাবে না"></textarea><p class="hint">আপত্তি থাকলে সেই অংশের যাচাই শুরু হবে না।</p></div>';
+  else if(f.key==='coordination')specific=
+    '<div class="field"><label>কাদের মধ্যে সমন্বয়? <span class="req">*</span></label><input class="input" id="svcWho" placeholder="যেমন: দুই পরিবারের মধ্যে"></div>'+
+    '<div class="field"><label>এখন কোন পর্যায়ে? <span class="req">*</span></label><select class="select" id="svcStage"><option value="">বেছে নিন</option><option>সূচনা</option><option>অগ্রগতি</option><option>পরিণতি</option></select></div>';
+  else specific=
+    '<div class="field"><label>অনুষ্ঠানের ধরন <span class="req">*</span></label><select class="select" id="svcWho"><option value="">বেছে নিন</option><option>প্রথম সাক্ষাৎ</option><option>পারিবারিক আলোচনা</option><option>আকদ</option></select></div>'+
+    '<div class="field"><label>সম্ভাব্য তারিখ <span class="req">*</span></label><input class="input" type="date" id="svcDate"></div>'+
+    '<div class="field"><label>এলাকা / জেলা <span class="req">*</span></label><input class="input" id="svcAddr" placeholder="যেমন: মিরপুর, ঢাকা"></div>';
+  box.innerHTML='<div class="field"><label>ঘোষণা: আমি সার্ভিসের নিয়ম মেনে সঠিক তথ্য দিচ্ছি <span class="req">*</span></label>'+
+   '<div class="segyn" id="svcDecl"><button type="button" data-d="yes">হ্যাঁ, সম্মত</button><button type="button" data-d="no">না</button></div>'+
+   '<p class="hint" id="svcDeclNote">“না” বাছলে অনুরোধ পাঠানো যাবে না।</p></div>'+specific+
+   '<div class="field"><label>কোন কোন বিষয়ে সার্ভিস চান? <span class="req">*</span></label><div class="pillrow" id="svcTopics">'+
+   f.topics.map(function(t){return '<button type="button" class="pill" data-topic="'+esc(t)+'">'+esc(t)+'</button>'}).join('')+'</div></div>'+
+   (f.key==='verification'?agreeHtml('verification'):'')+agreeHtml('service')+
+   '<div id="svcErr"></div><button class="btn" id="svcSubmit" type="button">অনুরোধ সংরক্ষণ করুন</button>';
+  bindAgrees(box);
+  $$('#svcDecl button',box).forEach(function(b){b.addEventListener('click',function(){
+    decl=b.dataset.d;
+    $$('#svcDecl button',box).forEach(function(x){x.classList.toggle('on',x===b)});
+    $('#svcDeclNote',box).textContent=decl==='no'?'ঘোষণায় সম্মতি না দিলে অনুরোধ পাঠানো যাবে না।':'ধন্যবাদ — বাকি তথ্য পূরণ করুন।';
+  })});
+  $$('#svcTopics .pill',box).forEach(function(p){p.addEventListener('click',function(){
+    var t=p.dataset.topic,i2=topics.indexOf(t);
+    if(i2>=0)topics.splice(i2,1);else topics.push(t);
+    p.classList.toggle('on',i2<0);
+    var work=$('#svcWork',box);
+    if(work)work.innerHTML=topics.indexOf('কর্মস্থল যাচাই')>-1
+      ?'<div class="field"><label>কর্মস্থলের ঠিকানা <span class="req">*</span></label><textarea class="input" id="svcWorkAddr" placeholder="প্রতিষ্ঠানের নাম ও ঠিকানা"></textarea></div>':'';
+  })});
+  $('#svcSubmit',box).addEventListener('click',function(){
+    var errs=[];
+    if(decl!=='yes')errs.push('ঘোষণায় “হ্যাঁ, সম্মত” বেছে নিন');
+    if(!topics.length)errs.push('কমপক্ষে একটি বিষয় বেছে নিন');
+    var who=($('#svcWho',box)||{}).value||'';
+    if(!who.trim())errs.push(f.key==='coordination'?'কাদের মধ্যে সমন্বয় লিখুন':'প্রথম ঘরটি পূরণ করুন');
+    if(f.key==='verification'){
+      if(!($('#svcAddr',box).value||'').trim())errs.push('যাচাইয়ের ঠিকানা দিন');
+      if(topics.indexOf('কর্মস্থল যাচাই')>-1&&!($('#svcWorkAddr',box)&&$('#svcWorkAddr',box).value.trim()))errs.push('কর্মস্থলের ঠিকানা দিন');
+      if(!(S.agreements.verification&&S.agreements.verification.agree))errs.push('সরাসরি যাচাইয়ের সম্মতি দিন');
+    }
+    if(f.key==='coordination'&&!$('#svcStage',box).value)errs.push('পর্যায় বেছে নিন');
+    if(f.key==='event'){
+      if(!$('#svcDate',box).value)errs.push('সম্ভাব্য তারিখ দিন');
+      if(!($('#svcAddr',box).value||'').trim())errs.push('এলাকা / জেলা দিন');
+    }
+    if(!(S.agreements.service&&S.agreements.service.agree))errs.push('সার্ভিসের ঘোষণায় সম্মতি দিন');
+    if(errs.length){$('#svcErr',box).innerHTML='<div class="errbox">'+errs.map(esc).join('<br>')+'</div>';return}
+    var summary=who+' · '+topics.join(', ')+
+      (f.key==='event'?' · '+$('#svcDate',box).value+' · '+$('#svcAddr',box).value:'')+
+      (f.key==='coordination'?' · পর্যায়: '+$('#svcStage',box).value:'');
+    S.services.unshift({service:SVC_LIST[i].t,summary:summary,topics:topics,at:nowTs()});
+    save();renderSvcSaved();
+    notify('Notice','Service অনুরোধ সংরক্ষিত',SVC_LIST[i].t+' — Dream Marriage যোগাযোগ করে পরের ধাপ জানাবে।','services');
+    toast('Service অনুরোধ সংরক্ষিত হয়েছে');
+    box.style.display='none';
+  });
+}
+
+/* ---------- packages enquiry ---------- */
+var enquirySel=null;
+function renderPackages(){
+  $$('#pkgList .pkg').forEach(function(card,i){
+    var btn=card.querySelector('button');if(!btn||btn.dataset.pk)return;btn.dataset.pk=1;
+    btn.removeAttribute('data-toast');
+    btn.addEventListener('click',function(){
+      var p=PACKAGES[i];
+      enquirySel={title:p.t+' Package',items:p.items.slice(),total:p.price};
+      showEnquiry();
+    });
+  });
+  var qc=$('#queryCard');
+  if(qc&&!$('#qAgree',qc)){
+    var d=el('<div id="qAgree"></div>');
+    qc.insertBefore(d,$('#qSend'));
+    var list=el('<div id="enquirySaved" style="margin-top:14px"></div>');
+    screen('packages').appendChild(list);
+  }
+  renderEnquiries();
+}
+function showEnquiry(){
+  var qc=$('#queryCard');qc.style.display='block';
+  var sel=enquirySel||customSelection();
+  $('#qAgree').innerHTML='<div class="okbox"><b>'+esc(sel.title)+'</b><br>'+sel.items.map(esc).join('<br>')+
+    '<br><b>মোট ন্যূনতম খরচ: ৳'+bnNum(sel.total.toLocaleString('en-IN'))+'</b> — এই তথ্যসহই জিজ্ঞাসা যাবে।</div>'+agreeHtml('package');
+  bindAgrees(qc);
+  qc.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function customSelection(){
+  var items=[],total=0;
+  CUSTOM.forEach(function(c,i){if(customOn[i]){items.push(c.t);total+=c.price}});
+  return {title:'Custom Package',items:items,total:total};
+}
+function renderEnquiries(){
+  var box=$('#enquirySaved');if(!box)return;
+  box.innerHTML=S.enquiries.length?'<h3 class="sec">আমার package জিজ্ঞাসা</h3>'+
+    S.enquiries.map(function(r){return '<div class="card"><h4>'+esc(r.title)+'</h4><p>'+r.items.map(esc).join(', ')+
+     '<br><b>মোট: ৳'+bnNum(r.total.toLocaleString('en-IN'))+'</b> · '+esc(r.at)+'</p></div>'}).join(''):'';
+}
+document.addEventListener('click',function(e){
+  if(e.target.closest('#customQueryBtn')){
+    var sel=customSelection();
+    if(!sel.items.length){e.stopPropagation();e.preventDefault();toast('আগে কমপক্ষে একটি সেবা বেছে নিন');return}
+    enquirySel=sel;setTimeout(showEnquiry,60);
+  }
+  if(e.target.closest('#qSend')){
+    e.stopPropagation();e.preventDefault();
+    var sel=enquirySel||customSelection();
+    if(!sel.items.length){toast('আগে package বা সেবা বেছে নিন');return}
+    if(!$('#qName').value.trim()||!$('#qContact').value.trim()){toast('নাম ও ফোন/ইমেইল দিন');return}
+    if(!requireAgrees(['package']))return;
+    S.enquiries.unshift({title:sel.title,items:sel.items,total:sel.total,
+      name:$('#qName').value.trim(),contact:$('#qContact').value.trim(),msg:$('#qMsg').value.trim(),at:nowTs()});
+    save();renderEnquiries();
+    notify('Notice','Package জিজ্ঞাসা পাঠানো হয়েছে',sel.title+' · মোট ৳'+bnNum(sel.total.toLocaleString('en-IN')),'packages');
+    toast('জিজ্ঞাসা সংরক্ষিত হয়েছে — মোট ৳'+bnNum(sel.total.toLocaleString('en-IN')));
+  }
+},true);
+
+/* ---------- kufu quiz: compute from answers ---------- */
+function renderQuiz(){
+  $('#quizBody').innerHTML='<div class="card">'+QUIZ.map(function(q,qi){
+    return '<div class="field"><label>'+esc(q.l)+' <span class="req">*</span></label><div class="pillrow" data-quiz="'+qi+'">'+
+     q.o.map(function(o){return '<button type="button" class="pill'+(S.quiz.answers[qi]===o?' on':'')+'" data-val="'+esc(o)+'">'+esc(o)+'</button>'}).join('')+
+     '</div></div>'}).join('')+'<p class="hint">প্রতিটি প্রশ্নে একটাই উত্তর — আগে থেকে বেছে দেওয়া নেই। উত্তর দিলেই হিসাব বদলাবে।</p></div>';
+  $$('#quizBody [data-quiz]').forEach(function(row){
+    row.addEventListener('click',function(e){
+      var p=e.target.closest('.pill');if(!p)return;
+      S.quiz.answers[row.dataset.quiz]=p.dataset.val;save();renderQuiz();
+      if(S.quiz.result)runQuiz(false);
+    });
+  });
+  $('#quizMin').value=S.quiz.min;$('#quizMinOut').textContent=bnNum(S.quiz.min)+'%';
+  if(S.quiz.result)runQuiz(false);
+}
+function quizScores(pr){
+  var a=S.quiz.answers;
+  var incomeBand=a[0]==='৩০ হাজারের নিচে'?20000:a[0]==='৩০–৬০ হাজার'?45000:a[0]==='৬০ হাজার–১ লাখ'?80000:130000;
+  var fin=Math.max(5,100-Math.round(Math.abs(pr.income-incomeBand)/1800));
+  var eduLevels={'HSC':1,'স্নাতক':2,'আলিম / ফাজিল':2,'স্নাতকোত্তর':3,'ডাক্তার / ইঞ্জিনিয়ার':4};
+  var myEdu=eduLevels[a[1]]||2,prEdu=eduLevels[pr.edu]||2;
+  var edu=Math.max(10,100-Math.abs(myEdu-prEdu)*22);
+  var fam=pr.familyScore;
+  var deen=a[3]==='হাফেজ / আলেম পরিবার'?(pr.deen.indexOf('হাফেজ / আলেম')>-1?95:55)
+    :a[3]==='নামাজি ও পর্দানশীল'?(pr.deen.indexOf('পর্দানশীল')>-1?92:70):pr.deenScore;
+  var life=a[4]==='উচ্চ'?pr.fitScore:a[4]==='সাধারণ'?Math.max(20,110-pr.fitScore):Math.round((pr.fitScore+70)/2);
+  var loc=a[5]==='ঢাকা'?(pr.district==='ঢাকা'?95:45):a[5]==='নিজ জেলা'?(pr.district==='ঢাকা'?85:55)
+    :a[5]==='প্রবাসী চলবে'?(pr.district==='প্রবাসী'?90:75):80;
+  var bars=[['আর্থিক সংগতি',fin],['শিক্ষা',edu],['পরিবার',fam],['ধর্মীয় অনুশীলন',deen],['জীবনধারা',life],['অবস্থান',loc]];
+  var total=Math.round(bars.reduce(function(s,b){return s+b[1]},0)/bars.length);
+  return {bars:bars,total:total,fin:fin};
+}
+function runQuiz(announce){
+  var missing=QUIZ.filter(function(q,i){return !S.quiz.answers[i]});
+  if(missing.length){if(announce)toast('সব প্রশ্নের উত্তর দিন — বাকি '+bnNum(missing.length)+'টি');return}
+  var scored=PROFILES.filter(function(pr){return (S.profileStatus[pr.id]||pr.status)==='approved'})
+    .map(function(pr){var s=quizScores(pr);return {pr:pr,total:s.total,fin:s.fin,bars:s.bars}})
+    .filter(function(x){return x.fin>=S.quiz.min})
+    .sort(function(x,y){return y.total-x.total}).slice(0,3);
+  S.quiz.result=scored.map(function(x){return x.pr.id});save();
+  $('#quizResult').innerHTML=scored.length?scored.map(function(x,rank){
+    return '<div class="card"><h4>'+(rank===0?'সবচেয়ে কাছের মিল':'মিল '+(rank+1))+' · '+
+     (x.pr.gender==='bride'?'পাত্রী':'পাত্র')+' ID '+x.pr.id+' <span class="testtag">টেস্ট ডেটা '+bnNum(x.pr.testNo)+'</span></h4>'+
+     '<p>মোট কুফু মিল <b style="color:var(--indigo);font-size:20px">'+bnNum(x.total)+'%</b> · আর্থিক সংগতি '+bnNum(x.fin)+'% (আপনার সীমা '+bnNum(S.quiz.min)+'%)</p>'+
+     x.bars.map(function(b){return '<div class="bar"><div class="blab"><span>'+b[0]+'</span><span>'+bnNum(b[1])+'%</span></div><div class="track"><div class="fill" style="width:'+b[1]+'%"></div></div></div>'}).join('')+
+     '<button class="btn" data-open-profile="'+x.pr.id+'" data-from="quiz" style="margin-top:10px">Biodata দেখুন</button></div>';
+  }).join(''):'<div class="card"><h4>এই আর্থিক সীমায় মিল পাওয়া যায়নি</h4><p>আর্থিক সংগতির সীমা কমিয়ে আবার দেখুন।</p></div>';
+  bindGo($('#quizResult'));
+}
+document.addEventListener('click',function(e){
+  if(e.target.closest('#quizRun')){e.stopPropagation();e.preventDefault();runQuiz(true)}
+},true);
+$('#quizMin').addEventListener('input',function(){S.quiz.min=+this.value;save();if(S.quiz.result)runQuiz(false)});
+
+/* ---------- reviews list ---------- */
+rating=0;renderStars();
+function renderReviews(){
+  var scr=screen('stories'),box=$('#reviewList',scr);
+  if(!box){box=el('<div id="reviewList"></div>');scr.appendChild(box)}
+  box.innerHTML='<h3 class="sec" style="margin-top:16px">সাম্প্রতিক review</h3>'+
+   (S.reviews.length?S.reviews.map(function(r){
+     return '<div class="card"><div style="color:#e8a100;font-size:17px">'+'★'.repeat(r.rating)+'☆'.repeat(5-r.rating)+'</div>'+
+      '<p class="quote">“'+esc(r.msg)+'”</p><span class="tag" style="margin-top:9px;display:inline-block">'+esc(r.who)+' · '+esc(r.at)+'</span></div>';
+   }).join(''):'<div class="card"><p>এখনো কোনো review দেওয়া হয়নি — উপরে আপনার মতামত দিন।</p></div>');
+}
+document.addEventListener('click',function(e){
+  if(e.target.closest('#reviewSend')){
+    e.stopPropagation();e.preventDefault();
+    if(currentUser&&currentUser.role==='admin'){toast('Admin review দিতে পারবেন না — অন্য user হিসেবে Login করুন');return}
+    if(!rating){toast('আগে star rating বেছে নিন');return}
+    if(!$('#reviewMsg').value.trim()){toast('আগে মতামত লিখুন');return}
+    S.reviews.unshift({rating:rating,msg:$('#reviewMsg').value.trim(),
+      who:currentUser?(currentUser.name||demoName(currentUser.role,currentUser.no)):'অতিথি',at:nowTs()});
+    save();$('#reviewMsg').value='';rating=0;renderStars();renderReviews();
+    toast('Review সংরক্ষিত হয়েছে, ধন্যবাদ!');
+  }
+},true);
+
+/* ---------- full A4 biodata sheet ---------- */
+sheetRows=function(pr){
+  var v=S.form.values,isOwn=S.own.profileId===pr.id;
+  var rows=[['ধরন',(pr.gender==='bride'?'পাত্রী':'পাত্র')+' · '+pr.marital+(pr.children?' · সন্তান আছে':'')],
+   ['বয়স / উচ্চতা / ওজন',bnNum(pr.age)+' বছর · '+pr.height+' · '+pr.weightCat],
+   ['গায়ের রং / রক্তের গ্রুপ',pr.complexion+' · '+pr.blood],
+   ['ধর্মীয় পরিচয়',pr.religion],['শিক্ষা',pr.edu+' ('+pr.inst+')'],
+   ['পেশা',pr.job+' · '+pr.profType+(pr.special!=='কোনোটিই নয়'?' · '+pr.special:'')],
+   ['দ্বীনদারী',pr.deen.join(', ')||'—'],
+   ['দ্বীনদারী / ফিটনেস / পরিবার স্কোর',bnNum(pr.deenScore)+' / '+bnNum(pr.fitScore)+' / '+bnNum(pr.familyScore)],
+   ['বর্তমান ঠিকানা',pr.area+', '+pr.district],['স্থায়ী ঠিকানা',pr.homeDistrict],
+   ['Verified',pr.verified?'হ্যাঁ':'যাচাই অপেক্ষমাণ'],
+   ['Profile অবস্থা',S.profileStatus[pr.id]||pr.status||'approved']];
+  if(isOwn){
+    rows.push(['শিক্ষার বিবরণ',(S.form.repeaters.education||[]).map(function(r){return [r.degree,r.inst,r.year].filter(Boolean).join(', ')}).join(' · ')||'—']);
+    rows.push(['পেশার বিবরণ',(S.form.repeaters.profession||[]).map(function(r){return [r.title,r.org,r.since].filter(Boolean).join(', ')}).join(' · ')||'—']);
+    rows.push(['ভাই-বোন',(S.form.repeaters.siblings||[]).map(function(r){return [r.rel,r.edu,r.job].filter(Boolean).join(', ')}).join(' · ')||'—']);
+    rows.push(['বর্তমান ঠিকানা (form)',[v.addr_upa,v.addr_dist,v.addr_div].filter(Boolean).join(', ')||'—']);
+    rows.push(['ছবি',S.form.photo.has?'যোগ হয়েছে — ধাপ ৩-এর আগে প্রকাশ নয়':'বাকি আছে (বাধ্যতামূলক)']);
+    rows.push(['ঘোষণা',S.agreements.truth&&S.agreements.truth.agree?'সম্মতি দেওয়া হয়েছে · '+S.agreements.truth.ts:'সম্মতি বাকি']);
+  }
+  var stage=interestOf(pr.id).stage||2;
+  rows.push(['নাম / ছবি',stage>=3?'ধাপ ৩তে খোলা (টেস্ট ডেটা)':'নীতিমালার ধাপ ৩তে প্রকাশ পায়']);
+  rows.push(['অভিভাবকের মোবাইল',stage>=4?'01XXX-XXXX'+bnNum(pr.testNo)+' (টেস্ট ডেটা)':'নীতিমালার ধাপ ৪তে প্রকাশ পায়']);
+  return rows;
+};
+renderSheet=function(pr){
+  $('#sheetSub').textContent='Halal · Trusted · Harmonious — Biodata · ID '+pr.id+' · টেস্ট ডেটা '+bnNum(pr.testNo);
+  $('#sheetTable').innerHTML=sheetRows(pr).map(function(r){
+    return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'}).join('');
+};
+
+/* ---------- settings: agreements + withdraw + reset ---------- */
+function renderSettingsExtra(){
+  var scr=screen('settings'),box=$('#agreeBox',scr);
+  if(!box){box=el('<div id="agreeBox"></div>');scr.appendChild(box)}
+  var given=Object.keys(S.agreements).filter(function(k){return S.agreements[k].agree&&AGREE_TEXT[k]});
+  box.innerHTML='<div class="setgroup"><h4>আমার সম্মতিসমূহ</h4><div class="card setcard">'+
+   (given.length?given.map(function(k){
+     return '<div class="setrow"><span class="txt">'+AGREE_TEXT[k][0]+'<small>'+esc(S.agreements[k].ts||'')+'</small></span>'+
+      '<button class="pill" data-withdraw="'+k+'">প্রত্যাহার</button></div>'}).join('')
+    :'<div class="setrow"><span class="txt">এখনো কোনো সম্মতি দেওয়া হয়নি<small>Registration, form, service ইত্যাদিতে সম্মতি দিলে এখানে দেখা যাবে</small></span></div>')+
+   '</div></div>'+
+   '<div class="card"><h4>Prototype data</h4><p>সব অবস্থা এই browser-এই (localStorage) থাকে — backend নেই, desktop-এর সঙ্গে sync হয় না।</p>'+
+   '<button class="btn ghost" id="resetProto" type="button" style="margin-top:10px">সব prototype data মুছে নতুন করে শুরু করুন</button></div>';
+  $$('#agreeBox [data-withdraw]').forEach(function(b){b.addEventListener('click',function(){
+    S.agreements[b.dataset.withdraw]={agree:false,ts:null,withdrawnAt:nowTs()};save();
+    toast('সম্মতি প্রত্যাহার করা হয়েছে');renderSettingsExtra();
+  })});
+  $('#resetProto').addEventListener('click',function(){
+    if(this.dataset.confirm!=='1'){this.dataset.confirm='1';this.textContent='নিশ্চিত? আবার ট্যাপ করুন';return}
+    try{localStorage.removeItem(LS)}catch(e){}
+    location.reload();
+  });
+}
+
+/* ---------- navigation hook + init ---------- */
+var _go=go;
+go=function(id){
+  _go(id);
+  if(id==='register')renderRegister();
+  if(id==='form')renderFormParity();
+  if(id==='admin')renderAdmin();
+  if(id==='guardian')renderManaged('guardian');
+  if(id==='ghotok')renderManaged('ghotok');
+  if(id==='services')renderServices();
+  if(id==='packages')renderPackages();
+  if(id==='quiz')renderQuiz();
+  if(id==='stories')renderReviews();
+  if(id==='kazi')renderKaziParity();
+  if(id==='biodata')renderInterest();
+  if(id==='profile')renderProfileState();
+  if(id==='settings')renderSettingsExtra();
+  if(id==='print')renderSheet(currentProfile);
+  if(id==='results'||id==='search'||id==='filter20')refreshResults();
+  setTimeout(applyLang,30);
+};
+/* saved filter */
+$$('[data-toast="Filter save হয়ে গেছে"]').forEach(function(b){
+  b.removeAttribute('data-toast');
+  b.addEventListener('click',function(){
+    S.savedFilter=JSON.parse(JSON.stringify(matchFilter));save();
+    toast('Filter save হয়েছে — reload করলেও থাকবে');
+  });
+});
+if(S.savedFilter){matchFilter=Object.assign(defaultFilter(),S.savedFilter)}
+if(S.accountId){
+  var acc=S.accounts.filter(function(a){return a.id===S.accountId})[0];
+  if(acc)currentUser={role:acc.role,no:1,name:acc.name,email:acc.email,accountId:acc.id};
+}
+renderRegister();renderFormParity();renderServices();renderPackages();renderQuiz();renderReviews();
+renderManaged('guardian');renderManaged('ghotok');renderAdmin();renderKaziParity();renderSettingsExtra();
+applyUser();refreshResults();renderFilter();renderShort();renderNotifs();renderInterest();renderSheet(currentProfile);
+if(S.settings.lang&&S.settings.lang!=='en')setLang(S.settings.lang);else applyLang();
+bindAgrees(document);
+})();
+</script>
+
 </body>
 </html>
