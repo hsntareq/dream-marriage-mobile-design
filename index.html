@@ -419,11 +419,23 @@ textarea.input{resize:vertical;min-height:74px}
 .setrow .txt{flex:1;min-width:0}
 .setrow small{display:block;font-size:12.5px;color:#8b88a3;font-weight:500;line-height:1.4}
 .setrow .chev{color:#b6b1da}
-.switch{flex:0 0 50px;width:50px;height:30px;border-radius:999px;border:0;background:#ddd9f4;position:relative;padding:0;transition:.2s}
-.switch i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;
-  box-shadow:0 1px 3px rgba(30,27,75,.25);transition:.2s;display:block}
-.switch.on{background:var(--indigo)}
-.switch.on i{left:23px}
+/* toggle switch — iOS-style pill track + round knob.
+   min-height must be reset: the global button rule (36px) otherwise
+   stretches the 32px track and pushes the knob off-centre. */
+.switch{flex:0 0 52px;width:52px;height:32px;min-height:32px;margin-left:auto;align-self:center;
+  border-radius:999px;border:0;padding:0;position:relative;cursor:pointer;
+  -webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;
+  background:#e0e0e8;box-shadow:inset 0 0 0 1px rgba(30,27,75,.06),inset 0 1px 3px rgba(30,27,75,.10);
+  transition:background .28s ease}
+.switch i{position:absolute;top:2px;left:2px;width:28px;height:28px;border-radius:999px;background:#fff;
+  box-shadow:0 2px 6px rgba(30,27,75,.28),0 0 0 .5px rgba(30,27,75,.06);display:block;
+  transform:translateX(0);transition:transform .28s cubic-bezier(.32,.72,.24,1),width .18s ease}
+.switch.on{background:var(--indigo);box-shadow:inset 0 1px 3px rgba(30,27,75,.18)}
+.switch.on i{transform:translateX(20px)}
+.switch:active i{width:34px}
+.switch.on:active i{transform:translateX(14px)}
+.switch:focus-visible{outline:2px solid var(--indigo);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.switch,.switch i{transition:none}}
 .gearbtn{width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:1px solid #eceaf3;background:#fff;display:grid;place-items:center;
   color:var(--indigo-deep);box-shadow:0 1px 3px rgba(30,27,75,.06)}
 .resetlink{border:0;background:none;color:var(--indigo);font-weight:700;font-size:13.5px;padding:6px 2px;white-space:nowrap}
@@ -836,10 +848,10 @@ textarea.input{resize:vertical;min-height:74px}
           <div class="setgroup">
             <h4>NOTIFICATION</h4>
             <div class="card setcard">
-              <div class="setrow"><span class="txt">নতুন আগ্রহ<small>কেউ আপনার biodata-তে আগ্রহ প্রকাশ করলে</small></span><button class="switch on" data-toggle="নতুন আগ্রহের notification" role="switch" aria-checked="true" aria-label="নতুন আগ্রহের notification"><i></i></button></div>
-              <div class="setrow"><span class="txt">Message<small>নতুন মেসেজ এলে</small></span><button class="switch on" data-toggle="Message notification" role="switch" aria-checked="true" aria-label="Message notification"><i></i></button></div>
-              <div class="setrow"><span class="txt">Approval ও verification<small>Profile অনুমোদন ও যাচাইয়ের update</small></span><button class="switch on" data-toggle="Approval ও verification notification" role="switch" aria-checked="true" aria-label="Approval ও verification notification"><i></i></button></div>
-              <div class="setrow"><span class="txt">Notice ও নতুন biodata<small>Saved filter-এ নতুন match এলে</small></span><button class="switch" data-toggle="Notice ও নতুন biodata notification" role="switch" aria-checked="false" aria-label="Notice ও নতুন biodata notification"><i></i></button></div>
+              <div class="setrow"><span class="txt">নতুন আগ্রহ<small>কেউ আপনার biodata-তে আগ্রহ প্রকাশ করলে</small></span><button type="button" class="switch on" data-toggle="নতুন আগ্রহের notification" role="switch" aria-checked="true" aria-label="নতুন আগ্রহের notification"><i aria-hidden="true"></i></button></div>
+              <div class="setrow"><span class="txt">Message<small>নতুন মেসেজ এলে</small></span><button type="button" class="switch on" data-toggle="Message notification" role="switch" aria-checked="true" aria-label="Message notification"><i aria-hidden="true"></i></button></div>
+              <div class="setrow"><span class="txt">Approval ও verification<small>Profile অনুমোদন ও যাচাইয়ের update</small></span><button type="button" class="switch on" data-toggle="Approval ও verification notification" role="switch" aria-checked="true" aria-label="Approval ও verification notification"><i aria-hidden="true"></i></button></div>
+              <div class="setrow"><span class="txt">Notice ও নতুন biodata<small>Saved filter-এ নতুন match এলে</small></span><button type="button" class="switch" data-toggle="Notice ও নতুন biodata notification" role="switch" aria-checked="false" aria-label="Notice ও নতুন biodata notification"><i aria-hidden="true"></i></button></div>
             </div>
           </div>
 
@@ -853,8 +865,8 @@ textarea.input{resize:vertical;min-height:74px}
                 <button class="on" data-vis="Verified user-রা search-এ আপনার biodata পাবে">শুধু verified</button>
                 <button data-vis="Profile লুকানো থাকবে — কেউ search-এ পাবে না">লুকানো</button>
               </div>
-              <div class="setrow"><span class="txt">ছবি ও পূর্ণ নাম প্রকাশ<small>ধাপ ৩-এর আগে কখনোই নয় — দুই পক্ষের সম্মতির পর</small></span><button class="switch" data-toggle="ছবি ও পূর্ণ নাম প্রকাশ" role="switch" aria-checked="false" aria-label="ছবি ও পূর্ণ নাম প্রকাশ"><i></i></button></div>
-              <div class="setrow"><span class="txt">অভিভাবকের যোগাযোগ প্রকাশ<small>ধাপ ৪ — পরিবারের সম্মতির পরেই খুলবে</small></span><button class="switch" data-toggle="অভিভাবকের যোগাযোগ প্রকাশ" role="switch" aria-checked="false" aria-label="অভিভাবকের যোগাযোগ প্রকাশ"><i></i></button></div>
+              <div class="setrow"><span class="txt">ছবি ও পূর্ণ নাম প্রকাশ<small>ধাপ ৩-এর আগে কখনোই নয় — দুই পক্ষের সম্মতির পর</small></span><button type="button" class="switch" data-toggle="ছবি ও পূর্ণ নাম প্রকাশ" role="switch" aria-checked="false" aria-label="ছবি ও পূর্ণ নাম প্রকাশ"><i aria-hidden="true"></i></button></div>
+              <div class="setrow"><span class="txt">অভিভাবকের যোগাযোগ প্রকাশ<small>ধাপ ৪ — পরিবারের সম্মতির পরেই খুলবে</small></span><button type="button" class="switch" data-toggle="অভিভাবকের যোগাযোগ প্রকাশ" role="switch" aria-checked="false" aria-label="অভিভাবকের যোগাযোগ প্রকাশ"><i aria-hidden="true"></i></button></div>
             </div>
           </div>
 
@@ -863,7 +875,7 @@ textarea.input{resize:vertical;min-height:74px}
             <div class="card setcard">
               <button class="setrow" data-toast="Password বদলানোর form app-এ খুলবে"><span class="txt">Password বদলান<small>বর্তমান password দিয়ে নতুন password দিন</small></span><span class="chev">›</span></button>
               <button class="setrow" data-toast="Email / mobile বদলানোর form app-এ খুলবে"><span class="txt">Email ও mobile number<small>Login ও যোগাযোগের তথ্য</small></span><span class="chev">›</span></button>
-              <div class="setrow"><span class="txt">দুই ধাপ যাচাই (2-step)<small>Login-এর সময় mobile-এ code আসবে</small></span><button class="switch" data-toggle="দুই ধাপ যাচাই" role="switch" aria-checked="false" aria-label="দুই ধাপ যাচাই"><i></i></button></div>
+              <div class="setrow"><span class="txt">দুই ধাপ যাচাই (2-step)<small>Login-এর সময় mobile-এ code আসবে</small></span><button type="button" class="switch" data-toggle="দুই ধাপ যাচাই" role="switch" aria-checked="false" aria-label="দুই ধাপ যাচাই"><i aria-hidden="true"></i></button></div>
             </div>
           </div>
 
