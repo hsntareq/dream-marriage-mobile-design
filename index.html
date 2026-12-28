@@ -95,7 +95,8 @@ a{color:var(--indigo)}
 .filterrow{display:flex;align-items:center;gap:12px;margin:2px 0 16px}
 .filterrow .rule{flex:1;height:1px;background:#ddd9f4}
 .filters{background:var(--lav-soft);color:var(--indigo-deep);border:0;border-radius:12px;padding:9px 18px;
-  font-weight:600;font-size:15px;display:inline-flex;gap:8px;align-items:center}
+  font-weight:600;font-size:15px;display:inline-flex;gap:8px;align-items:center;justify-content:center;
+  min-height:44px;position:relative;z-index:2;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .filters:active{transform:scale(.97)}
 h3.sec{font-size:17px;margin:0 0 10px;font-weight:700;color:#2c2947}
 .svcgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px 6px;margin-bottom:18px}
@@ -256,12 +257,22 @@ input[type=range]{width:100%;accent-color:var(--indigo);height:36px}
 .doclink{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:2px 2px 12px 40px;
   color:var(--indigo);font-weight:700;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;text-align:left}
 .doclink:active{opacity:.65}
-#docSheet{max-height:92%}
-.dochead{display:flex;align-items:flex-start;gap:10px}
-.dochead h3{flex:1}
-.docclose{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:1px solid #eceaf3;background:#fff;
-  display:grid;place-items:center;color:var(--indigo-deep);font-size:16px;font-weight:700}
-.docbody{font-size:14.5px;line-height:1.65;color:#3f3c55}
+/* document sheet: header (title + cross) stays pinned at the top,
+   only the document text scrolls underneath it */
+#docSheet{max-height:92%;display:flex;flex-direction:column;overflow:hidden}
+#docSheet .grab{flex:0 0 auto}
+.dochead{display:flex;align-items:center;gap:12px;flex:0 0 auto;
+  padding-bottom:12px;border-bottom:1px solid #f0eef6;margin-bottom:12px}
+.dochead .doctitle{flex:1 1 auto;min-width:0}
+.dochead h3{overflow-wrap:anywhere}
+.docclose{flex:0 0 44px;width:44px;height:44px;min-height:44px;margin-left:auto;padding:0;
+  border-radius:50%;border:1px solid #eceaf3;background:#fff;
+  display:grid;place-items:center;color:var(--indigo-deep)}
+.docclose:active{background:var(--lav-soft)}
+.docbody{font-size:14.5px;line-height:1.65;color:#3f3c55;flex:1 1 auto;min-height:0;
+  overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding-right:2px}
+.docbody::-webkit-scrollbar{display:none}
+#docSheet #docClose{flex:0 0 auto}
 .docbody h4{font-size:15.5px;margin:16px 0 5px;color:var(--indigo-deep)}
 .docbody p{margin:0 0 9px}
 .docbody ul{margin:0 0 10px;padding-left:20px}
@@ -281,9 +292,11 @@ input[type=range]{width:100%;accent-color:var(--indigo);height:36px}
 .scrim{position:absolute;inset:0;background:rgba(25,22,56,.45);opacity:0;pointer-events:none;transition:.25s;z-index:50}
 .scrim.on{opacity:1;pointer-events:auto}
 .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:14px 20px 30px;
-  transform:translateY(105%);transition:.32s cubic-bezier(.32,.72,.24,1);z-index:51;max-height:86%;overflow-y:auto;scrollbar-width:none}
+  transform:translateY(105%);pointer-events:none;
+  transition:transform .32s cubic-bezier(.32,.72,.24,1);
+  z-index:51;max-height:86%;overflow-y:auto;scrollbar-width:none}
 .sheet::-webkit-scrollbar{display:none}
-.sheet.on{transform:none}
+.sheet.on{transform:none;pointer-events:auto}
 .sheet .grab{width:46px;height:5px;border-radius:99px;background:#ddd9f4;margin:0 auto 14px}
 .sheet h3{margin:0 0 4px;font-size:19px;font-weight:700}
 .sheet .sub{color:#8a85b8;font-size:13.5px;margin:0 0 16px}
@@ -608,7 +621,7 @@ input[type=file].input{padding:10px}
 
           <div class="filterrow">
             <div class="rule"></div>
-            <button class="filters" id="openFilters">
+            <button class="filters" id="openFilters" type="button" aria-haspopup="dialog" aria-controls="filterSheet">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.4" fill="#e9e6fd"/><circle cx="9" cy="17" r="2.4" fill="#e9e6fd"/></svg>
               <span data-en="Filters" data-bn="ফিল্টার">Filters</span>
             </button>
@@ -1215,8 +1228,8 @@ input[type=file].input{padding:10px}
         <div class="sheet" id="docSheet" role="dialog" aria-modal="true" aria-labelledby="docTitle">
           <div class="grab"></div>
           <div class="dochead">
-            <div><h3 id="docTitle">ডকুমেন্ট</h3><p class="sub" id="docSub" style="margin-bottom:0"></p></div>
-            <button class="docclose" id="docCloseX" type="button" aria-label="বন্ধ করুন">✕</button>
+            <div class="doctitle"><h3 id="docTitle">ডকুমেন্ট</h3><p class="sub" id="docSub" style="margin-bottom:0"></p></div>
+            <button class="docclose" id="docCloseX" type="button" aria-label="বন্ধ করুন"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
           </div>
           <div class="docbody" id="docBody"></div>
           <button class="btn" id="docClose" type="button" style="margin-top:16px">বন্ধ করে Registration-এ ফিরুন</button>
@@ -1569,12 +1582,29 @@ function toast(msg){
   var t=$('#toast'); t.textContent=msg; t.classList.add('on');
   clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove('on')},2300);
 }
-function openSheet(id){closeSheets();$('#scrim').classList.add('on');$(id).classList.add('on')}
+function openSheet(id){
+  closeSheets();$('#scrim').classList.add('on');$(id).classList.add('on');
+  /* The sheet sits at the bottom of the phone frame, which can be
+     below the visible part of the page — bring the phone's bottom
+     (and the whole sheet, Apply button included) into view so the
+     tap visibly does something. */
+  var phone=$('#phone'),rect=phone.getBoundingClientRect();
+  if(rect.bottom>window.innerHeight){
+    window.scrollBy({top:rect.bottom-window.innerHeight+16,behavior:'smooth'});
+  }else if(rect.top<0){
+    window.scrollBy({top:rect.top-16,behavior:'smooth'});
+  }
+}
 function closeSheets(){$('#scrim').classList.remove('on');$$('.sheet').forEach(function(s){s.classList.remove('on')})}
 $('#scrim').addEventListener('click',closeSheets);
-$('#openFilters').addEventListener('click',function(){openSheet('#filterSheet')});
+/* Delegated, so the Filters tap keeps working even if the Home
+   header is ever re-rendered and the button node replaced. */
+document.addEventListener('click',function(e){
+  if(e.target.closest('#openFilters'))openSheet('#filterSheet');
+});
 $('#fabBtn').addEventListener('click',function(){openSheet('#createSheet')});
-$('#applyFilters').addEventListener('click',function(){closeSheets();toast('Filters apply হয়েছে')});
+/* Apply is bound once, with the filter state, further below:
+   it closes the sheet and goes to Search Results. */
 $('#interestBtn').addEventListener('click',function(){toast(currentProfile.id+'-তে আগ্রহ পাঠানো হয়েছে — সম্মতি এলে ধাপ ৩ খুলবে')});
 
 /* ---------- controls ---------- */
@@ -2031,7 +2061,9 @@ $('#applyFilters').addEventListener('click',function(){
   var v=$('#sheetVerifiedSeg button.on');
   matchFilter.verifiedOnly=!!(v&&v.dataset.verified==='1');
   refreshResults();renderFilter();
+  closeSheets();
   go('results');
+  toast('Filters apply হয়েছে');
 });
 setCurrentProfile('DM-1042');
 refreshResults();
@@ -2568,7 +2600,7 @@ function openRegDoc(key){
   $('#docSub').textContent=d.sub;
   $('#docBody').innerHTML=d.html;
   openSheet('#docSheet');
-  $('#docSheet').scrollTop=0;
+  $('#docBody').scrollTop=0;
 }
 $('#docClose').addEventListener('click',closeSheets);
 $('#docCloseX').addEventListener('click',closeSheets);
